@@ -1,0 +1,233 @@
+"""第五步：固定问题和资料，保存检索指标及可供人工复核的逐题结果。"""
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import math
+import platform
+from datetime import datetime, timezone
+from pathlib import Path
+from statistics import mean, median
+from time import perf_counter
+from urllib.request import urlopen
+
+from answer import ANSWER_SCHEMA, DEFAULT_MODEL, GENERATION_OPTIONS, SYSTEM_PROMPT, generate_answer
+from prepare import DEFAULT_CHUNKS, ROOT, load_chunks
+from retrieve import METHODS, MODEL_NAME, MODEL_REVISION, QUERY_PREFIX, Retriever, corpus_digest
+
+
+def evidence_matches(evidence, hit):
+    return (
+        evidence["source"] == hit["source"]
+        and evidence["page"] == hit["page"]
+        and evidence["quote"] in hit["text"]
+    )
+
+
+def retrieval_metrics(hits, evidence):
+    """按原文证据计召回；重叠块包含同一证据时只计算一次。"""
+    if not evidence:
+        raise ValueError("不可回答问题不能混入检索 Recall/MRR 的分母。")
+    recall = sum(any(evidence_matches(item, hit) for hit in hits[:5]) for item in evidence) / len(
+        evidence
+    )
+    first_rank = next(
+        (
+            rank
+            for rank, hit in enumerate(hits[:10], 1)
+            if any(evidence_matches(item, hit) for item in evidence)
+        ),
+        None,
+    )
+    return {"recall_at_5": recall, "mrr_at_10": 1 / first_rank if first_rank else 0.0}
+
+
+def load_questions(path, chunks):
+    questions = [
+        json.loads(line)
+        for line in Path(path).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if not questions or len({q["id"] for q in questions}) != len(questions):
+        raise ValueError("问题不能为空，id 不能重复。")
+    for question in questions:
+        if (
+            type(question.get("answerable")) is not bool
+            or not question.get("question", "").strip()
+            or not question.get("reference_answer", "").strip()
+            or not isinstance(question.get("evidence"), list)
+        ):
+            raise ValueError(f"问题 {question.get('id')} 的格式不完整。")
+        if bool(question["evidence"]) != question["answerable"]:
+            raise ValueError(f"问题 {question['id']} 的 answerable 和 evidence 不一致。")
+        for evidence in question["evidence"]:
+            if not evidence.get("quote", "").strip() or not any(
+                evidence_matches(evidence, c) for c in chunks
+            ):
+                raise ValueError(
+                    f"问题 {question['id']} 的标注证据无法在文本块中找到。请检查资料版本、切分边界或缩短标注摘录。"
+                )
+    return questions
+
+
+def summarize(rows, generated):
+    answerable = [row for row in rows if row["answerable"]]
+    unanswerable = [row for row in rows if not row["answerable"]]
+    times = sorted(row["retrieval_ms"] for row in rows)
+    summary = {
+        "answerable_count": len(answerable),
+        "unanswerable_count": len(unanswerable),
+        "recall_at_5": mean(row["recall_at_5"] for row in answerable) if answerable else None,
+        "mrr_at_10": mean(row["mrr_at_10"] for row in answerable) if answerable else None,
+        "retrieval_ms_mean": mean(times),
+        "retrieval_ms_median": median(times),
+        "retrieval_ms_p95": times[math.ceil(0.95 * len(times)) - 1],
+    }
+    if generated:
+        # 调用失败或引用格式错误，不算“成功识别出无法回答”。
+        refusals = {"abstained", "no_evidence"}
+        summary["unanswerable_abstention_rate"] = (
+            sum(row["generation"]["status"] in refusals for row in unanswerable) / len(unanswerable)
+            if unanswerable
+            else None
+        )
+        summary["answerable_false_abstention_rate"] = (
+            sum(row["generation"]["status"] in refusals for row in answerable) / len(answerable)
+            if answerable
+            else None
+        )
+        summary["generation_failure_count"] = sum(
+            row["generation"]["status"] in {"invalid_output", "error"} for row in rows
+        )
+        # 正确性与语义引用支持留给人工打分，不能用程序格式检查冒充。
+        summary["answer_correctness_human"] = None
+        summary["citation_support_human"] = None
+    return summary
+
+
+def run_evaluation(chunks, questions, methods, generate=False, model=DEFAULT_MODEL):
+    started = perf_counter()
+    retriever = Retriever(chunks)
+    setup_seconds = {"bm25_index": perf_counter() - started}
+    if any(method != "bm25" for method in methods):
+        started = perf_counter()
+        retriever.ensure_dense()
+        setup_seconds["dense_load_and_index"] = perf_counter() - started
+    records, summaries = [], {}
+    for method in methods:
+        # 将一次预热和模型加载移出检索计时；混合检索包含两个检索器和融合本身。
+        retriever.search("检索资料", method, top_k=10)
+        rows = []
+        for question in questions:
+            started = perf_counter()
+            hits = retriever.search(question["question"], method, top_k=10)
+            row = dict(
+                question, method=method, retrieval_ms=(perf_counter() - started) * 1000, hits=hits
+            )
+            if question["answerable"]:
+                row.update(retrieval_metrics(hits, question["evidence"]))
+            if generate:
+                started = perf_counter()
+                try:
+                    row["generation"] = generate_answer(question["question"], hits[:5], model)
+                except (ValueError, RuntimeError, OSError) as error:
+                    row["generation"] = {"status": "error", "error": str(error)}
+                row["generation_ms"] = (perf_counter() - started) * 1000
+                row["human_review"] = {
+                    "correctness_0_to_2": None,
+                    "citation_support_0_to_2": None,
+                    "notes": "",
+                }
+            rows.append(row)
+            print(f"已完成 {method} / {question['id']}", flush=True)
+        summaries[method] = summarize(rows, generate)
+        records.extend(rows)
+    return setup_seconds, summaries, records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chunks", type=Path, default=DEFAULT_CHUNKS)
+    parser.add_argument("--questions", type=Path, default=ROOT / "data/demo/questions.jsonl")
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=["bm25"])
+    parser.add_argument("--output", type=Path, default=ROOT / "outputs/evaluation.json")
+    parser.add_argument(
+        "--generate", action="store_true", help="额外调用本地生成模型；默认只评测检索"
+    )
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    args = parser.parse_args()
+    try:
+        chunks = load_chunks(args.chunks)
+        questions = load_questions(args.questions, chunks)
+        model_digest = None
+        if args.generate:
+            with urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
+                installed = json.load(response)["models"]
+            model_digest = next((m["digest"] for m in installed if m["name"] == args.model), None)
+            if model_digest is None:
+                raise ValueError(
+                    f"本地没有模型 {args.model}，请先安装或通过 --model 指定已安装模型。"
+                )
+        setup, summaries, records = run_evaluation(
+            chunks, questions, list(dict.fromkeys(args.methods)), args.generate, args.model
+        )
+        package_names = (
+            "pypdf",
+            "jieba",
+            "streamlit",
+            "sentence-transformers",
+            "transformers",
+            "faiss-cpu",
+            "numpy",
+            "torch",
+        )
+        versions = {}
+        for name in package_names:
+            try:
+                versions[name] = importlib.metadata.version(name)
+            except importlib.metadata.PackageNotFoundError:
+                pass
+        report = {
+            "created_at_utc": datetime.now(timezone.utc).isoformat(),
+            "data_role": "自编教学演示，不是独立测试集"
+            if args.questions.resolve() == (ROOT / "data/demo/questions.jsonl").resolve()
+            else "用户提供；须自行确认数据划分",
+            "corpus_sha256": corpus_digest(chunks),
+            "questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest(),
+            "chunk_count": len(chunks),
+            "python": platform.python_version(),
+            "packages": versions,
+            "config": {
+                "bm25_k1": 1.5,
+                "bm25_b": 0.75,
+                "rrf_k": 60,
+                "candidates": 20,
+                "embedding_model": MODEL_NAME,
+                "embedding_revision": MODEL_REVISION,
+                "query_prefix": QUERY_PREFIX,
+                "device": "cpu",
+                "generation_enabled": args.generate,
+                "generation_model": args.model if args.generate else None,
+                "generation_model_digest": model_digest,
+                "generation_options": GENERATION_OPTIONS,
+                "generation_context_top_k": 5,
+                "prompt_sha256": hashlib.sha256(
+                    (SYSTEM_PROMPT + json.dumps(ANSWER_SCHEMA, sort_keys=True)).encode()
+                ).hexdigest(),
+            },
+            "metric_definition": "Recall@5 按标注原文证据计召回；同一证据出现在多个重叠块只算一次。MRR@10 取第一个包含任一证据的结果。",
+            "setup_seconds": setup,
+            "summary": summaries,
+            "records": records,
+        }
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    except (ValueError, RuntimeError, OSError, KeyError) as error:
+        parser.exit(1, f"评测失败：{error}\n")
+    print(json.dumps(summaries, ensure_ascii=False, indent=2))
+    print(f"逐题记录已保存到：{args.output}")
+
+
+if __name__ == "__main__":
+    main()

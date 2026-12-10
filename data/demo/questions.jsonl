@@ -1,0 +1,15 @@
+{"id":"demo-01","question":"做 RAG 是否必须从头训练一个大语言模型？","answerable":true,"reference_answer":"不需要，可以使用已有的预训练语言模型。","evidence":[{"source":"01_rag.txt","page":null,"quote":"RAG 不要求从头训练一个大语言模型。"}]}
+{"id":"demo-02","question":"检索和生成分别负责什么？","answerable":true,"reference_answer":"检索找相关原文，生成将原文组织成易读回答。","evidence":[{"source":"01_rag.txt","page":null,"quote":"检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"}]}
+{"id":"demo-03","question":"相邻文本块为什么要保留重叠？","answerable":true,"reference_answer":"降低关键句子恰好被截断的风险。","evidence":[{"source":"02_chunking.txt","page":null,"quote":"重叠的作用是降低关键句子恰好被截断的风险"}]}
+{"id":"demo-04","question":"扫描版 PDF 没有提取到文字，该怎么办？","answerable":true,"reference_answer":"先做 OCR，并人工检查提取效果。","evidence":[{"source":"02_chunking.txt","page":null,"quote":"普通文字提取器不能直接读出文字，需要先做 OCR。"}]}
+{"id":"demo-05","question":"在 BM25 中，一个词在整套资料里越少见会有什么影响？","answerable":true,"reference_answer":"通常更有区分力，匹配它时贡献更高。","evidence":[{"source":"03_bm25.txt","page":null,"quote":"一个词在整套资料中越少见，它出现时通常越有区分力。"}]}
+{"id":"demo-06","question":"BM25 为什么可能漏掉用同义表达提出的问题？","answerable":true,"reference_answer":"它依赖词语匹配，问题与原文用词不同时可能漏检。","evidence":[{"source":"03_bm25.txt","page":null,"quote":"如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"}]}
+{"id":"demo-07","question":"BGE 小模型是直接写答案，还是负责文本编码？","answerable":true,"reference_answer":"负责把文本编码成向量，不负责直接写答案。","evidence":[{"source":"04_dense.txt","page":null,"quote":"它负责把中文文本变成向量，不负责直接写出自然语言答案。"}]}
+{"id":"demo-08","question":"小规模实验可以用 FAISS 的哪个索引做精确内积搜索？","answerable":true,"reference_answer":"IndexFlatIP。","evidence":[{"source":"04_dense.txt","page":null,"quote":"小规模实验可以使用 IndexFlatIP 做精确内积搜索"}]}
+{"id":"demo-09","question":"为什么不直接相加 BM25 和向量相似度的原始分数？","answerable":true,"reference_answer":"它们数值范围不同，直接相加缺乏可比性。","evidence":[{"source":"05_hybrid.txt","page":null,"quote":"BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"}]}
+{"id":"demo-10","question":"RRF 公式中的 k 表示最后返回多少个文本块吗？","answerable":true,"reference_answer":"不是，它是平滑常数。","evidence":[{"source":"05_hybrid.txt","page":null,"quote":"k 不是最终返回片段的数量。"}]}
+{"id":"demo-11","question":"第一个相关检索结果出现在第二名时，倒数排名是多少？","answerable":true,"reference_answer":"1/2，也就是 0.5。","evidence":[{"source":"06_evaluation.txt","page":null,"quote":"如果第一个相关结果在第二名，该问题的倒数排名为 1/2"}]}
+{"id":"demo-12","question":"只检查引用编号存在，能证明答案正确吗？","answerable":true,"reference_answer":"不能，还需要判断原文是否真正支持结论。","evidence":[{"source":"06_evaluation.txt","page":null,"quote":"仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"}]}
+{"id":"demo-13","question":"本课程期末考试具体是哪一天？","answerable":false,"reference_answer":"资料没有提供考试日期，应当拒答。","evidence":[]}
+{"id":"demo-14","question":"课程助教的办公室房间号是什么？","answerable":false,"reference_answer":"资料没有提供办公室信息，应当拒答。","evidence":[]}
+{"id":"demo-15","question":"BGE 在本校课程测试集上的准确率是多少？","answerable":false,"reference_answer":"资料没有提供本校测试集的实验结果，应当拒答。","evidence":[]}

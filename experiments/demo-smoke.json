@@ -1,0 +1,3388 @@
+{
+  "created_at_utc": "2026-12-10T15:52:05.669284+00:00",
+  "data_role": "自编教学演示，不是独立测试集",
+  "corpus_sha256": "6ff1788424594c0793894dea2ae641253672d466791ff0ce04747b7dd43bfe7f",
+  "questions_sha256": "f7381e410c46df7733526cf366fa120188d9dc5d43c55aa5cf698283e836150d",
+  "chunk_count": 12,
+  "python": "3.12.14",
+  "packages": {
+    "pypdf": "7.3.1",
+    "jieba": "0.42.1",
+    "streamlit": "1.68.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "4.57.6",
+    "faiss-cpu": "1.16.1",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "config": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "candidates": 20,
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "device": "cpu",
+    "generation_enabled": true,
+    "generation_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "generation_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "generation_options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "generation_context_top_k": 5,
+    "prompt_sha256": "2d54caa4bae1537e6130786cbcedc5be9fa9bcd3f8e39757367aae98b1497e0f"
+  },
+  "metric_definition": "Recall@5 按标注原文证据计召回；同一证据出现在多个重叠块只算一次。MRR@10 取第一个包含任一证据的结果。",
+  "setup_seconds": {
+    "bm25_index": 0.3503248000051826,
+    "dense_load_and_index": 10.148720400000457
+  },
+  "summary": {
+    "bm25": {
+      "answerable_count": 12,
+      "unanswerable_count": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "retrieval_ms_mean": 0.20079999424827596,
+      "retrieval_ms_median": 0.19139997311867774,
+      "retrieval_ms_p95": 0.41700000292621553,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 0,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    },
+    "dense": {
+      "answerable_count": 12,
+      "unanswerable_count": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.8819444444444444,
+      "retrieval_ms_mean": 13.98388667148538,
+      "retrieval_ms_median": 11.662100005196407,
+      "retrieval_ms_p95": 49.942800018470734,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 0,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    },
+    "hybrid": {
+      "answerable_count": 12,
+      "unanswerable_count": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.9027777777777778,
+      "retrieval_ms_mean": 9.383279997079322,
+      "retrieval_ms_median": 8.986899978481233,
+      "retrieval_ms_p95": 18.326499994145706,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 1,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    }
+  },
+  "records": [
+    {
+      "id": "demo-01",
+      "question": "做 RAG 是否必须从头训练一个大语言模型？",
+      "answerable": true,
+      "reference_answer": "不需要，可以使用已有的预训练语言模型。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "RAG 不要求从头训练一个大语言模型。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.41700000292621553,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 13.257642440311379
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 3.8985550566443266
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 3.7421946062602425
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 3.5320338828482654
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 2.271343982053966
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 2.2196804765088745
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 2.099345856760437
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 1.7879534558008459
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.0445845227202053
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "RAG 不要求从头训练一个大语言模型。课程问答可以使用已经训练好的模型，主要工作是整理课程材料、寻找证据和检查回答是否有依据。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "RAG 不要求从头训练一个大语言模型。"
+          }
+        ]
+      },
+      "generation_ms": 1264.0263000212144,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-02",
+      "question": "检索和生成分别负责什么？",
+      "answerable": true,
+      "reference_answer": "检索找相关原文，生成将原文组织成易读回答。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.14089999604038894,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 4.579538568298181
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 2.550629150035192
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 2.3092305494904792
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 1.2724915383315407
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 1.264625310173301
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 1.1012020435869774
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.196919021182404
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.18336233523133919
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.17985103781622913
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.17482919963986607
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+          }
+        ]
+      },
+      "generation_ms": 1379.15249998332,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-03",
+      "question": "相邻文本块为什么要保留重叠？",
+      "answerable": true,
+      "reference_answer": "降低关键句子恰好被截断的风险。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.15929999062791467,
+      "hits": [
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 8.090345106125914
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 5.3190519738027575
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 2.3856280803155485
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 1.8031059783513115
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 1.6588846267109423
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.623346970566859
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 1.2818308193166228
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 1.2707994851211415
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.702057178231669
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.41480552547763444
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "相邻文本块可以保留重叠部分。重叠的作用是降低关键句子恰好被截断的风险，但重叠越大，重复内容越多，存储与检索开销也可能增加。块太短容易缺少上下文，块太长容易混入无关信息。比较块大小时应该固定资料、问题、检索方法和 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "53627593a8eb503a",
+            "source": "02_chunking.txt，字符 0–240",
+            "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+          }
+        ]
+      },
+      "generation_ms": 2290.9601000137627,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-04",
+      "question": "扫描版 PDF 没有提取到文字，该怎么办？",
+      "answerable": true,
+      "reference_answer": "先做 OCR，并人工检查提取效果。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "普通文字提取器不能直接读出文字，需要先做 OCR。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.18649999401532114,
+      "hits": [
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 14.7808636981705
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 2.747644607026822
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 2.4341800319535443
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 2.268545032793781
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 1.623346970566859
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.7228460397709165
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4201602005744413
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.41480552547763444
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.41305083522846353
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "扫描版 PDF 的页面可能只有图片，普通文字提取器不能直接读出文字，需要先做 OCR。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "00fe7d5edee1b489",
+            "source": "02_chunking.txt，字符 200–410",
+            "quote": "需要先做 OCR。"
+          }
+        ]
+      },
+      "generation_ms": 1440.5428000027314,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-05",
+      "question": "在 BM25 中，一个词在整套资料里越少见会有什么影响？",
+      "answerable": true,
+      "reference_answer": "通常更有区分力，匹配它时贡献更高。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.22429999080486596,
+      "hits": [
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 15.514667671168532
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 4.968257814303482
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 4.084127093581439
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 2.5118580167198927
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 2.2972823334775905
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 2.2808187246017546
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.807680325600285
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 1.4877312772830134
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.9823229520939757
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.6974465083511511
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "一个词在整套资料中越少见，它出现时通常越有区分力。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4c67f4f02097a7fa",
+            "source": "03_bm25.txt，字符 0–240",
+            "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+          }
+        ]
+      },
+      "generation_ms": 1658.5522999812383,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-06",
+      "question": "BM25 为什么可能漏掉用同义表达提出的问题？",
+      "answerable": true,
+      "reference_answer": "它依赖词语匹配，问题与原文用词不同时可能漏检。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.18780000391416252,
+      "hits": [
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 10.941357010323047
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 3.838270954436497
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 2.9693143050920354
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 1.7326715849519032
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.8052102999394493
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.6937523693323905
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.665036453004056
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.5607010731813324
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.25126425762691623
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.23633402463005707
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。这也是加入语义向量检索的动机。检索得分为零表示没有有效词项匹配，不应该把这种片段描述成已经找到了证据。 [1]\n中文文本通常没有天然的空格，需要先分词。问题与资料必须使用相同的分词方式，否则相同概念可能变成不同词项。BM25 的 k1 控制词频饱和，b 控制长度归一化程度。参 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "b3905595ee592201",
+            "source": "03_bm25.txt，字符 200–416",
+            "quote": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "4c67f4f02097a7fa",
+            "source": "03_bm25.txt，字符 0–240",
+            "quote": "问题与资料必须使用相同的分词方式，否则相同概念可能变成不同词项。"
+          }
+        ]
+      },
+      "generation_ms": 3752.5280000118073,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-07",
+      "question": "BGE 小模型是直接写答案，还是负责文本编码？",
+      "answerable": true,
+      "reference_answer": "负责把文本编码成向量，不负责直接写答案。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.19339998834766448,
+      "hits": [
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 10.214489776728136
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 4.949679864949019
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 3.2380833568359417
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 2.339772064756911
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 2.208213888649755
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 1.856661724407875
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 1.3845121236434474
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 1.2818308193166228
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.8929026558001599
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.8417289279816339
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "本项目的语义编码模型是 BAAI/bge-small-zh-v1.5。它负责把中文文本变成向量，不负责直接写出自然语言答案。文档向量通常可以预先计算并缓存，用户提问时只计算问题向的向量。归一化向量的内 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "0661b7fd67998e32",
+            "source": "04_dense.txt，字符 0–240",
+            "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+          }
+        ]
+      },
+      "generation_ms": 2410.5815999791957,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-08",
+      "question": "小规模实验可以用 FAISS 的哪个索引做精确内积搜索？",
+      "answerable": true,
+      "reference_answer": "IndexFlatIP。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.1928000128827989,
+      "hits": [
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 19.63289168061991
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 2.3010786500097504
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 2.2822908773959742
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 2.1649485130882353
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 1.6884550066877992
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 1.6588846267109423
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 1.6068396956373645
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 1.5086213691485701
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.5369999639041941
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "小规模实验可以使用 IndexFlatIP 做精确内积搜索，不需要先训练复杂索引。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4967eb243a97ee4b",
+            "source": "04_dense.txt，字符 200–406",
+            "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+          }
+        ]
+      },
+      "generation_ms": 1557.4275999970268,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-09",
+      "question": "为什么不直接相加 BM25 和向量相似度的原始分数？",
+      "answerable": true,
+      "reference_answer": "它们数值范围不同，直接相加缺乏可比性。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.19139997311867774,
+      "hits": [
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 12.909783736250336
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 5.900753526780271
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 4.415756193640203
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 4.148526233113657
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 3.753727210998398
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 2.355127265598142
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 1.4442890647895175
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 1.2293742023122105
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.8055765537047741
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.7723770236958688
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "混合检索与排名融合\n\n混合检索同时使用关键词方法和语义向量方法，让两种方法各自给出候选文本块。BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。倒数排名融合称为 RRF。它根据候选片段在各个列表中的名次计算贡献，再把贡献相加。某片段同时被两个方法排在前面，就可能得到更靠前的融合排名。\n\nRRF 的单个列表贡献可以写成 1/(k+rank)，其中 rank 从 1 开始，k 是平滑常数。k 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+          }
+        ]
+      },
+      "generation_ms": 3998.687900020741,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-10",
+      "question": "RRF 公式中的 k 表示最后返回多少个文本块吗？",
+      "answerable": true,
+      "reference_answer": "不是，它是平滑常数。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "k 不是最终返回片段的数量。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.18599999020807445,
+      "hits": [
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 9.486479327845274
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 8.079541810109996
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 4.49834744761054
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 3.355983308691862
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 3.3054232047923935
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 2.9610769976349194
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 2.1911227935917448
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.623346970566859
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 1.1605333903105577
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.702057178231669
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "k 不是最终返回片段的数量。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "k 不是最终返回片段的数量。"
+          }
+        ]
+      },
+      "generation_ms": 1285.349399986444,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-11",
+      "question": "第一个相关检索结果出现在第二名时，倒数排名是多少？",
+      "answerable": true,
+      "reference_answer": "1/2，也就是 0.5。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.2044999855570495,
+      "hits": [
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 13.099263843993096
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 6.818431470865596
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 3.6675910155871616
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 2.582080689744986
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 1.9616998856618744
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 1.6066346384598804
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 1.5851623472740632
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 1.264625310173301
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.5301865696279613
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.5180130944103846
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2；前十名没有相关结果则为零。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "973d5d527502dd27",
+            "source": "06_evaluation.txt，字符 0–240",
+            "quote": "该问题的倒数排名为 1/2"
+          }
+        ]
+      },
+      "generation_ms": 1225.50030000275,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-12",
+      "question": "只检查引用编号存在，能证明答案正确吗？",
+      "answerable": true,
+      "reference_answer": "不能，还需要判断原文是否真正支持结论。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+        }
+      ],
+      "method": "bm25",
+      "retrieval_ms": 0.20879998919554055,
+      "hits": [
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 13.102182717154022
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 3.9917747102159584
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 3.6559003323344195
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 2.848827642504898
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 2.480971452644187
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 1.6573145520498418
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 1.5295000763413125
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.6825053763437872
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "01314a7bd0859c4a",
+            "source": "06_evaluation.txt，字符 200–425",
+            "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+          }
+        ]
+      },
+      "generation_ms": 1128.3903000003193,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-13",
+      "question": "本课程期末考试具体是哪一天？",
+      "answerable": false,
+      "reference_answer": "资料没有提供考试日期，应当拒答。",
+      "evidence": [],
+      "method": "bm25",
+      "retrieval_ms": 0.20429998403415084,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 4.046421296296764
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 2.1263299507656885
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 1.7445731176179833
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 1.1012020435869774
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.0445845227202053
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 428.3782000129577,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-14",
+      "question": "课程助教的办公室房间号是什么？",
+      "answerable": false,
+      "reference_answer": "资料没有提供办公室信息，应当拒答。",
+      "evidence": [],
+      "method": "bm25",
+      "retrieval_ms": 0.13569998554885387,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 1.8048421457405046
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 1.7445731176179833
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 1.1012020435869774
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 1.0445845227202053
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 401.9900999846868,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-15",
+      "question": "BGE 在本校课程测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有提供本校测试集的实验结果，应当拒答。",
+      "evidence": [],
+      "method": "bm25",
+      "retrieval_ms": 0.17930002650246024,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 5.441083267220115
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 4.7048516292626505
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 3.7687511618972778
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 3.0509975277615315
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 1.8596206454529538
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 1.7445731176179833
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 483.5699000104796,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-01",
+      "question": "做 RAG 是否必须从头训练一个大语言模型？",
+      "answerable": true,
+      "reference_answer": "不需要，可以使用已有的预训练语言模型。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "RAG 不要求从头训练一个大语言模型。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 11.806099995737895,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.6482192873954773
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4355357587337494
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.412963330745697
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.399700790643692
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.38561272621154785
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.3659735918045044
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.3651010990142822
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.36265212297439575
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.34759438037872314
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.32556426525115967
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "RAG 不要求从头训练一个大语言模型。课程问答可以使用已经训练好的模型，主要工作是整理课程材料、寻找证据和检查回答是否有依据。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "RAG 不要求从头训练一个大语言模型。"
+          }
+        ]
+      },
+      "generation_ms": 1210.3960000094958,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-02",
+      "question": "检索和生成分别负责什么？",
+      "answerable": true,
+      "reference_answer": "检索找相关原文，生成将原文组织成易读回答。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 9.647700004279613,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.4688122272491455
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4399152398109436
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.41266492009162903
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.4049983024597168
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.3974834084510803
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.39252668619155884
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.3764171600341797
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.37263089418411255
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.3656311631202698
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.3562989830970764
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+          }
+        ]
+      },
+      "generation_ms": 1067.7165999950375,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-03",
+      "question": "相邻文本块为什么要保留重叠？",
+      "answerable": true,
+      "reference_answer": "降低关键句子恰好被截断的风险。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 9.008500026538968,
+      "hits": [
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.5937883257865906
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.5229315161705017
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.4875582456588745
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4376591145992279
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.43160247802734375
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4072018563747406
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.39856386184692383
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.3943338990211487
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.38285544514656067
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.36764371395111084
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "相邻文本块可以保留重叠部分。重叠的作用是降低关键句子恰好被截断的风险，但重叠越大，重复内容越多，存储与检索开销也可能增加。块太短容易缺少上下文，块太长容易混入无关信息。比较块大小时应该固定资料、问题、检索方法和 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "53627593a8eb503a",
+            "source": "02_chunking.txt，字符 0–240",
+            "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+          }
+        ]
+      },
+      "generation_ms": 1511.0771000036038,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-04",
+      "question": "扫描版 PDF 没有提取到文字，该怎么办？",
+      "answerable": true,
+      "reference_answer": "先做 OCR，并人工检查提取效果。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "普通文字提取器不能直接读出文字，需要先做 OCR。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 10.272700019413605,
+      "hits": [
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.6968841552734375
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.5101313591003418
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.4787571132183075
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.4746006429195404
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.4526327848434448
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4469917118549347
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.427152544260025
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.42120614647865295
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.39378002285957336
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.35624808073043823
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "普通文字提取器不能直接读出文字，需要先做 OCR。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "00fe7d5edee1b489",
+            "source": "02_chunking.txt，字符 200–410",
+            "quote": "需要先做 OCR。"
+          }
+        ]
+      },
+      "generation_ms": 901.3679000199772,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-05",
+      "question": "在 BM25 中，一个词在整套资料里越少见会有什么影响？",
+      "answerable": true,
+      "reference_answer": "通常更有区分力，匹配它时贡献更高。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 12.906800024211407,
+      "hits": [
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.647982656955719
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.6229861974716187
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.4643191695213318
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.45451289415359497
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4507218599319458
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.44747889041900635
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.4391792118549347
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.43497782945632935
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.42353159189224243
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.40995287895202637
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "一个词在整套资料中越少见，它出现时通常越有区分力。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4c67f4f02097a7fa",
+            "source": "03_bm25.txt，字符 0–240",
+            "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+          }
+        ]
+      },
+      "generation_ms": 1076.3524000067264,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-06",
+      "question": "BM25 为什么可能漏掉用同义表达提出的问题？",
+      "answerable": true,
+      "reference_answer": "它依赖词语匹配，问题与原文用词不同时可能漏检。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 18.244100006995723,
+      "hits": [
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.6229681968688965
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.5959272384643555
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.45452117919921875
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.44127798080444336
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.4299621284008026
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.41493403911590576
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.40938735008239746
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.4026053547859192
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.3928664028644562
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.39203882217407227
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏或掉相关片段。这也是加入语义向量检索的动机。检索得分为零表示没有有效词项匹配，不应该把这种片段描述成已经找到了证据。 [1]\n中文文本通常没有天然的空格，需要先分词。问题与资料必须使用相同的分词方式，否则相同概念可能变成不同词项。BM25 的 k1 控制词频饱和，b 控制长度归一化程度。参 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "b3905595ee592201",
+            "source": "03_bm25.txt，字符 200–416",
+            "quote": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "4c67f4f02097a7fa",
+            "source": "03_bm25.txt，字符 0–240",
+            "quote": "问题与资料必须使用相同的分词方式，否则相同概念可能变成不同词项。"
+          }
+        ]
+      },
+      "generation_ms": 2405.9772999898996,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-07",
+      "question": "BGE 小模型是直接写答案，还是负责文本编码？",
+      "answerable": true,
+      "reference_answer": "负责把文本编码成向量，不负责直接写答案。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 14.292000007117167,
+      "hits": [
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.5821381211280823
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.5204911231994629
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.4982314705848694
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.48133134841918945
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.47323888540267944
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.4605453908443451
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.4433819651603699
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.4262641668319702
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.42013314366340637
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.4179542064666748
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "本项目的语义编码模型是 BAAI/bge-small-zh-v1.5。它负责把中文文本变成向量，不负责直接写出自然语言答案。文档向量通常可以预先计算并缓存，用户提问时只计算问题向及归一化向量的内 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "0661b7fd67998e32",
+            "source": "04_dense.txt，字符 0–240",
+            "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+          }
+        ]
+      },
+      "generation_ms": 1466.2711000128184,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-08",
+      "question": "小规模实验可以用 FAISS 的哪个索引做精确内积搜索？",
+      "answerable": true,
+      "reference_answer": "IndexFlatIP。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 11.662100005196407,
+      "hits": [
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.6630369424819946
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.490692138671875
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.48854345083236694
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4853935241699219
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.47489580512046814
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.45000383257865906
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.4415396451950073
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.4344673156738281
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.428794264793396
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.4250221848487854
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "小规模实验可以使用 IndexFlatIP 做精确内积搜索，不需要先训练复杂索引。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4967eb243a97ee4b",
+            "source": "04_dense.txt，字符 200–406",
+            "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+          }
+        ]
+      },
+      "generation_ms": 1084.117199992761,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-09",
+      "question": "为什么不直接相加 BM25 和向量相似度的原始分数？",
+      "answerable": true,
+      "reference_answer": "它们数值范围不同，直接相加缺乏可比性。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 11.911399982636794,
+      "hits": [
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.6574537754058838
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.592065691947937
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.5723302364349365
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.5668660402297974
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.541361927986145
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4906879663467407
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.45533865690231323
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.4456169009208679
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.4322807192802429
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.42983049154281616
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.25,
+      "generation": {
+        "status": "answered",
+        "answer": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+          }
+        ]
+      },
+      "generation_ms": 1071.2055999902077,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-10",
+      "question": "RRF 公式中的 k 表示最后返回多少个文本块吗？",
+      "answerable": true,
+      "reference_answer": "不是，它是平滑常数。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "k 不是最终返回片段的数量。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 49.942800018470734,
+      "hits": [
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.6405943036079407
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.5756633281707764
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.47257670760154724
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.4524611830711365
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.4431060552597046
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.4289049506187439
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.41483813524246216
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.41350266337394714
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.4055333435535431
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4009557068347931
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "k 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分别记录。同一列表中出现重复片段时不应重复加分。RRF 不会证明某个片段真的可以回答问题，它只改变候选结果的排序。 [1]\nk 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "6af506bac4681d70",
+            "source": "05_hybrid.txt，字符 200–420",
+            "quote": "k 不是最终返回片段的数量。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "k 不是最终返回片段的数量。"
+          }
+        ]
+      },
+      "generation_ms": 1846.6449000115972,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-11",
+      "question": "第一个相关检索结果出现在第二名时，倒数排名是多少？",
+      "answerable": true,
+      "reference_answer": "1/2，也就是 0.5。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 12.392300006467849,
+      "hits": [
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.5793001651763916
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.5474529266357422
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.48709243535995483
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4685763716697693
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.4473854899406433
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4160248041152954
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.391265869140625
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.38126808404922485
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.3723985552787781
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.36703264713287354
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "generation": {
+        "status": "answered",
+        "answer": "MRR@10 关注第一个相关结果出现得有多早：如果第一个相关结果在第二名，该问题的倒数排名为 1/2；前十名没有相关结果则为零。报告平均值时要说明样本 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "973d5d527502dd27",
+            "source": "06_evaluation.txt，字符 0–240",
+            "quote": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2；前十名没有相关结果则为零。"
+          }
+        ]
+      },
+      "generation_ms": 1447.7229000185616,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-12",
+      "question": "只检查引用编号存在，能证明答案正确吗？",
+      "answerable": true,
+      "reference_answer": "不能，还需要判断原文是否真正支持结论。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+        }
+      ],
+      "method": "dense",
+      "retrieval_ms": 11.025799991330132,
+      "hits": [
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.5952559113502502
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.5606626272201538
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.5222796201705933
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.5162689089775085
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.503630518913269
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.4855872094631195
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4704448878765106
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.46245887875556946
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.4563875198364258
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.4539569020271301
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "01314a7bd0859c4a",
+            "source": "06_evaluation.txt，字符 200–425",
+            "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+          }
+        ]
+      },
+      "generation_ms": 1010.1724999840371,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-13",
+      "question": "本课程期末考试具体是哪一天？",
+      "answerable": false,
+      "reference_answer": "资料没有提供考试日期，应当拒答。",
+      "evidence": [],
+      "method": "dense",
+      "retrieval_ms": 8.566899981815368,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.4988241195678711
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.3997429609298706
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.380062997341156
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.3717084228992462
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.343997597694397
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.33957141637802124
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.3311011791229248
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.33074355125427246
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.32788658142089844
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.32663416862487793
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 395.78890000120737,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-14",
+      "question": "课程助教的办公室房间号是什么？",
+      "answerable": false,
+      "reference_answer": "资料没有提供办公室信息，应当拒答。",
+      "evidence": [],
+      "method": "dense",
+      "retrieval_ms": 9.08819999312982,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.3633534014225006
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.3325967788696289
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.3243319094181061
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.32064133882522583
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.3192848563194275
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.3084535002708435
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.3011595904827118
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.2934679388999939
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.2852029800415039
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.28505343198776245
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 377.26300000213087,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-15",
+      "question": "BGE 在本校课程测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有提供本校测试集的实验结果，应当拒答。",
+      "evidence": [],
+      "method": "dense",
+      "retrieval_ms": 8.990900008939207,
+      "hits": [
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.5073411464691162
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.49440276622772217
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.4878086447715759
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.48774316906929016
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.48363494873046875
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.46455883979797363
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.44706401228904724
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.4357907176017761
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.41659414768218994
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.37534472346305847
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 390.47619997290894,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-01",
+      "question": "做 RAG 是否必须从头训练一个大语言模型？",
+      "answerable": true,
+      "reference_answer": "不需要，可以使用已有的预训练语言模型。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "RAG 不要求从头训练一个大语言模型。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 7.63480001478456,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.0315136476426799
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.0315136476426799
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.03057889822595705
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.029850746268656716
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.02904040404040404
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.028577260665441927
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.015625
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "RAG 不要求从头训练一个大语言模型。课程问答可以使用已经训练好的模型，主要工作是整理课程材料、寻找证据和检查回答是否有依据。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "RAG 不要求从头训练一个大语言模型。"
+          }
+        ]
+      },
+      "generation_ms": 1078.3961999986786,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-02",
+      "question": "检索和生成分别负责什么？",
+      "answerable": true,
+      "reference_answer": "检索找相关原文，生成将原文组织成易读回答。",
+      "evidence": [
+        {
+          "source": "01_rag.txt",
+          "page": null,
+          "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 6.363299995427951,
+      "hits": [
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.029957522915269395
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.029910714285714284
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.029910714285714284
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.029411764705882353
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.029273504273504274
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.029236022193768675
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "179db08abe727f55",
+            "source": "01_rag.txt，字符 0–240",
+            "quote": "检索负责找到相关的原文，生成负责把这些原文组织成易读的回答。"
+          }
+        ]
+      },
+      "generation_ms": 915.146100014681,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-03",
+      "question": "相邻文本块为什么要保留重叠？",
+      "answerable": true,
+      "reference_answer": "降低关键句子恰好被截断的风险。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 10.94750000629574,
+      "hits": [
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03055037313432836
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.030330882352941176
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.02964426877470356
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.029631255487269532
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.02946912242686891
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.02904040404040404
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.02877846790890269
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "相邻文本块可以保留重叠部分。重叠的作用是降低关键句子恰好被截断的风险，但重叠越大，重复内容越多，存储与检索开销也可能增加。块太短容易缺少上下文，块太长容易混入无关信息。比较块大小时应该固定资料、问题、检索方法和 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "53627593a8eb503a",
+            "source": "02_chunking.txt，字符 0–240",
+            "quote": "重叠的作用是降低关键句子恰好被截断的风险"
+          }
+        ]
+      },
+      "generation_ms": 1372.863700002199,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-04",
+      "question": "扫描版 PDF 没有提取到文字，该怎么办？",
+      "answerable": true,
+      "reference_answer": "先做 OCR，并人工检查提取效果。",
+      "evidence": [
+        {
+          "source": "02_chunking.txt",
+          "page": null,
+          "quote": "普通文字提取器不能直接读出文字，需要先做 OCR。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 6.695499992929399,
+      "hits": [
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.03057889822595705
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.03055037313432836
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.030536130536130537
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.03021353930031804
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.02964426877470356
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.029211087420042643
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "扫描版 PDF 的页面可能只有图片，普通文字提取器不能直接读出文字，需要先做 OCR。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "00fe7d5edee1b489",
+            "source": "02_chunking.txt，字符 200–410",
+            "quote": "需要先做 OCR。"
+          }
+        ]
+      },
+      "generation_ms": 885.2780000015628,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-05",
+      "question": "在 BM25 中，一个词在整套资料里越少见会有什么影响？",
+      "answerable": true,
+      "reference_answer": "通常更有区分力，匹配它时贡献更高。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 9.206899994751438,
+      "hits": [
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.029957522915269395
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.029877369007803793
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.028814262023217248
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.028814262023217248
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "一个词在整套资料中越少见，它出现时通常越有区分力。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4c67f4f02097a7fa",
+            "source": "03_bm25.txt，字符 0–240",
+            "quote": "一个词在整套资料中越少见，它出现时通常越有区分力。"
+          }
+        ]
+      },
+      "generation_ms": 950.5550999892876,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-06",
+      "question": "BM25 为什么可能漏掉用同义表达提出的问题？",
+      "answerable": true,
+      "reference_answer": "它依赖词语匹配，问题与原文用词不同时可能漏检。",
+      "evidence": [
+        {
+          "source": "03_bm25.txt",
+          "page": null,
+          "quote": "如果问题用了同义表达，原文中没有相同词语，BM25 可能漏掉相关片段。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 9.474699996644631,
+      "hits": [
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.0304147465437788
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.029910714285714284
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.029877369007803793
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.029631255487269532
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.029418126757516764
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.029273504273504274
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.029236022193768675
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 2313.3796000038274,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-07",
+      "question": "BGE 小模型是直接写答案，还是负责文本编码？",
+      "answerable": true,
+      "reference_answer": "负责把文本编码成向量，不负责直接写答案。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 8.981899998616427,
+      "hits": [
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.031009615384615385
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.03007688828584351
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.03007688828584351
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.028991596638655463
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.028985507246376812
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.028594771241830064
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "本项目的语义编码模型是 BAAI/bge-small-zh-v1.5。它负责把中文文本变成向量，不负责直接写出自然语言答案。文档向量通常可以预先计算并缓存，用户提问时只计算问题向的向量。归一化向量的内 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "0661b7fd67998e32",
+            "source": "04_dense.txt，字符 0–240",
+            "quote": "它负责把中文文本变成向量，不负责直接写出自然语言答案。"
+          }
+        ]
+      },
+      "generation_ms": 1379.765799996676,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-08",
+      "question": "小规模实验可以用 FAISS 的哪个索引做精确内积搜索？",
+      "answerable": true,
+      "reference_answer": "IndexFlatIP。",
+      "evidence": [
+        {
+          "source": "04_dense.txt",
+          "page": null,
+          "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 10.518600000068545,
+      "hits": [
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03036576949620428
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.030090497737556562
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.029877369007803793
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.029437229437229435
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.014925373134328358
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "小规模实验可以使用 IndexFlatIP 做精确内积搜索，不需要先训练复杂索引。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4967eb243a97ee4b",
+            "source": "04_dense.txt，字符 200–406",
+            "quote": "小规模实验可以使用 IndexFlatIP 做精确内积搜索"
+          }
+        ]
+      },
+      "generation_ms": 951.0293000203092,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-09",
+      "question": "为什么不直接相加 BM25 和向量相似度的原始分数？",
+      "answerable": true,
+      "reference_answer": "它们数值范围不同，直接相加缺乏可比性。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 9.700299997348338,
+      "hits": [
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.031024531024531024
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.031009615384615385
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.028814262023217248
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.02877846790890269
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.028370221327967807
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "generation": {
+        "status": "answered",
+        "answer": "混合检索与排名融合\n\n混合检索同时使用关键词方法和语义向量方法，让两种方法各自给出候选文本块。BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。倒数排名融合称为 RRF。它根据候选片段在各个列表中的名次计算贡献，再把贡献相加。某片段同时被两个方法排在前面，就可能得到更靠前的融合排名。\n\nRRF 的单个列表贡献可以写成 1/(k+rank)，其中 rank 从 1 开始，k 是平滑常数。k 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "BM25 的数值范围与向量相似度不同，直接相加原始分数往往缺乏可比性。"
+          }
+        ]
+      },
+      "generation_ms": 2393.5961999814026,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-10",
+      "question": "RRF 公式中的 k 表示最后返回多少个文本块吗？",
+      "answerable": true,
+      "reference_answer": "不是，它是平滑常数。",
+      "evidence": [
+        {
+          "source": "05_hybrid.txt",
+          "page": null,
+          "quote": "k 不是最终返回片段的数量。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 7.400000002235174,
+      "hits": [
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.031746031746031744
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.030090497737556562
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03007688828584351
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.028594771241830064
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.028577260665441927
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.028577260665441927
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "k 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分别记录。同一列表中出现重复片段时不应重复加分。RRF 不会证明某个片段真的可以回答问题，它只改变候选结果的排序。 [1]\nk 不是最终返回片段的数量。候选数量、k 值和最终返回数量需要在实验中分 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "6af506bac4681d70",
+            "source": "05_hybrid.txt，字符 200–420",
+            "quote": "k 不是最终返回片段的数量。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "aec18bf5b6475707",
+            "source": "05_hybrid.txt，字符 0–240",
+            "quote": "k 不是最终返回片段的数量。"
+          }
+        ]
+      },
+      "generation_ms": 1727.9800999967847,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-11",
+      "question": "第一个相关检索结果出现在第二名时，倒数排名是多少？",
+      "answerable": true,
+      "reference_answer": "1/2，也就是 0.5。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 18.326499994145706,
+      "hits": [
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.03125
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.02967032967032967
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.02964426877470356
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.02900988017658188
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.028594771241830064
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "answered",
+        "answer": "MRR@10 关注第一个相关结果出现得有多早：如果第一个相关结果在第二名，该问题的倒数排名为 1/2；前十名没有相关结果则为零。报告平均值时要说明样本 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "973d5d527502dd27",
+            "source": "06_evaluation.txt，字符 0–240",
+            "quote": "如果第一个相关结果在第二名，该问题的倒数排名为 1/2；前十名没有相关结果则为零。"
+          }
+        ]
+      },
+      "generation_ms": 1398.0332000064664,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-12",
+      "question": "只检查引用编号存在，能证明答案正确吗？",
+      "answerable": true,
+      "reference_answer": "不能，还需要判断原文是否真正支持结论。",
+      "evidence": [
+        {
+          "source": "06_evaluation.txt",
+          "page": null,
+          "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+        }
+      ],
+      "method": "hybrid",
+      "retrieval_ms": 8.804999990388751,
+      "hits": [
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.030158730158730156
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.030117753623188408
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.014705882352941176
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "01314a7bd0859c4a",
+            "source": "06_evaluation.txt，字符 200–425",
+            "quote": "仅检查引用编号存在，或者引用语句确实出现在原文中，还不足以证明答案正确。"
+          }
+        ]
+      },
+      "generation_ms": 1039.856699993834,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-13",
+      "question": "本课程期末考试具体是哪一天？",
+      "answerable": false,
+      "reference_answer": "资料没有提供考试日期，应当拒答。",
+      "evidence": [],
+      "method": "hybrid",
+      "retrieval_ms": 8.986899978481233,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.031746031746031744
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.0315136476426799
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.030834914611005692
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03055037313432836
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.014285714285714285
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 434.35029999818653,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-14",
+      "question": "课程助教的办公室房间号是什么？",
+      "answerable": false,
+      "reference_answer": "资料没有提供办公室信息，应当拒答。",
+      "evidence": [],
+      "method": "hybrid",
+      "retrieval_ms": 7.245599990710616,
+      "hits": [
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.0315136476426799
+        },
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.03125
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.031024531024531024
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "00fe7d5edee1b489",
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "53627593a8eb503a",
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.014285714285714285
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 416.38789998251013,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "demo-15",
+      "question": "BGE 在本校课程测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有提供本校测试集的实验结果，应当拒答。",
+      "evidence": [],
+      "method": "hybrid",
+      "retrieval_ms": 10.46170000336133,
+      "hits": [
+        {
+          "chunk_id": "973d5d527502dd27",
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "b3905595ee592201",
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "e6e887e1e2c5dd60",
+          "score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "6af506bac4681d70",
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "0661b7fd67998e32",
+          "score": 0.030330882352941176
+        },
+        {
+          "chunk_id": "179db08abe727f55",
+          "score": 0.029437229437229435
+        },
+        {
+          "chunk_id": "01314a7bd0859c4a",
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "aec18bf5b6475707",
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "4967eb243a97ee4b",
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "4c67f4f02097a7fa",
+          "score": 0.014492753623188406
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 366.42430000938475,
+      "human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    }
+  ],
+  "note": "开发演示复跑记录；保留摘要、逐题排名编号和生成结果，省略可由资料重建的重复片段全文。人工正确性与引用支持尚未评分。",
+  "command": "uv run --extra dense python evaluate.py --methods bm25 dense hybrid --generate --output outputs/demo-evaluation-v2.json",
+  "chunking": {
+    "chunk_size": 240,
+    "overlap": 40,
+    "strategy": "fixed_character_window_per_page"
+  },
+  "hardware": {
+    "system": "Windows x64",
+    "embedding_device": "CPU",
+    "generation_gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "gpu_memory_mib": 8151,
+    "ram_gib": 16
+  },
+  "code_sha256": {
+    "prepare.py": "ce0e8e351000f651dad7043468e37e0480d47d53615fc005fd094a1d524ccad1",
+    "retrieve.py": "02da833b441cac81efc4f966e8ab38b859d17a943260883b17e0054fd64811f1",
+    "answer.py": "c3c0e509383ec239fa474bfe0b23af866ae96d7b15c73ca1d7d63a7dacb1027b",
+    "evaluate.py": "b8f91a248ebd2767279d61751ba24778d6559ed6feb04f086b1c6fcc287c79bb",
+    "app.py": "4606333d5cb2868e3632f149457e9f7b0cf923c3806a91a9ee1ea61112650bc7"
+  },
+  "development_fix": {
+    "change": "使用数字短编号并映射回真实片段编号，简化回答提示词；演示题已用于开发，不能视作独立测试集。",
+    "previous_prompt_sha256": "6d70ac3b8a4106ad32dc9c9090abedaa26d61f045c45a59816589120180b8d69",
+    "previous_failure_counts": {
+      "bm25": 8,
+      "dense": 2,
+      "hybrid": 3
+    }
+  }
+}

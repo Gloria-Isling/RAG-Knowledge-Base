@@ -1,0 +1,197 @@
+"""不下载模型的回归检查；真实 BGE/Ollama 运行另外记录在开发日志。"""
+
+import io
+import json
+import math
+import tempfile
+import unittest
+import warnings
+from pathlib import Path
+from unittest.mock import patch
+
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+from answer import generate_answer, validate_answer
+from evaluate import load_questions, retrieval_metrics, summarize
+from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
+from retrieve import BM25, Retriever, reciprocal_rank_fusion
+
+
+def record(chunk_id, text, source="notes.txt"):
+    return {
+        "chunk_id": chunk_id,
+        "text": text,
+        "source": source,
+        "page": None,
+        "start": 0,
+        "end": len(text),
+    }
+
+
+class PreparationTests(unittest.TestCase):
+    def test_coverage_overlap_and_stable_ids(self):
+        content = "甲乙丙丁戊己庚辛壬癸子丑寅卯".encode()
+        chunks = chunk_document("notes.txt", content, chunk_size=6, overlap=2)
+        self.assertEqual([c["start"] for c in chunks], [0, 4, 8])
+        text = chunks[0]["text"] + "".join(c["text"][2:] for c in chunks[1:])
+        self.assertEqual(text, content.decode())
+        self.assertEqual(chunks, chunk_document("notes.txt", content, 6, 2))
+        self.assertTrue(all(c["page"] is None for c in chunks))
+
+    def test_parameter_errors(self):
+        for size, overlap in [(0, 0), (10, 10), (10, -1)]:
+            with self.assertRaises(ValueError):
+                chunk_document("a.txt", b"text", size, overlap)
+
+    def test_utf8_bom_cleaning_and_empty_input(self):
+        chunks = chunk_document("a.txt", "\ufeff甲\r\n\r\n乙".encode("utf-8"))
+        self.assertEqual(chunks[0]["text"], "甲\n\n乙")
+        self.assertEqual(chunk_document("a.txt", b"  \n "), [])
+        self.assertEqual(clean_text("  a\t b\r\n\r\n\r\nc  "), "a b\n\nc")
+
+    def test_pdf_keeps_page_numbers_and_warns_about_blank_pages(self):
+        writer = PdfWriter()
+        for text in ("page one", "page two"):
+            page = writer.add_blank_page(width=200, height=200)
+            font = DictionaryObject(
+                {
+                    NameObject("/Type"): NameObject("/Font"),
+                    NameObject("/Subtype"): NameObject("/Type1"),
+                    NameObject("/BaseFont"): NameObject("/Helvetica"),
+                }
+            )
+            page[NameObject("/Resources")] = DictionaryObject(
+                {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+            )
+            stream = DecodedStreamObject()
+            stream.set_data(f"BT /F1 12 Tf 10 100 Td ({text}) Tj ET".encode())
+            page[NameObject("/Contents")] = stream
+        writer.add_blank_page(width=200, height=200)
+        buffer = io.BytesIO()
+        writer.write(buffer)
+        with warnings.catch_warnings(record=True) as notices:
+            warnings.simplefilter("always")
+            chunks = chunk_document("lecture.pdf", buffer.getvalue())
+        self.assertEqual([c["page"] for c in chunks], [1, 2])
+        self.assertEqual([c["text"] for c in chunks], ["page one", "page two"])
+        self.assertTrue(any("第 3 页" in str(notice.message) for notice in notices))
+
+    def test_nested_sources_and_round_trip(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            for name in ("chapter1", "chapter2"):
+                (folder / name).mkdir()
+                (folder / name / "same.txt").write_text("课程资料", encoding="utf-8")
+            chunks = prepare_folder(folder)
+            self.assertEqual(len({c["chunk_id"] for c in chunks}), 2)
+            output = folder / "chunks.jsonl"
+            save_chunks(chunks, output)
+            self.assertEqual(load_chunks(output), chunks)
+
+
+class RetrievalTests(unittest.TestCase):
+    def test_bm25_matches_hand_calculation(self):
+        index = BM25([record("1", "apple apple"), record("2", "banana")])
+        hits = index.search("apple", 5)
+        expected = math.log(2) * 2 * 2.5 / (2 + 1.5 * (0.25 + 0.75 * 2 / 1.5))
+        self.assertEqual(len(hits), 1)
+        self.assertAlmostEqual(hits[0]["score"], expected)
+
+    def test_no_match_and_blank_query_do_not_fabricate_evidence(self):
+        index = Retriever([record("1", "检索增强生成")])
+        self.assertEqual(index.search("xyzzynotfound"), [])
+        self.assertEqual(index.search("？！"), [])
+        self.assertEqual(index.search("  "), [])
+
+    def test_rrf_uses_ranks_and_does_not_count_duplicates_twice(self):
+        first, second = record("1", "甲"), record("2", "乙")
+        hits = reciprocal_rank_fusion([[first, first], [second, first]], 2)
+        self.assertEqual(hits[0]["chunk_id"], "1")
+        self.assertAlmostEqual(hits[0]["score"], 1 / 61 + 1 / 62)
+
+    def test_invalid_search_parameters(self):
+        index = Retriever([record("1", "abc")])
+        with self.assertRaises(ValueError):
+            index.search("abc", top_k=0)
+        with self.assertRaises(ValueError):
+            index.search("abc", method="unknown")
+
+
+class EvaluationTests(unittest.TestCase):
+    def test_recall_deduplicates_overlap_and_mrr_uses_first_match(self):
+        evidence = [{"source": "notes.txt", "page": None, "quote": text} for text in ("甲", "乙")]
+        hits = [record("0", "无关"), record("1", "甲"), record("2", "甲")]
+        metrics = retrieval_metrics(hits, evidence)
+        self.assertEqual(metrics, {"recall_at_5": 0.5, "mrr_at_10": 0.5})
+
+    def test_demo_annotations_match_default_chunks(self):
+        chunks = prepare_folder(ROOT / "data/demo/notes")
+        questions = load_questions(ROOT / "data/demo/questions.jsonl", chunks)
+        self.assertEqual(sum(q["answerable"] for q in questions), 12)
+        self.assertEqual(sum(not q["answerable"] for q in questions), 3)
+
+    def test_failures_are_not_counted_as_correct_abstentions(self):
+        rows = [
+            {"answerable": False, "retrieval_ms": 1, "generation": {"status": "invalid_output"}},
+            {"answerable": False, "retrieval_ms": 2, "generation": {"status": "abstained"}},
+        ]
+        summary = summarize(rows, generated=True)
+        self.assertEqual(summary["unanswerable_abstention_rate"], 0.5)
+        self.assertEqual(summary["generation_failure_count"], 1)
+        self.assertIsNone(summary["recall_at_5"])
+
+
+class AnswerTests(unittest.TestCase):
+    def setUp(self):
+        self.hits = [record("stable-hash-id", "重叠降低句子被截断的风险。")]
+        self.payload = {
+            "abstain": False,
+            "sentences": [
+                {
+                    "text": "重叠有助于保留完整信息。",
+                    "source_id": "1",
+                    "quote": "重叠降低句子被截断的风险。",
+                }
+            ],
+        }
+
+    def test_valid_citation_is_traceable(self):
+        result = validate_answer(self.payload, self.hits)
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["citations"][0]["chunk_id"], "stable-hash-id")
+
+    def test_unknown_citations_and_fabricated_quotes_are_rejected(self):
+        for key, value in (("source_id", "missing"), ("quote", "不在原文中的说法")):
+            payload = json.loads(json.dumps(self.payload))
+            payload["sentences"][0][key] = value
+            with self.assertRaises(ValueError):
+                validate_answer(payload, self.hits)
+
+    def test_no_evidence_skips_model_call(self):
+        with patch("answer.urlopen") as call:
+            self.assertEqual(generate_answer("问题", [])["status"], "no_evidence")
+            call.assert_not_called()
+
+    def test_malformed_model_output_is_a_failure_not_a_successful_refusal(self):
+        response = io.BytesIO(
+            json.dumps({"done": True, "message": {"content": "not json"}}).encode()
+        )
+        with patch("answer.urlopen", return_value=response):
+            self.assertEqual(generate_answer("问题", self.hits)["status"], "invalid_output")
+
+
+class InterfaceTests(unittest.TestCase):
+    def test_default_ui_and_bm25_submit(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=30)
+        self.assertEqual(len(app.exception), 0)
+        app.button[0].click().run(timeout=30)
+        self.assertEqual(len(app.exception), 0)
+        self.assertGreater(len(app.expander), 0)
+        self.assertTrue(any("重叠" in element.value for element in app.text))
+
+
+if __name__ == "__main__":
+    unittest.main()
