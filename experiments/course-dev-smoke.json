@@ -1,0 +1,4284 @@
+{
+  "created_at_utc": "2026-12-10T16:22:56.467433+00:00",
+  "data_role": "AI 起草课程题库；人工复核待完成",
+  "split": "dev",
+  "corpus_sha256": "4e1e3ca1833b0b80fb65954ffc47fef4d7187dd0d54d41c7e38297c11ee89c0d",
+  "questions_sha256": "798dbae0360d42a32204159462ec9f17bfd74e6fd4141c0d1ae2cc1c84280cb1",
+  "chunk_count": 385,
+  "code_sha256": {
+    "prepare.py": "9bb53cb23a0a0cf3957988d86a0b95ca430b6c9cfc06f7e5a0595131b8818af9",
+    "retrieve.py": "26b48ac269769a7786d04fb592246b1e3f3e3357801284d2bacfdc6f7a6da240",
+    "answer.py": "f60dd6d5d6cda36299d40a7df6cb5650b56fa23681f1e0c16559a3f4920570bd",
+    "evaluate.py": "2697543e9552ccc46a2b7d930191963c7d01f4a49c6826c8b9694913d72d9c28"
+  },
+  "run_key": "105be6257d2772597b17699df1822d29781d61f3e9268363dad93b7cf745bfb4",
+  "python": "3.12.14",
+  "packages": {
+    "pypdf": "7.3.1",
+    "jieba": "0.42.1",
+    "streamlit": "1.68.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "4.57.6",
+    "faiss-cpu": "1.16.1",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "config": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "candidates": 20,
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "device": "cpu",
+    "cpu_threads": 4,
+    "retrieval_repeats": 3,
+    "reranker_model": "BAAI/bge-reranker-base",
+    "reranker_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "generation_enabled": true,
+    "generation_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "generation_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "generation_options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 768
+    },
+    "generation_context_top_k": 5,
+    "prompt_sha256": "47f0ad24d2b94171f6bc954e9847f3c412ac488f8b17ced5346564a0b9c9fc86"
+  },
+  "metric_definition": "Recall@5 按标注原文证据计召回；同一证据出现在多个重叠块只算一次。MRR@10 取第一个包含任一证据的结果。",
+  "setup_seconds": {
+    "bm25_index": 0.6386029999994207,
+    "dense_load_and_index": 10.32516140001826
+  },
+  "summary": {
+    "bm25": {
+      "answerable_count": 8,
+      "unanswerable_count": 2,
+      "recall_at_5": 0.625,
+      "mrr_at_10": 0.46785714285714286,
+      "retrieval_ms_mean": 1.4512999972794205,
+      "retrieval_ms_median": 1.0226500016869977,
+      "retrieval_ms_p95": 3.22099999175407,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 2,
+      "generation_ms_median": 1620.1150999841047,
+      "generation_ms_p95": 7611.347099998966,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    },
+    "dense": {
+      "answerable_count": 8,
+      "unanswerable_count": 2,
+      "recall_at_5": 0.625,
+      "mrr_at_10": 0.39791666666666664,
+      "retrieval_ms_mean": 14.368040004046634,
+      "retrieval_ms_median": 14.13904999208171,
+      "retrieval_ms_p95": 20.17820000764914,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 2,
+      "generation_ms_median": 1849.339249994955,
+      "generation_ms_p95": 3014.839799987385,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    },
+    "hybrid": {
+      "answerable_count": 8,
+      "unanswerable_count": 2,
+      "recall_at_5": 0.625,
+      "mrr_at_10": 0.5386904761904762,
+      "retrieval_ms_mean": 19.713109999429435,
+      "retrieval_ms_median": 18.037300018477254,
+      "retrieval_ms_p95": 33.76699998625554,
+      "unanswerable_abstention_rate": 1.0,
+      "answerable_false_abstention_rate": 0.0,
+      "generation_failure_count": 1,
+      "generation_ms_median": 1773.9967499946943,
+      "generation_ms_p95": 3686.2920000276063,
+      "answer_correctness_human": null,
+      "citation_support_human": null
+    }
+  },
+  "records": [
+    {
+      "id": "text-preprocessing-01",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "模型不直接接受字符串词元时，词表起什么作用？",
+      "answerable": true,
+      "reference_answer": "把字符串词元映射为数字索引。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "用来将字符串类型的词元映射到从$0$开始的数字索引中",
+          "start": 620,
+          "end": 646
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 1.0390999959781766,
+      "retrieval_ms_samples": [
+        1.3738999841734767,
+        1.0390999959781766,
+        0.9660999930929393
+      ],
+      "hits": [
+        {
+          "chunk_id": "3e649b7ab1b96c16",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 16.101542725178568
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 12.808247814990013
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 12.377936835047636
+        },
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 12.001045207462532
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 11.663571616304383
+        },
+        {
+          "chunk_id": "ea0a52ee4eed380d",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 11.536257894662462
+        },
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 10.990586838497865
+        },
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 10.112747752406401
+        },
+        {
+          "chunk_id": "4cfadb75f1da1c85",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 9.710251073283253
+        },
+        {
+          "chunk_id": "f8f992e6feeaba75",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 9.230572063809088
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 7611.347099998966,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-02",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "文本预处理通常以哪种序列形式把文本交给模型？",
+      "answerable": true,
+      "reference_answer": "转换成数字索引序列。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "将文本转换为数字索引序列，方便模型操作。",
+          "start": 221,
+          "end": 241
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 1.0062000073958188,
+      "retrieval_ms_samples": [
+        1.3636999938171357,
+        1.0062000073958188,
+        0.8923000132199377
+      ],
+      "hits": [
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 17.05944175862266
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 16.78799916770611
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 14.005605746228001
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 13.092512494189508
+        },
+        {
+          "chunk_id": "461641cc56b7f692",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 11.38581079282249
+        },
+        {
+          "chunk_id": "86277ee9604ac462",
+          "source": "beam-search.txt",
+          "source_sha256": "1bb0e3221fcdfafdf7a06d53e8d5b2ae19429c0d360d8cb57e58200b9f0af719",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 10.489788390542856
+        },
+        {
+          "chunk_id": "1fefcb81b32e7736",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 9.990310024102815
+        },
+        {
+          "chunk_id": "2d6a29af856baa8f",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 9.742023885106631
+        },
+        {
+          "chunk_id": "14f013e79ce0b284",
+          "source": "beam-search.txt",
+          "source_sha256": "1bb0e3221fcdfafdf7a06d53e8d5b2ae19429c0d360d8cb57e58200b9f0af719",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 9.363421077779442
+        },
+        {
+          "chunk_id": "547900ad61ec1a41",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 2800,
+          "end": 2989,
+          "score": 8.978868462195718
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "generation": {
+        "status": "answered",
+        "answer": "将文本转换为数字索引序列，方便模型操作 [1]\n将文本拆分为词元，构建词表将词元字符串映射为数字索引，并将文本数据转换为词元索引以供模型操作 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "5b128f584696a0de",
+            "source": "text-preprocessing.txt，字符 0–240",
+            "quote": "将文本转换为数字索引序列，方便模型操作"
+          },
+          {
+            "number": 2,
+            "chunk_id": "3c1be8dcc48e04f5",
+            "source": "text-preprocessing.txt，字符 1200–1266",
+            "quote": "将文本拆分为词元，构建词表将词元字符串映射为数字索引，并将文本数据转换为词元索引以供模型操作"
+          }
+        ]
+      },
+      "generation_ms": 2329.731300007552,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-03",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "词表里删掉很少出现的词元，主要有什么目的？",
+      "answerable": true,
+      "reference_answer": "降低处理词表的复杂性。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "很少出现的词元通常被移除，这可以降低复杂性。",
+          "start": 732,
+          "end": 754
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 1.1929000029340386,
+      "retrieval_ms_samples": [
+        1.3829999952577055,
+        0.9639000054448843,
+        1.1929000029340386
+      ],
+      "hits": [
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 13.032024752245992
+        },
+        {
+          "chunk_id": "2a26ff946632977b",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 2800,
+          "end": 3040,
+          "score": 11.825014038910012
+        },
+        {
+          "chunk_id": "e7ca382c8b196ce5",
+          "source": "gru.txt",
+          "source_sha256": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 9.607652844703079
+        },
+        {
+          "chunk_id": "f8f992e6feeaba75",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 9.55465818677362
+        },
+        {
+          "chunk_id": "ea0a52ee4eed380d",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 9.444115511412114
+        },
+        {
+          "chunk_id": "405e668b3aec9374",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 9.134003764629078
+        },
+        {
+          "chunk_id": "effc9fa5a53c0fd9",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 9.096490633285388
+        },
+        {
+          "chunk_id": "164cd9a53de634f5",
+          "source": "lstm.txt",
+          "source_sha256": "0123218d8477924aaa6d575a0527c70b91b111167dddcb1fe9e6f0fcb40caff1",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 8.595982145541601
+        },
+        {
+          "chunk_id": "861d1e2236baedc5",
+          "source": "approx-training.txt",
+          "source_sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 8.425333939245114
+        },
+        {
+          "chunk_id": "cfb3c819c482aada",
+          "source": "gru.txt",
+          "source_sha256": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 7.962459995710005
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "很少出现的词元通常被移除，这可以降低复杂性。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "58ee224eb61f91e1",
+            "source": "text-preprocessing.txt，字符 600–840",
+            "quote": "很少出现的词元通常被移除，这可以降低复杂性。"
+          }
+        ]
+      },
+      "generation_ms": 1383.2154999836348,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-04",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "时光机器文本预处理示例怎样处理标点和字母大小写？",
+      "answerable": true,
+      "reference_answer": "忽略标点符号和字母大写。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "为简单起见，我们在这里忽略了标点符号和字母大写。",
+          "start": 376,
+          "end": 400
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 2.189199993154034,
+      "retrieval_ms_samples": [
+        2.189199993154034,
+        1.8104000191669911,
+        2.376199990976602
+      ],
+      "hits": [
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 20.813745594100627
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 16.331161653500022
+        },
+        {
+          "chunk_id": "a83369c3a827091a",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 13.313080132077257
+        },
+        {
+          "chunk_id": "66ee121099817e02",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 12.72681229053102
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 10.880188536481366
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 9.489410785471952
+        },
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 9.309804751240286
+        },
+        {
+          "chunk_id": "09894dd9af389845",
+          "source": "lstm.txt",
+          "source_sha256": "0123218d8477924aaa6d575a0527c70b91b111167dddcb1fe9e6f0fcb40caff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 8.026317788950866
+        },
+        {
+          "chunk_id": "e059f39ec86361aa",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 7.785130104183678
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 7.337803611635842
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "answered",
+        "answer": "为简单起见，我们在这里忽略了标点符号和字母大写。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "c25aa4d914d17eb7",
+            "source": "text-preprocessing.txt，字符 200–440",
+            "quote": "为简单起见，我们在这里忽略了标点符号和字母大写。"
+          }
+        ]
+      },
+      "generation_ms": 1346.2467000063043,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-05",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "本课程最终要求使用的中文分词词典下载地址是什么？",
+      "answerable": false,
+      "reference_answer": "教材未规定本课程必须使用的词典或下载地址。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 2.957699995022267,
+      "retrieval_ms_samples": [
+        3.90110001899302,
+        2.957699995022267,
+        1.7030999879352748
+      ],
+      "hits": [
+        {
+          "chunk_id": "a402018d54d9963e",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 7.82498867843008
+        },
+        {
+          "chunk_id": "f0109f376fbf697f",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 7.704578158147581
+        },
+        {
+          "chunk_id": "b37020e215bb84e8",
+          "source": "bptt.txt",
+          "source_sha256": "d5889cb760f874b446675bd1c27fd7539c5f9a464fae31bf6774484b5ee1367e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 7.443292547757904
+        },
+        {
+          "chunk_id": "d06b134888f0a3d7",
+          "source": "attention-scoring.txt",
+          "source_sha256": "ceeb42861b91a420b07787bac2b5c293e422a9128baabf2679f4617653c768b6",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 6.807324603546887
+        },
+        {
+          "chunk_id": "32ef0fb4e5f72580",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 6.62396696146738
+        },
+        {
+          "chunk_id": "50a413c28bf0e411",
+          "source": "approx-training.txt",
+          "source_sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 6.008454945686017
+        },
+        {
+          "chunk_id": "0aab2db5843d8d03",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 5.777331192554573
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 5.636305673947183
+        },
+        {
+          "chunk_id": "2b52b60f58d462ef",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 5.5916719843987455
+        },
+        {
+          "chunk_id": "88a39fa484e2b77b",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 5.564778911644695
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 554.2770000174642,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-01",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "word2vec 和 GloVe 的同词表示为何难以处理一词多义？",
+      "answerable": true,
+      "reference_answer": "同一词被赋予固定的预训练向量，不考虑上下文。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "word2vec和GloVe都将相同的预训练向量分配给同一个词",
+          "start": 206,
+          "end": 237
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 3.22099999175407,
+      "retrieval_ms_samples": [
+        3.22099999175407,
+        2.8212000033818185,
+        3.772299998672679
+      ],
+      "hits": [
+        {
+          "chunk_id": "c1151f01cab12571",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5000,
+          "end": 5240,
+          "score": 19.245079656633457
+        },
+        {
+          "chunk_id": "5ad4e326413e9d82",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 17.082814815080777
+        },
+        {
+          "chunk_id": "2b52b60f58d462ef",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 14.663301481755866
+        },
+        {
+          "chunk_id": "a047071e538e69f4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5200,
+          "end": 5440,
+          "score": 14.43111971601288
+        },
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 11.424850115805816
+        },
+        {
+          "chunk_id": "4d21565b44d60502",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 11.202538767972422
+        },
+        {
+          "chunk_id": "78690e6acd7159ec",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 9.903402867615162
+        },
+        {
+          "chunk_id": "540114ff7b8f450f",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 8.749270381047237
+        },
+        {
+          "chunk_id": "3c2164d532266137",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 8.311204132747866
+        },
+        {
+          "chunk_id": "1fefcb81b32e7736",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 8.015683249155847
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "answered",
+        "answer": "小结\n\n* word2vec和GloVe等词嵌入模型与上下文无关。它们将相同的预训练向量赋给同一个词，而不考虑词的上下文（如果有的话）。它们很难处理好自然语言中的一词多义或复杂语义。\n* 对于上下文敏 [1]\n实验。例如，word2vec和GloVe都将相同的预训练向量分配给同一个词，而不考虑词的上下文（如果有的话）。形式上，任何词元$x$的上下文无关表示是函数$f(x)$，其仅将$x$作为其输入。考虑到\n [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "c1151f01cab12571",
+            "source": "bert.txt，字符 5000–5240",
+            "quote": "它们将相同的预训练向量赋给同一个词，而不考虑词的上下文（如果有的话）。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "5ad4e326413e9d82",
+            "source": "bert.txt，字符 200–440",
+            "quote": "在“a crane is flying”（一只鹤在飞）和“a crane driver came”（一名吊车司机来了）的上下文中，“crane”一词有完全不同的含义；因此，同一个词可以根据上下文被赋予不同的"
+          }
+        ]
+      },
+      "generation_ms": 4293.914000008954,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-02",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 输入表示由哪三类嵌入相加得到？",
+      "answerable": true,
+      "reference_answer": "词元嵌入、片段嵌入和位置嵌入。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。",
+          "start": 5410,
+          "end": 5439
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 0.7727000047452748,
+      "retrieval_ms_samples": [
+        1.2085000053048134,
+        0.7727000047452748,
+        0.7245000160764903
+      ],
+      "hits": [
+        {
+          "chunk_id": "7f63454d35d81e68",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 15.52439047371839
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 11.799217342262622
+        },
+        {
+          "chunk_id": "a047071e538e69f4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5200,
+          "end": 5440,
+          "score": 11.24641304807919
+        },
+        {
+          "chunk_id": "ced5bb78980a9776",
+          "source": "self-attention.txt",
+          "source_sha256": "6172cd42f59ed834abe6a729ef1efd8bdc42c3941d0d099a17dfa56b502873ee",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 10.595528606897307
+        },
+        {
+          "chunk_id": "b07cc01f9b63a2e6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2800,
+          "end": 3040,
+          "score": 10.26530952516264
+        },
+        {
+          "chunk_id": "d12c0aa0108b5a93",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2600,
+          "end": 2840,
+          "score": 10.011405714051527
+        },
+        {
+          "chunk_id": "e84529751fbfa5a4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3000,
+          "end": 3240,
+          "score": 9.603050020635179
+        },
+        {
+          "chunk_id": "240d1058c6eb540c",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 8.91224045293513
+        },
+        {
+          "chunk_id": "c726cadecead1758",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 8.881604186013266
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 8.833185323073808
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 3509.738099994138,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-03",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "原始 BERT 的两个预训练任务是什么？",
+      "answerable": true,
+      "reference_answer": "掩蔽语言模型和下一句预测。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "预训练包括两个任务：掩蔽语言模型和下一句预测。",
+          "start": 5442,
+          "end": 5465
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 0.4354999982751906,
+      "retrieval_ms_samples": [
+        0.8160000143107027,
+        0.4354999982751906,
+        0.4042000218760222
+      ],
+      "hits": [
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 17.219088348954386
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 16.594014801728907
+        },
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 15.945737364932342
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 13.40115048804384
+        },
+        {
+          "chunk_id": "7b27d4e6bae99d2b",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 13.289157544471415
+        },
+        {
+          "chunk_id": "45d4a85b87b484c0",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4600,
+          "end": 4840,
+          "score": 12.70761602813287
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 12.656696838900455
+        },
+        {
+          "chunk_id": "2f97e8592d8760f6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 9.35405309718133
+        },
+        {
+          "chunk_id": "5c91375701a5689c",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3400,
+          "end": 3640,
+          "score": 8.695049444477961
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 8.63048315989826
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1,
+      "generation": {
+        "status": "answered",
+        "answer": "预训练包括以下两个任务：掩蔽语言模型和下一句预测。 [1]\n以便于两个预训练任务：遮蔽语言模型和下一句预测。 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "be987e8c0eff8d85",
+            "source": "bert.txt，字符 3200–3440",
+            "quote": "掩蔽语言模型和下一句预测"
+          },
+          {
+            "number": 2,
+            "chunk_id": "7d625fffe7a54e19",
+            "source": "bert-dataset.txt，字符 0–240",
+            "quote": "遮蔽语言模型和下一句预测"
+          }
+        ]
+      },
+      "generation_ms": 1766.131199983647,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-04",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 的预训练任务标签需要人逐条标注吗？",
+      "answerable": true,
+      "reference_answer": "不需要，标签可以从预训练语料库获得。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "所有标签都可以从预训练语料库中获得，而无需人工标注。",
+          "start": 4839,
+          "end": 4865
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 0.7634999928995967,
+      "retrieval_ms_samples": [
+        1.9865999929606915,
+        0.7634999928995967,
+        0.5700000037904829
+      ],
+      "hits": [
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 18.752378052406293
+        },
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 15.242748600721743
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 15.10608628526936
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 12.2434523944424
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 11.567275875792944
+        },
+        {
+          "chunk_id": "7b27d4e6bae99d2b",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 11.47482655840832
+        },
+        {
+          "chunk_id": "5c91375701a5689c",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3400,
+          "end": 3640,
+          "score": 10.916531865485197
+        },
+        {
+          "chunk_id": "45d4a85b87b484c0",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4600,
+          "end": 4840,
+          "score": 9.728801992464428
+        },
+        {
+          "chunk_id": "1a3003074288393d",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3800,
+          "end": 4040,
+          "score": 9.566765778853984
+        },
+        {
+          "chunk_id": "2f97e8592d8760f6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 9.416963890019547
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "ef53e8879131ff17",
+            "source": "bert.txt，字符 4800–5040",
+            "quote": "上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。"
+          }
+        ]
+      },
+      "generation_ms": 1474.0989999845624,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-05",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 在本组这学期课程问答测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有本组该测试集的准确率。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "bm25",
+      "retrieval_ms": 0.9351999906357378,
+      "retrieval_ms_samples": [
+        1.3931000139564276,
+        0.840199994854629,
+        0.9351999906357378
+      ],
+      "hits": [
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 12.306890262250835
+        },
+        {
+          "chunk_id": "431f82da2e36b546",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 11.724578650446494
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 9.209899115668637
+        },
+        {
+          "chunk_id": "b05bf75efde6afb9",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 7.6715764507302495
+        },
+        {
+          "chunk_id": "52f8844b9219dd1f",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 7.6080308225432205
+        },
+        {
+          "chunk_id": "164cd9a53de634f5",
+          "source": "lstm.txt",
+          "source_sha256": "0123218d8477924aaa6d575a0527c70b91b111167dddcb1fe9e6f0fcb40caff1",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 7.057347368895059
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 6.921597200473012
+        },
+        {
+          "chunk_id": "522adb6e0fd6b0ee",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 1200,
+          "end": 1433,
+          "score": 6.505718842095991
+        },
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 6.4891218994607085
+        },
+        {
+          "chunk_id": "b02e7aaedcfc5690",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 6.382525926912381
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 496.4877000020351,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-01",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "模型不直接接受字符串词元时，词表起什么作用？",
+      "answerable": true,
+      "reference_answer": "把字符串词元映射为数字索引。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "用来将字符串类型的词元映射到从$0$开始的数字索引中",
+          "start": 620,
+          "end": 646
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 10.679900005925447,
+      "retrieval_ms_samples": [
+        9.119900001678616,
+        11.872799979755655,
+        10.679900005925447
+      ],
+      "hits": [
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.650445282459259
+        },
+        {
+          "chunk_id": "5c91375701a5689c",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3400,
+          "end": 3640,
+          "score": 0.6372658610343933
+        },
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.6291159391403198
+        },
+        {
+          "chunk_id": "547900ad61ec1a41",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 2800,
+          "end": 2989,
+          "score": 0.6257683038711548
+        },
+        {
+          "chunk_id": "3dabca9492569253",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.6247025728225708
+        },
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.6218204498291016
+        },
+        {
+          "chunk_id": "4684a9b8ded9bfe9",
+          "source": "approx-training.txt",
+          "source_sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.6193870306015015
+        },
+        {
+          "chunk_id": "861d1e2236baedc5",
+          "source": "approx-training.txt",
+          "source_sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6170856952667236
+        },
+        {
+          "chunk_id": "b18fbb1ace5e58a7",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6169232726097107
+        },
+        {
+          "chunk_id": "4d21565b44d60502",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6112738847732544
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 3014.839799987385,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-02",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "文本预处理通常以哪种序列形式把文本交给模型？",
+      "answerable": true,
+      "reference_answer": "转换成数字索引序列。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "将文本转换为数字索引序列，方便模型操作。",
+          "start": 221,
+          "end": 241
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 14.043800008948892,
+      "retrieval_ms_samples": [
+        16.33919999585487,
+        13.174799998523667,
+        14.043800008948892
+      ],
+      "hits": [
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.7351545095443726
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.6969975233078003
+        },
+        {
+          "chunk_id": "e013ffa1a8e89081",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.6293190121650696
+        },
+        {
+          "chunk_id": "b18fbb1ace5e58a7",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6262940168380737
+        },
+        {
+          "chunk_id": "66ee121099817e02",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.5910939574241638
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.5853579044342041
+        },
+        {
+          "chunk_id": "e511bfda64c0b4fd",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.5784075260162354
+        },
+        {
+          "chunk_id": "7b27d4e6bae99d2b",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 0.5775779485702515
+        },
+        {
+          "chunk_id": "13cc3ab4143e0ea1",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.5738715529441833
+        },
+        {
+          "chunk_id": "52f8844b9219dd1f",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.572258472442627
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "generation": {
+        "status": "answered",
+        "answer": "将文本转换为数字索引序列，方便模型操作 [1]\n将文本数据转换为词元索引以供模型操作 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "5b128f584696a0de",
+            "source": "text-preprocessing.txt，字符 0–240",
+            "quote": "将文本转换为数字索引序列，方便模型操作"
+          },
+          {
+            "number": 2,
+            "chunk_id": "3c1be8dcc48e04f5",
+            "source": "text-preprocessing.txt，字符 1200–1266",
+            "quote": "将文本数据转换为词元索引以供模型操作"
+          }
+        ]
+      },
+      "generation_ms": 1870.8877000026405,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-03",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "词表里删掉很少出现的词元，主要有什么目的？",
+      "answerable": true,
+      "reference_answer": "降低处理词表的复杂性。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "很少出现的词元通常被移除，这可以降低复杂性。",
+          "start": 732,
+          "end": 754
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 14.150399976642802,
+      "retrieval_ms_samples": [
+        12.50620000064373,
+        14.150399976642802,
+        15.15099999960512
+      ],
+      "hits": [
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.7078111171722412
+        },
+        {
+          "chunk_id": "a83369c3a827091a",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.6649180054664612
+        },
+        {
+          "chunk_id": "f8f992e6feeaba75",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.6321025490760803
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.6133753061294556
+        },
+        {
+          "chunk_id": "15f845effd47b039",
+          "source": "seq2seq.txt",
+          "source_sha256": "bb46040679560d7a65e8462ac3d3f213c7dd332c9e7f426310b47797ad4f2b6e",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.6081775426864624
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.6073364019393921
+        },
+        {
+          "chunk_id": "e3b7ec59bda1089d",
+          "source": "seq2seq.txt",
+          "source_sha256": "bb46040679560d7a65e8462ac3d3f213c7dd332c9e7f426310b47797ad4f2b6e",
+          "page": null,
+          "start": 3400,
+          "end": 3640,
+          "score": 0.5988468527793884
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.5868678092956543
+        },
+        {
+          "chunk_id": "273883e461494a77",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3600,
+          "end": 3840,
+          "score": 0.5863629579544067
+        },
+        {
+          "chunk_id": "e7ca382c8b196ce5",
+          "source": "gru.txt",
+          "source_sha256": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5858502388000488
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "很少出现的词元通常被移除，这可以降低复杂性。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "58ee224eb61f91e1",
+            "source": "text-preprocessing.txt，字符 600–840",
+            "quote": "很少出现的词元通常被移除，这可以降低复杂性。"
+          }
+        ]
+      },
+      "generation_ms": 1304.1034000052605,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-04",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "时光机器文本预处理示例怎样处理标点和字母大小写？",
+      "answerable": true,
+      "reference_answer": "忽略标点符号和字母大写。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "为简单起见，我们在这里忽略了标点符号和字母大写。",
+          "start": 376,
+          "end": 400
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 14.127700007520616,
+      "retrieval_ms_samples": [
+        51.26059998292476,
+        14.127700007520616,
+        12.383799999952316
+      ],
+      "hits": [
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.572276771068573
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.5629914999008179
+        },
+        {
+          "chunk_id": "66ee121099817e02",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.560753345489502
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5486869812011719
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.5444007515907288
+        },
+        {
+          "chunk_id": "e059f39ec86361aa",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.5426074266433716
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.5378158092498779
+        },
+        {
+          "chunk_id": "6b8e141712b8fb53",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.5362653136253357
+        },
+        {
+          "chunk_id": "d7e1dbef0321c7b1",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 2200,
+          "end": 2406,
+          "score": 0.5274600982666016
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5271998047828674
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1,
+      "generation": {
+        "status": "answered",
+        "answer": "）保留了原来的大小写和数字；（3）大了一倍以上。 [1]\n为了简单起见，我们仅使用句号作为分隔符来拆分句子。 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "7429ce05bab55e89",
+            "source": "bert-dataset.txt，字符 400–640",
+            "quote": "保留了原来的大小写和数字"
+          },
+          {
+            "number": 2,
+            "chunk_id": "7429ce05bab55e89",
+            "source": "bert-dataset.txt，字符 400–640",
+            "quote": "我们仅使用句号作为分隔符来拆分句子"
+          }
+        ]
+      },
+      "generation_ms": 1827.7907999872696,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-05",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "本课程最终要求使用的中文分词词典下载地址是什么？",
+      "answerable": false,
+      "reference_answer": "教材未规定本课程必须使用的词典或下载地址。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 11.283400002866983,
+      "retrieval_ms_samples": [
+        13.892799994209781,
+        11.283400002866983,
+        10.402799991425127
+      ],
+      "hits": [
+        {
+          "chunk_id": "32ef0fb4e5f72580",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5238879919052124
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5229406356811523
+        },
+        {
+          "chunk_id": "ee22bca8de3ef425",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.4949122965335846
+        },
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.4938777685165405
+        },
+        {
+          "chunk_id": "a83369c3a827091a",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.48915886878967285
+        },
+        {
+          "chunk_id": "07208912308d006b",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.4872358441352844
+        },
+        {
+          "chunk_id": "a402018d54d9963e",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.4813886284828186
+        },
+        {
+          "chunk_id": "88a39fa484e2b77b",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.4806426167488098
+        },
+        {
+          "chunk_id": "6b8e141712b8fb53",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.47833698987960815
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.47774234414100647
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 527.3767999897245,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-01",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "word2vec 和 GloVe 的同词表示为何难以处理一词多义？",
+      "answerable": true,
+      "reference_answer": "同一词被赋予固定的预训练向量，不考虑上下文。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "word2vec和GloVe都将相同的预训练向量分配给同一个词",
+          "start": 206,
+          "end": 237
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 16.942699992796406,
+      "retrieval_ms_samples": [
+        18.232999980682507,
+        16.942699992796406,
+        12.62179997866042
+      ],
+      "hits": [
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.6166718602180481
+        },
+        {
+          "chunk_id": "041eb3c9296b247b",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 3800,
+          "end": 3944,
+          "score": 0.6080881953239441
+        },
+        {
+          "chunk_id": "78690e6acd7159ec",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.5723599791526794
+        },
+        {
+          "chunk_id": "5ad4e326413e9d82",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5705322027206421
+        },
+        {
+          "chunk_id": "005c9e472296a67c",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.5590677261352539
+        },
+        {
+          "chunk_id": "3c2164d532266137",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.5577020049095154
+        },
+        {
+          "chunk_id": "1fefcb81b32e7736",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.5479511618614197
+        },
+        {
+          "chunk_id": "32ef0fb4e5f72580",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5322554111480713
+        },
+        {
+          "chunk_id": "477d9f02bb32faa0",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5292617082595825
+        },
+        {
+          "chunk_id": "c69f1ac09ae3812f",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.5265563726425171
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.25,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 2307.8636999998707,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-02",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 输入表示由哪三类嵌入相加得到？",
+      "answerable": true,
+      "reference_answer": "词元嵌入、片段嵌入和位置嵌入。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。",
+          "start": 5410,
+          "end": 5439
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 11.621000012382865,
+      "retrieval_ms_samples": [
+        12.933599995449185,
+        11.621000012382865,
+        10.136799974134192
+      ],
+      "hits": [
+        {
+          "chunk_id": "b07cc01f9b63a2e6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2800,
+          "end": 3040,
+          "score": 0.6713918447494507
+        },
+        {
+          "chunk_id": "4d21565b44d60502",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6620776653289795
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 0.6602670550346375
+        },
+        {
+          "chunk_id": "d12c0aa0108b5a93",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2600,
+          "end": 2840,
+          "score": 0.656785249710083
+        },
+        {
+          "chunk_id": "e84529751fbfa5a4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3000,
+          "end": 3240,
+          "score": 0.623825192451477
+        },
+        {
+          "chunk_id": "240d1058c6eb540c",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.597678542137146
+        },
+        {
+          "chunk_id": "055b79e40a2ce691",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.5917375683784485
+        },
+        {
+          "chunk_id": "c1151f01cab12571",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5000,
+          "end": 5240,
+          "score": 0.5901398658752441
+        },
+        {
+          "chunk_id": "ae2b4953e405e590",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2400,
+          "end": 2640,
+          "score": 0.585761308670044
+        },
+        {
+          "chunk_id": "45d4a85b87b484c0",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4600,
+          "end": 4840,
+          "score": 0.584194540977478
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "generation": {
+        "status": "answered",
+        "answer": "小的架构更改。\n* BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4378d0803fb9e0ba",
+            "source": "bert.txt，字符 5400–5502",
+            "quote": "小的架构更改。\n* BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。"
+          }
+        ]
+      },
+      "generation_ms": 1659.6143000060692,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-03",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "原始 BERT 的两个预训练任务是什么？",
+      "answerable": true,
+      "reference_answer": "掩蔽语言模型和下一句预测。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "预训练包括两个任务：掩蔽语言模型和下一句预测。",
+          "start": 5442,
+          "end": 5465
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 20.17820000764914,
+      "retrieval_ms_samples": [
+        26.653700013412163,
+        20.17820000764914,
+        18.435300007695332
+      ],
+      "hits": [
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.6307566165924072
+        },
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 0.624123215675354
+        },
+        {
+          "chunk_id": "90d4192e96d0c833",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 0.6232237815856934
+        },
+        {
+          "chunk_id": "2f97e8592d8760f6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.6088054180145264
+        },
+        {
+          "chunk_id": "b2e58996409107cf",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.6041626930236816
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 0.6028683185577393
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5989959239959717
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5969709157943726
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.5862058401107788
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.5825014710426331
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.16666666666666666,
+      "generation": {
+        "status": "answered",
+        "answer": "原始的BERT已经在图书语料库 （参考 Zhu.Kiros.Zemel.ea.2015）和英文维基百科的连接上进行了预训练。 [1]\n为了预训练 （参考 sec_bert）中实现的BERT模型，我们需要以理想的格式生成数据集，以便于两个预训练任务：遮蔽语言模型和下一句预测。 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "ef53e8879131ff17",
+            "source": "bert.txt，字符 4800–5040",
+            "quote": "原始的BERT已经在图书语料库 （参考 Zhu.Kiros.Zemel.ea.2015）和英文维基百科的连接上进行了预训练。"
+          },
+          {
+            "number": 2,
+            "chunk_id": "7d625fffe7a54e19",
+            "source": "bert-dataset.txt，字符 0–240",
+            "quote": "两个预训练任务：遮蔽语言模型和下一句预测。"
+          }
+        ]
+      },
+      "generation_ms": 2756.1728000000585,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-04",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 的预训练任务标签需要人逐条标注吗？",
+      "answerable": true,
+      "reference_answer": "不需要，标签可以从预训练语料库获得。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "所有标签都可以从预训练语料库中获得，而无需人工标注。",
+          "start": 4839,
+          "end": 4865
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 16.492800001287833,
+      "retrieval_ms_samples": [
+        16.492800001287833,
+        16.60410000476986,
+        14.357899985043332
+      ],
+      "hits": [
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 0.5979191064834595
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5765869617462158
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5753206014633179
+        },
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.5690962672233582
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.5587027072906494
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 0.5501554012298584
+        },
+        {
+          "chunk_id": "90d4192e96d0c833",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 0.5435208082199097
+        },
+        {
+          "chunk_id": "1a3003074288393d",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3800,
+          "end": 4040,
+          "score": 0.5379530191421509
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.5326476693153381
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.5295710563659668
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "值得注意的是，上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。原始的BERT已经在图书语料库 （参考 Zhu.Kiros.Zemel.ea.2015）和英文维基百科的连接上矣 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "ef53e8879131ff17",
+            "source": "bert.txt，字符 4800–5040",
+            "quote": "上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。"
+          }
+        ]
+      },
+      "generation_ms": 2019.2329999990761,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-05",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 在本组这学期课程问答测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有本组该测试集的准确率。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "dense",
+      "retrieval_ms": 14.160500024445355,
+      "retrieval_ms_samples": [
+        12.637499981792644,
+        15.988200000720099,
+        14.160500024445355
+      ],
+      "hits": [
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.5830641984939575
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.5728564262390137
+        },
+        {
+          "chunk_id": "90d4192e96d0c833",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 0.5629669427871704
+        },
+        {
+          "chunk_id": "b2e58996409107cf",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.561518132686615
+        },
+        {
+          "chunk_id": "1a3003074288393d",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3800,
+          "end": 4040,
+          "score": 0.5467314720153809
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.5456175804138184
+        },
+        {
+          "chunk_id": "52f8844b9219dd1f",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.5400919914245605
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.5336629152297974
+        },
+        {
+          "chunk_id": "2789d3d90c243445",
+          "source": "rnn.txt",
+          "source_sha256": "163b80ae8e37f9c29c652a409fd705ae635f1a44086ee3ead849d601da8af789",
+          "page": null,
+          "start": 4000,
+          "end": 4240,
+          "score": 0.5335803031921387
+        },
+        {
+          "chunk_id": "edc153796af22ddb",
+          "source": "rnn.txt",
+          "source_sha256": "163b80ae8e37f9c29c652a409fd705ae635f1a44086ee3ead849d601da8af789",
+          "page": null,
+          "start": 5200,
+          "end": 5440,
+          "score": 0.5331876277923584
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 509.3161999830045,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-01",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "模型不直接接受字符串词元时，词表起什么作用？",
+      "answerable": true,
+      "reference_answer": "把字符串词元映射为数字索引。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "用来将字符串类型的词元映射到从$0$开始的数字索引中",
+          "start": 620,
+          "end": 646
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 19.77469999110326,
+      "retrieval_ms_samples": [
+        13.17150000249967,
+        20.42250000522472,
+        19.77469999110326
+      ],
+      "hits": [
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "3e649b7ab1b96c16",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.02938045560996381
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.029273504273504274
+        },
+        {
+          "chunk_id": "3dabca9492569253",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.0288981288981289
+        },
+        {
+          "chunk_id": "5c91375701a5689c",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3400,
+          "end": 3640,
+          "score": 0.02878726010616578
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.028531243721117136
+        },
+        {
+          "chunk_id": "ea0a52ee4eed380d",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 0.027651515151515153
+        },
+        {
+          "chunk_id": "547900ad61ec1a41",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 2800,
+          "end": 2989,
+          "score": 0.015625
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "answered",
+        "answer": "。\n* 为了对文本进行预处理，我们通常将文本拆分为词元，构建词表将词元字符串映射为数字索引，并将文本数据转换为词元索引以供模型操作。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "3c1be8dcc48e04f5",
+            "source": "text-preprocessing.txt，字符 1200–1266",
+            "quote": "构建词表将词元字符串映射为数字索引，并将文本数据转换为词元索引以供模型操作。"
+          }
+        ]
+      },
+      "generation_ms": 1839.2974000016693,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-02",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "文本预处理通常以哪种序列形式把文本交给模型？",
+      "answerable": true,
+      "reference_answer": "转换成数字索引序列。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "将文本转换为数字索引序列，方便模型操作。",
+          "start": 221,
+          "end": 241
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 20.428999996511266,
+      "retrieval_ms_samples": [
+        30.37429999676533,
+        19.787700002780184,
+        20.428999996511266
+      ],
+      "hits": [
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.03225806451612903
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.029709507042253523
+        },
+        {
+          "chunk_id": "13cc3ab4143e0ea1",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.026992753623188405
+        },
+        {
+          "chunk_id": "e013ffa1a8e89081",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "b18fbb1ace5e58a7",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "461641cc56b7f692",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "66ee121099817e02",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "86277ee9604ac462",
+          "source": "beam-search.txt",
+          "source_sha256": "1bb0e3221fcdfafdf7a06d53e8d5b2ae19429c0d360d8cb57e58200b9f0af719",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.015151515151515152
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "generation": {
+        "status": "answered",
+        "answer": "将文本转换为数字索引序列，方便模型操作 [1]\n将文本数据转换为词元索引以供模型操作 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "5b128f584696a0de",
+            "source": "text-preprocessing.txt，字符 0–240",
+            "quote": "将文本转换为数字索引序列，方便模型操作"
+          },
+          {
+            "number": 2,
+            "chunk_id": "3c1be8dcc48e04f5",
+            "source": "text-preprocessing.txt，字符 1200–1266",
+            "quote": "将文本数据转换为词元索引以供模型操作"
+          }
+        ]
+      },
+      "generation_ms": 1708.6960999877192,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-03",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "词表里删掉很少出现的词元，主要有什么目的？",
+      "answerable": true,
+      "reference_answer": "降低处理词表的复杂性。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "很少出现的词元通常被移除，这可以降低复杂性。",
+          "start": 732,
+          "end": 754
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 22.171599994180724,
+      "retrieval_ms_samples": [
+        15.132400003494695,
+        22.171599994180724,
+        28.583600011188537
+      ],
+      "hits": [
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "f8f992e6feeaba75",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "e7ca382c8b196ce5",
+          "source": "gru.txt",
+          "source_sha256": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.030158730158730156
+        },
+        {
+          "chunk_id": "861d1e2236baedc5",
+          "source": "approx-training.txt",
+          "source_sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.028381642512077296
+        },
+        {
+          "chunk_id": "3e649b7ab1b96c16",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.02667140825035562
+        },
+        {
+          "chunk_id": "3dabca9492569253",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.025478740668614087
+        },
+        {
+          "chunk_id": "2a26ff946632977b",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 2800,
+          "end": 3040,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "a83369c3a827091a",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "15f845effd47b039",
+          "source": "seq2seq.txt",
+          "source_sha256": "bb46040679560d7a65e8462ac3d3f213c7dd332c9e7f426310b47797ad4f2b6e",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.015384615384615385
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "很少出现的词元通常被移除，这可以降低复杂性。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "58ee224eb61f91e1",
+            "source": "text-preprocessing.txt，字符 600–840",
+            "quote": "很少出现的词元通常被移除，这可以降低复杂性。"
+          }
+        ]
+      },
+      "generation_ms": 1298.179200006416,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-04",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "时光机器文本预处理示例怎样处理标点和字母大小写？",
+      "answerable": true,
+      "reference_answer": "忽略标点符号和字母大写。",
+      "evidence": [
+        {
+          "source": "text-preprocessing.txt",
+          "page": null,
+          "quote": "为简单起见，我们在这里忽略了标点符号和字母大写。",
+          "start": 376,
+          "end": 400
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 17.128400009823963,
+      "retrieval_ms_samples": [
+        17.128400009823963,
+        17.684999998891726,
+        17.079100012779236
+      ],
+      "hits": [
+        {
+          "chunk_id": "66ee121099817e02",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "5b128f584696a0de",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.03131881575727918
+        },
+        {
+          "chunk_id": "eb03967d3d3410bc",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.03131881575727918
+        },
+        {
+          "chunk_id": "3c1be8dcc48e04f5",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 1200,
+          "end": 1266,
+          "score": 0.03128054740957967
+        },
+        {
+          "chunk_id": "58aba5a2061bf6a0",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.03076923076923077
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.0304147465437788
+        },
+        {
+          "chunk_id": "e059f39ec86361aa",
+          "source": "language-models.txt",
+          "source_sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.02964426877470356
+        },
+        {
+          "chunk_id": "a83369c3a827091a",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.029386529386529386
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.0293236301369863
+        },
+        {
+          "chunk_id": "6b8e141712b8fb53",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.028790389395194696
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.16666666666666666,
+      "generation": {
+        "status": "invalid_output",
+        "answer": "模型输出未通过引用检查，暂不展示答案。",
+        "citations": [],
+        "error": "引用编号不存在，或摘录不能在对应原文中逐字找到。"
+      },
+      "generation_ms": 3686.2920000276063,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "text-preprocessing-05",
+      "group_id": "text-preprocessing",
+      "split": "dev",
+      "question": "本课程最终要求使用的中文分词词典下载地址是什么？",
+      "answerable": false,
+      "reference_answer": "教材未规定本课程必须使用的词典或下载地址。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 15.453300002263859,
+      "retrieval_ms_samples": [
+        11.663600016618147,
+        18.44749998417683,
+        15.453300002263859
+      ],
+      "hits": [
+        {
+          "chunk_id": "32ef0fb4e5f72580",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.03177805800756621
+        },
+        {
+          "chunk_id": "a402018d54d9963e",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.03131881575727918
+        },
+        {
+          "chunk_id": "88a39fa484e2b77b",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1000,
+          "end": 1240,
+          "score": 0.028991596638655463
+        },
+        {
+          "chunk_id": "ee22bca8de3ef425",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.02886002886002886
+        },
+        {
+          "chunk_id": "6b8e141712b8fb53",
+          "source": "machine-translation.txt",
+          "source_sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.02819138376017471
+        },
+        {
+          "chunk_id": "c25aa4d914d17eb7",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "f0109f376fbf697f",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "b37020e215bb84e8",
+          "source": "bptt.txt",
+          "source_sha256": "d5889cb760f874b446675bd1c27fd7539c5f9a464fae31bf6774484b5ee1367e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "58ee224eb61f91e1",
+          "source": "text-preprocessing.txt",
+          "source_sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "d06b134888f0a3d7",
+          "source": "attention-scoring.txt",
+          "source_sha256": "ceeb42861b91a420b07787bac2b5c293e422a9128baabf2679f4617653c768b6",
+          "page": null,
+          "start": 1600,
+          "end": 1840,
+          "score": 0.015625
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 541.1675999930594,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-01",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "word2vec 和 GloVe 的同词表示为何难以处理一词多义？",
+      "answerable": true,
+      "reference_answer": "同一词被赋予固定的预训练向量，不考虑上下文。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "word2vec和GloVe都将相同的预训练向量分配给同一个词",
+          "start": 206,
+          "end": 237
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 18.946200027130544,
+      "retrieval_ms_samples": [
+        18.946200027130544,
+        19.954599993070588,
+        18.47089998773299
+      ],
+      "hits": [
+        {
+          "chunk_id": "7df1007353754928",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.03177805800756621
+        },
+        {
+          "chunk_id": "5ad4e326413e9d82",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "78690e6acd7159ec",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "c1151f01cab12571",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5000,
+          "end": 5240,
+          "score": 0.03028233151183971
+        },
+        {
+          "chunk_id": "3c2164d532266137",
+          "source": "similarity-analogy.txt",
+          "source_sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.02964426877470356
+        },
+        {
+          "chunk_id": "a047071e538e69f4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5200,
+          "end": 5440,
+          "score": 0.0293236301369863
+        },
+        {
+          "chunk_id": "041eb3c9296b247b",
+          "source": "glove.txt",
+          "source_sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+          "page": null,
+          "start": 3800,
+          "end": 3944,
+          "score": 0.02928692699490662
+        },
+        {
+          "chunk_id": "4d21565b44d60502",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.029236022193768675
+        },
+        {
+          "chunk_id": "1fefcb81b32e7736",
+          "source": "subword.txt",
+          "source_sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.029211087420042643
+        },
+        {
+          "chunk_id": "477d9f02bb32faa0",
+          "source": "word2vec.txt",
+          "source_sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.027479766610201392
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "generation": {
+        "status": "answered",
+        "answer": "实验。例如，word2vec和GloVe都将相同的预训练向量分配给同一个词，而不考虑词的上下文（如果有的话）。形式上，任何词元$x$的上下文无关表示是函数$f(x)$，其仅将$x$作为其输入。考虑到自 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "5ad4e326413e9d82",
+            "source": "bert.txt，字符 200–440",
+            "quote": "word2vec和GloVe都将相同的预训练向量分配给同一个词，而不考虑词的上下文（如果有的话）。形式上，任何词元$x$的上下文无关表示是函数$f(x)$，其仅将$x$作为其输入。考虑到自然语言中丰富的多义现象和复杂的语义，上下文无关表示具有明显的局限性。例如，在“a crane is flying”（一只鹤在飞）和“a crane driver came”"
+          }
+        ]
+      },
+      "generation_ms": 3156.7510000022594,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-02",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 输入表示由哪三类嵌入相加得到？",
+      "answerable": true,
+      "reference_answer": "词元嵌入、片段嵌入和位置嵌入。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。",
+          "start": 5410,
+          "end": 5439
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 16.575799993006513,
+      "retrieval_ms_samples": [
+        15.573899989249185,
+        16.575799993006513,
+        16.681799985235557
+      ],
+      "hits": [
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "b07cc01f9b63a2e6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2800,
+          "end": 3040,
+          "score": 0.03177805800756621
+        },
+        {
+          "chunk_id": "d12c0aa0108b5a93",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2600,
+          "end": 2840,
+          "score": 0.030776515151515152
+        },
+        {
+          "chunk_id": "e84529751fbfa5a4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3000,
+          "end": 3240,
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "4d21565b44d60502",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.030017921146953404
+        },
+        {
+          "chunk_id": "a047071e538e69f4",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5200,
+          "end": 5440,
+          "score": 0.029957522915269395
+        },
+        {
+          "chunk_id": "240d1058c6eb540c",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.029857397504456328
+        },
+        {
+          "chunk_id": "7f63454d35d81e68",
+          "source": "transformer.txt",
+          "source_sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.029726775956284153
+        },
+        {
+          "chunk_id": "055b79e40a2ce691",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 800,
+          "end": 1040,
+          "score": 0.02862400327131466
+        },
+        {
+          "chunk_id": "ae2b4953e405e590",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2400,
+          "end": 2640,
+          "score": 0.028577260665441927
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "4378d0803fb9e0ba",
+            "source": "bert.txt，字符 5400–5502",
+            "quote": "BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。"
+          }
+        ]
+      },
+      "generation_ms": 1423.2867000100669,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-03",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "原始 BERT 的两个预训练任务是什么？",
+      "answerable": true,
+      "reference_answer": "掩蔽语言模型和下一句预测。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "预训练包括两个任务：掩蔽语言模型和下一句预测。",
+          "start": 5442,
+          "end": 5465
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 33.76699998625554,
+      "retrieval_ms_samples": [
+        33.27240000362508,
+        34.91060002124868,
+        33.76699998625554
+      ],
+      "hits": [
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.031054405392392875
+        },
+        {
+          "chunk_id": "2f97e8592d8760f6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.030330882352941176
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.030117753623188408
+        },
+        {
+          "chunk_id": "90d4192e96d0c833",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 0.029957522915269395
+        },
+        {
+          "chunk_id": "4378d0803fb9e0ba",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 5400,
+          "end": 5502,
+          "score": 0.029437229437229435
+        },
+        {
+          "chunk_id": "7b27d4e6bae99d2b",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 0.029273504273504274
+        },
+        {
+          "chunk_id": "b2e58996409107cf",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.029083245521601686
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.02900988017658188
+        }
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "generation": {
+        "status": "answered",
+        "answer": "预训练包括以下两个任务：掩蔽语言模型和下一句预测。 [1]\n为了预训练 （参考 sec_bert）中实现的BERT模型，我们需要以理想的格式生成数据集，以便于两个预训练任务：遮蔽语言模型和下一句预测。 [2]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "be987e8c0eff8d85",
+            "source": "bert.txt，字符 3200–3440",
+            "quote": "掩蔽语言模型和下一句预测"
+          },
+          {
+            "number": 2,
+            "chunk_id": "7d625fffe7a54e19",
+            "source": "bert-dataset.txt，字符 0–240",
+            "quote": "遮蔽语言模型和下一句预测"
+          }
+        ]
+      },
+      "generation_ms": 2166.8024999962654,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-04",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 的预训练任务标签需要人逐条标注吗？",
+      "answerable": true,
+      "reference_answer": "不需要，标签可以从预训练语料库获得。",
+      "evidence": [
+        {
+          "source": "bert.txt",
+          "page": null,
+          "quote": "所有标签都可以从预训练语料库中获得，而无需人工标注。",
+          "start": 4839,
+          "end": 4865
+        }
+      ],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 16.729499999200925,
+      "retrieval_ms_samples": [
+        19.35260000755079,
+        16.729499999200925,
+        13.962000026367605
+      ],
+      "hits": [
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "be987e8c0eff8d85",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3200,
+          "end": 3440,
+          "score": 0.03076923076923077
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.03036576949620428
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.029571646010002173
+        },
+        {
+          "chunk_id": "1a3003074288393d",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 3800,
+          "end": 4040,
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "90d4192e96d0c833",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4400,
+          "end": 4640,
+          "score": 0.02900988017658188
+        },
+        {
+          "chunk_id": "7b27d4e6bae99d2b",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 0.028484848484848488
+        },
+        {
+          "chunk_id": "2f97e8592d8760f6",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.027984344422700584
+        }
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "generation": {
+        "status": "answered",
+        "answer": "值得注意的是，上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。原始的BERT已经在图书语料库 （参考 Zhu.Kiros.Zemel.ea.2015）和英文维基百科的连接上矣 [1]",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "ef53e8879131ff17",
+            "source": "bert.txt，字符 4800–5040",
+            "quote": "上述两个预训练任务中的所有标签都可以从预训练语料库中获得，而无需人工标注。"
+          }
+        ]
+      },
+      "generation_ms": 2049.355800001649,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "bert-05",
+      "group_id": "bert",
+      "split": "dev",
+      "question": "BERT 在本组这学期课程问答测试集上的准确率是多少？",
+      "answerable": false,
+      "reference_answer": "资料没有本组该测试集的准确率。",
+      "evidence": [],
+      "annotation_method": "AI 起草并逐字定位教材证据",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": ""
+      },
+      "method": "hybrid",
+      "retrieval_ms": 16.15559999481775,
+      "retrieval_ms_samples": [
+        12.327399977948517,
+        16.15559999481775,
+        16.204699990339577
+      ],
+      "hits": [
+        {
+          "chunk_id": "7d625fffe7a54e19",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 0,
+          "end": 240,
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "9cae56704574e96a",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 200,
+          "end": 440,
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "52f8844b9219dd1f",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1800,
+          "end": 2040,
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "b2e58996409107cf",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 600,
+          "end": 840,
+          "score": 0.029709507042253523
+        },
+        {
+          "chunk_id": "ef53e8879131ff17",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 4800,
+          "end": 5040,
+          "score": 0.028381642512077296
+        },
+        {
+          "chunk_id": "b02e7aaedcfc5690",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 1400,
+          "end": 1640,
+          "score": 0.027984344422700584
+        },
+        {
+          "chunk_id": "7429ce05bab55e89",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 400,
+          "end": 640,
+          "score": 0.02786377708978328
+        },
+        {
+          "chunk_id": "04a81dbdc2ded6e1",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2200,
+          "end": 2440,
+          "score": 0.027425373134328357
+        },
+        {
+          "chunk_id": "b4e08ef5ddb74d22",
+          "source": "bert-dataset.txt",
+          "source_sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+          "page": null,
+          "start": 1200,
+          "end": 1440,
+          "score": 0.02666666666666667
+        },
+        {
+          "chunk_id": "431f82da2e36b546",
+          "source": "bert.txt",
+          "source_sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+          "page": null,
+          "start": 2000,
+          "end": 2240,
+          "score": 0.016129032258064516
+        }
+      ],
+      "generation": {
+        "status": "abstained",
+        "answer": "资料不足，无法回答。",
+        "citations": []
+      },
+      "generation_ms": 502.30700001702644,
+      "answer_human_review": {
+        "correctness_0_to_2": null,
+        "citation_support_0_to_2": null,
+        "notes": ""
+      }
+    }
+  ]
+}

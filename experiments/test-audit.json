@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-10T16:46:46.756143+00:00",
+  "record_count": 240,
+  "frozen_fingerprints_match": true,
+  "all_ranks_reconstruct": true,
+  "evidence_metrics_recomputed": true,
+  "all_displayed_citations_exist": true,
+  "human_scores_remain_unset": true,
+  "generation_model_digest_unchanged": true,
+  "statuses": {
+    "answered": 146,
+    "invalid_output": 58,
+    "abstained": 36
+  }
+}
