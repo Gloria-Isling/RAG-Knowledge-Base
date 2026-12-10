@@ -1,0 +1,49 @@
+{
+  "frozen_at_utc": "2026-12-10T16:25:53.331184+00:00",
+  "selection_rule": "H1 validation evidence Recall@5 > MRR@10 > smaller size > fixed",
+  "selected": {
+    "strategy": "fixed",
+    "size": 240,
+    "overlap": 40
+  },
+  "fingerprints": {
+    "prepare.py": "9bb53cb23a0a0cf3957988d86a0b95ca430b6c9cfc06f7e5a0595131b8818af9",
+    "retrieve.py": "26b48ac269769a7786d04fb592246b1e3f3e3357801284d2bacfdc6f7a6da240",
+    "answer.py": "f60dd6d5d6cda36299d40a7df6cb5650b56fa23681f1e0c16559a3f4920570bd",
+    "evaluate.py": "2697543e9552ccc46a2b7d930191963c7d01f4a49c6826c8b9694913d72d9c28",
+    "data/course/questions.jsonl": "439cfc05205f193639b2b4658b3558912b9a501a7608f5485bd23efe494f6cd1",
+    "data/course/manifest.json": "5f40e0422705934551906814ce1ffcc0f417eda17465be745a727692daba02f1",
+    "data/course/documents/approx-training.txt": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf",
+    "data/course/documents/attention-cues.txt": "49c9acd570de52f3bb2b43b6c4db42b2ed27264eb3a766f863b551e6c163c4d0",
+    "data/course/documents/attention-scoring.txt": "ceeb42861b91a420b07787bac2b5c293e422a9128baabf2679f4617653c768b6",
+    "data/course/documents/beam-search.txt": "1bb0e3221fcdfafdf7a06d53e8d5b2ae19429c0d360d8cb57e58200b9f0af719",
+    "data/course/documents/bert-dataset.txt": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b",
+    "data/course/documents/bert.txt": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1",
+    "data/course/documents/bidirectional-rnn.txt": "55f2a3ffa7738dd82e48b307d507c28949530cbda434e64b9ce1ee1d833b551e",
+    "data/course/documents/bptt.txt": "d5889cb760f874b446675bd1c27fd7539c5f9a464fae31bf6774484b5ee1367e",
+    "data/course/documents/deep-rnn.txt": "621bf499426af236134f18edd86865bfae4c2e108e41a3c8edea515ef30f7034",
+    "data/course/documents/encoder-decoder.txt": "bc23466e1d8e172dcbb95381153a3b2e0aa1dd28c8619c2e78f9b7bf6f2ee89d",
+    "data/course/documents/glove.txt": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957",
+    "data/course/documents/gru.txt": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc",
+    "data/course/documents/language-models.txt": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c",
+    "data/course/documents/lstm.txt": "0123218d8477924aaa6d575a0527c70b91b111167dddcb1fe9e6f0fcb40caff1",
+    "data/course/documents/machine-translation.txt": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef",
+    "data/course/documents/multihead.txt": "cd78816af6b379347b80ade7bea83a0824663168f2b3a6807a1e7f484c3e013f",
+    "data/course/documents/rnn.txt": "163b80ae8e37f9c29c652a409fd705ae635f1a44086ee3ead849d601da8af789",
+    "data/course/documents/self-attention.txt": "6172cd42f59ed834abe6a729ef1efd8bdc42c3941d0d099a17dfa56b502873ee",
+    "data/course/documents/seq2seq.txt": "bb46040679560d7a65e8462ac3d3f213c7dd332c9e7f426310b47797ad4f2b6e",
+    "data/course/documents/similarity-analogy.txt": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b",
+    "data/course/documents/subword.txt": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e",
+    "data/course/documents/text-preprocessing.txt": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b",
+    "data/course/documents/transformer.txt": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c",
+    "data/course/documents/word2vec.txt": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c"
+  },
+  "methods": [
+    "bm25",
+    "dense",
+    "hybrid",
+    "rerank"
+  ],
+  "annotation_status": "AI drafted; human review pending by user decision",
+  "test_used_for_selection": false
+}
