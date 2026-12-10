@@ -1,0 +1,33 @@
+[project]
+name = "rag-knowledge-base"
+version = "0.1.0"
+description = "面向中文课程材料的轻量混合检索问答实验"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jieba==0.42.1",
+    "pypdf>=6.4,<8",
+    "streamlit>=1.50,<2",
+]
+
+[project.optional-dependencies]
+dense = [
+    "sentence-transformers>=5.1,<6",
+    "transformers>=4.57,<5",
+    "faiss-cpu>=1.13,<2",
+    "torch>=2.9,<3",
+]
+
+# BGE 小模型用 CPU 即可，避免为入门步骤安装整套 CUDA 依赖。
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

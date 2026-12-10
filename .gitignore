@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 原始课程资料、生成的索引和个人实验输出只保存在本机。
+# data/demo/ 是明确用于共享的自编教学样例。
+data/raw/
+data/processed/
+outputs/
+tmp/
+models/
