@@ -13,7 +13,7 @@ from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from answer import generate_answer, validate_answer
-from evaluate import load_questions, retrieval_metrics, summarize
+from evaluate import evidence_matches, load_questions, retrieval_metrics, summarize
 from import_corpus import markdown_to_text, sha256
 from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
 from retrieve import BM25, Retriever, reciprocal_rank_fusion
@@ -134,6 +134,25 @@ class RetrievalTests(unittest.TestCase):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_course_annotations_and_chapter_split(self):
+        groups = {}
+        for size in (160, 240, 360):
+            chunks = prepare_folder(ROOT / "data/course/documents", size, 40)
+            questions = load_questions(ROOT / "data/course/questions.jsonl", chunks, "all")
+            self.assertEqual(len(questions), 120)
+            self.assertEqual(sum(q["answerable"] for q in questions), 96)
+            for q in questions:
+                groups.setdefault(q["group_id"], set()).add(q["split"])
+        self.assertTrue(all(len(splits) == 1 for splits in groups.values()))
+        self.assertEqual(len({q["question"] for q in questions}), 120)
+        with self.assertRaises(ValueError):
+            load_questions(ROOT / "data/course/questions.jsonl", chunks)
+
+    def test_evidence_offset_disambiguates_repeated_text(self):
+        evidence = {"source": "notes.txt", "page": None, "quote": "甲", "start": 10, "end": 11}
+        self.assertFalse(evidence_matches(evidence, record("1", "甲")))
+        self.assertTrue(evidence_matches(evidence, dict(record("2", "甲"), start=10, end=11)))
+
     def test_recall_deduplicates_overlap_and_mrr_uses_first_match(self):
         evidence = [{"source": "notes.txt", "page": None, "quote": text} for text in ("甲", "乙")]
         hits = [record("0", "无关"), record("1", "甲"), record("2", "甲")]

@@ -18,11 +18,19 @@ from retrieve import METHODS, MODEL_NAME, MODEL_REVISION, QUERY_PREFIX, Retrieve
 
 
 def evidence_matches(evidence, hit):
-    return (
+    matches = (
         evidence["source"] == hit["source"]
         and evidence["page"] == hit["page"]
         and evidence["quote"] in hit["text"]
     )
+    if matches and "start" in evidence:
+        # 同一句话可能重复出现；有坐标时必须命中标注的那一次。
+        start, end = evidence["start"], evidence["end"]
+        matches = (
+            hit["start"] <= start < end <= hit["end"]
+            and hit["text"][start - hit["start"] : end - hit["start"]] == evidence["quote"]
+        )
+    return matches
 
 
 def retrieval_metrics(hits, evidence):
@@ -43,7 +51,7 @@ def retrieval_metrics(hits, evidence):
     return {"recall_at_5": recall, "mrr_at_10": 1 / first_rank if first_rank else 0.0}
 
 
-def load_questions(path, chunks):
+def load_questions(path, chunks, split=None):
     questions = [
         json.loads(line)
         for line in Path(path).read_text(encoding="utf-8").splitlines()
@@ -51,6 +59,12 @@ def load_questions(path, chunks):
     ]
     if not questions or len({q["id"] for q in questions}) != len(questions):
         raise ValueError("问题不能为空，id 不能重复。")
+    if any("split" in q for q in questions) and split is None:
+        raise ValueError("此题库有数据划分，请显式指定 --split dev、validation、test 或 all。")
+    if split and split != "all":
+        questions = [q for q in questions if q.get("split") == split]
+    if not questions:
+        raise ValueError("所选划分中没有问题。")
     for question in questions:
         if (
             type(question.get("answerable")) is not bool
@@ -152,6 +166,7 @@ def main():
     parser.add_argument("--questions", type=Path, default=ROOT / "data/demo/questions.jsonl")
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=["bm25"])
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/evaluation.json")
+    parser.add_argument("--split", choices=("dev", "validation", "test", "all"))
     parser.add_argument(
         "--generate", action="store_true", help="额外调用本地生成模型；默认只评测检索"
     )
@@ -159,7 +174,7 @@ def main():
     args = parser.parse_args()
     try:
         chunks = load_chunks(args.chunks)
-        questions = load_questions(args.questions, chunks)
+        questions = load_questions(args.questions, chunks, args.split)
         model_digest = None
         if args.generate:
             with urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
@@ -192,7 +207,10 @@ def main():
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "data_role": "自编教学演示，不是独立测试集"
             if args.questions.resolve() == (ROOT / "data/demo/questions.jsonl").resolve()
+            else "AI 起草课程题库；人工复核待完成"
+            if args.split
             else "用户提供；须自行确认数据划分",
+            "split": args.split,
             "corpus_sha256": corpus_digest(chunks),
             "questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest(),
             "chunk_count": len(chunks),
