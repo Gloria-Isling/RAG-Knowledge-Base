@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Strategy & Size & Chunks & R@5 & MRR\\
+\midrule
+Fixed & 160 & 634 & 0.979 & 0.791\\
+Fixed & 240 & 385 & 1.000 & 0.779\\
+Fixed & 360 & 246 & 1.000 & 0.743\\
+Paragraph & 160 & 807 & 0.958 & 0.764\\
+Paragraph & 240 & 481 & 0.958 & 0.795\\
+Paragraph & 360 & 292 & 1.000 & 0.736\\
+\bottomrule
+\end{tabular}
+\caption{H1 validation ablation on 24 answerable questions. Size and overlap are measured in characters; overlap is 40 throughout.}
+\label{tab:ablation}
+\end{table}

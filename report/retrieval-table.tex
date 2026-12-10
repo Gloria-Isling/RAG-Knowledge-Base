@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & R@5 & MRR@10 & P50 & P95\\
+\midrule
+B1 BM25 & 0.938 & 0.806 & 1.0 & 2.7\\
+B2 BGE & 0.771 & 0.563 & 7.4 & 14.5\\
+H1 RRF & 0.896 & 0.703 & 13.5 & 25.0\\
+H2 Rerank & 1.000 & 0.817 & 2083.5 & 4171.7\\
+\bottomrule
+\end{tabular}
+\caption{Test retrieval results. R@5 measures annotated evidence recall. P50/P95 are retrieval latency in milliseconds, excluding initialization.}
+\label{tab:retrieval}
+\end{table}

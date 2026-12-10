@@ -226,3 +226,10 @@ data/processed/
 outputs/
 tmp/
 models/
+
+# 报告编译中间文件，最终 PDF 与源稿保留。
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.synctex.gz

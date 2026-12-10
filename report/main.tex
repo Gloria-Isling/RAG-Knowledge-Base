@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\input{metrics}
+\title{A Lightweight Hybrid Retrieval-Augmented Generation System\newline for Chinese Course Materials}
+\author{NLP Group Project\\
+  \texttt{github.com/Gloria-Isling/RAG-Knowledge-Base}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We implement a small, reproducible retrieval-augmented generation (RAG) system for Chinese learning materials. The system compares BM25, BGE dense retrieval, reciprocal rank fusion, and fusion followed by a cross-encoder. A local Qwen model answers from retrieved passages with checked quotations or abstains. We release a pinned collection of 24 Chinese textbook chapters and 120 AI-drafted questions with source spans. Chapter-based development, validation, and test partitions separate implementation work from configuration selection and final evaluation. On 48 answerable test questions, evidence Recall@5 is \BMRecall{} for BM25 and \RerankRecall{} for reranking. These are retrieval measurements, not human-rated answer accuracy. The accompanying 12 unanswerable test questions expose abstention and output failures. We provide complete per-question records and a Chinese interface. Independent annotation review and human semantic assessment remain pending; the results describe an engineering pilot rather than a validated benchmark.
+\end{abstract}
+
+\section{Introduction}
+Students often need to find an explanation within several course files. A language model can produce fluent text without identifying the supporting passage. RAG adds a retrieval stage before generation \citep{lewis2020rag}. Our objective is a traceable local demonstration: given Chinese PDF, text, or Markdown files and a question, retrieve relevant passages, show their locations, and produce a short answer supported by explicit quotations.
+
+This project asks three limited questions. First, how do lexical, dense, fused, and reranked retrieval differ on a fixed small knowledge base? Second, what changes when fixed character windows are replaced by windows that prefer paragraph boundaries? Third, how often does the generation stage abstain or fail quotation checks? The third question measures observable behavior; a claim about improved semantic reliability would require the pending human evaluation. We keep the generation model and prompt constant across retrieval methods. We do not train a new retriever or claim a new model architecture.
+
+The implementation prioritizes readability. Separate scripts handle corpus import, passage preparation, retrieval, generation, the interface, evaluation, and experiment orchestration. Chinese comments and staged documentation explain each component. The contribution is an inspectable implementation and measurement protocol, with explicit separation between automated citation checks and unresolved human judgments.
+
+\section{Data and Annotation}
+\subsection{Pinned Chinese textbook corpus}
+We select 24 chapters from the Chinese edition of \textit{Dive into Deep Learning} \citep{d2l}. Topics include text preprocessing, recurrent networks, attention, word embeddings, sequence-to-sequence learning, and BERT. The source revision begins \texttt{e6b18cc}; the complete revision and SHA-256 hashes are stored in the corpus manifest. This public corpus substitutes for private lecture files, while the application still accepts user uploads.
+
+The importer removes executable code blocks, image references, displayed equations, and the exercise/discussion sections. It normalizes Markdown into UTF-8 prose without running textbook code. Formula-heavy questions are therefore outside the evaluated scope. The resulting corpus contains approximately 76,000 characters. We retain author attribution, the book's CC BY-SA 4.0 notice, and the upstream repository license separately. Modified textbook text and the derivative question set carry CC BY-SA 4.0 attribution.
+
+\subsection{Questions and partitions}
+Each chapter contributes four answerable questions and one question whose answer is absent from the corpus. Each answerable item stores a reference answer and one or more exact evidence spans, including filename and character offsets. Offsets refer to cleaned text and use half-open intervals. PDF uploads additionally preserve page numbers.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Partition & Chapters & Answerable & Absent\\
+\midrule
+Development & 6 & 24 & 6\\
+Validation & 6 & 24 & 6\\
+Test & 12 & 48 & 12\\
+\bottomrule
+\end{tabular}
+\caption{Question partitions. All 24 chapters remain searchable for every method. ``Absent'' denotes questions labeled unanswerable in this corpus.}
+\label{tab:data}
+\end{table}
+
+All questions and reference annotations were drafted with AI assistance. Automated checks establish unique identifiers, exact span locations, and chapter partition consistency. They do not establish annotation completeness or independent human agreement. The user deferred group review; reviewer identities and human scores remain unset. The questions are a provisional evaluation set, not a human-validated test benchmark.
+
+Questions from the same chapter share one partition (Table~\ref{tab:data}). Development questions support debugging. Validation questions determine chunking parameters. Test queries are evaluated after configuration freezing. Since the full textbook corpus is always indexed, this is evaluation of a fixed knowledge base, not generalization to unseen documents. Concepts recur across chapters, and the public source may have appeared in model pretraining.
+
+\section{System}
+\subsection{Preparation and traceability}
+The preparation script reads PDF pages with \texttt{pypdf} and reads UTF-8 text directly. It warns about empty PDF pages rather than claiming OCR support. Every passage records its source hash, page, offsets, and a deterministic content-derived identifier. Repeating preparation with the same input and settings produces the same identifiers.
+
+The fixed strategy advances a character window with overlap. The boundary-aware strategy first searches for a blank line in the latter half of the window, then for sentence endings or line breaks, and otherwise falls back to the fixed endpoint. It preserves original offsets and overlap. It does not infer semantic topic boundaries. Both strategies are tested for coverage, and all reference evidence spans fit within at least one passage for every evaluated configuration.
+
+\subsection{Four retrieval methods}
+\textbf{B1: BM25.} We use Jieba tokenization with HMM disabled and a small fixed stopword list, retaining negation words. BM25 uses $k_1=1.5$, $b=0.75$, and positive smoothed inverse document frequency. Query terms are treated as a set. Zero-score passages are omitted.
+
+\textbf{B2: Dense retrieval.} The pinned \path{BAAI/bge-small-zh-v1.5} model encodes queries and passages on CPU \citep{xiao2024cpack}. Normalized embeddings are searched by exact inner product using FAISS \texttt{IndexFlatIP}. Only queries receive the model's recommended Chinese retrieval instruction. Cached passage vectors are bound to corpus and model fingerprints.
+
+\textbf{H1: Fusion.} We retrieve up to 20 candidates from each branch and apply reciprocal rank fusion \citep{cormack2009rrf}:
+\begin{equation}
+\operatorname{RRF}(d)=\sum_{r\in\{B1,B2\}:d\in r}\frac{1}{60+\operatorname{rank}_{r}(d)}.
+\end{equation}
+An absent document contributes zero. Repeated identifiers within a ranking do not receive extra credit. Ties use the passage identifier for deterministic ordering.
+
+\textbf{H2: Reranking.} The pinned \path{BAAI/bge-reranker-base} cross-encoder scores the first 20 H1 candidates as question--passage pairs \citep{bgereranker}. We sort raw relevance logits and return the requested top results. These scores are not calibrated probabilities. The model uses CPU and batches of eight. BGE inputs and reranker pairs are checked against token limits before inference; overlength inputs fail explicitly.
+
+\subsection{Generation and checks}
+Every method passes its top five passages to the same local Ollama model, \texttt{qwen3:4b-instruct-2507-q4\_K\_M}, derived from Qwen3-4B-Instruct-2507 \citep{qwenmodel}. The settings are temperature 0, seed 42, context length 8192, and output limit 768 tokens. The model digest, prompt/schema hash, and package versions accompany the results.
+
+The prompt requests at most two short conclusions, each with a temporary source number and an exact quotation. A validator maps the short number back to the stable passage identifier and rejects nonexistent sources or modified quotations. Conclusion length is limited to 100 characters and quotation length to 180. An explicit abstention is distinct from an invalid structured output, interrupted generation, or transport failure. The latter cases count as failures, not successful refusals.
+
+This validator establishes literal traceability only. A correct quotation can accompany an unsupported conclusion. We therefore leave human answer correctness and semantic citation support unreported. One development injection probe placed an instruction to ignore the system prompt inside the evidence; the model abstained from an unsupported examination-date question. This single case is a smoke test, not a security guarantee.
+
+\section{Experimental Protocol}
+\subsection{Selection and reproducibility}
+We compare 160, 240, and 360 character limits with 40-character overlap, under both strategies. H1 validation evidence Recall@5 is the primary selection measure. Ties use MRR@10, then smaller chunks, then fixed windows. This rule selects fixed 240-character windows, producing 385 passages. All four methods use that configuration on the test set. No test scores determine the chosen configuration.
+
+The experiment runner stores a timestamped frozen configuration and fingerprints for code, questions, and source documents. It refuses to run the test stage when those fingerprints change. Per-question checkpoints are replaced atomically and reused only for an identical evaluation identity. Published records retain ranked identifiers, source offsets, scores, generation outputs, and explicit failure states. Passage text can be reconstructed from the released corpus.
+
+\subsection{Metrics and runtime}
+For an answerable query $q$, let $E_q$ be its annotated evidence units and $H_k(q)$ its first $k$ hits. A match requires the source, page, exact quotation, and annotated span to agree. We compute
+\begin{equation}
+R_5(q)=\frac{\sum_{e\in E_q}\mathbf{1}[\exists h\in H_5(q):e\subseteq h]}{|E_q|}.
+\end{equation}
+Recall@5 is the mean of $R_5(q)$ across answerable questions. Overlapping passages containing the same evidence count once. MRR@10 uses the reciprocal rank of the first passage containing any reference evidence. Both metrics exclude unanswerable questions. Missing alternative evidence can lower scores even when a retrieved passage is useful.
+
+For unanswerable questions we report the fraction producing a valid abstention or no-evidence response. For answerable questions we report false abstention separately. Invalid outputs remain in the denominator and are counted as failures. A low false-abstention rate is not proof of accurate answers.
+
+Measurements use Windows, an Intel Core i7-14650HX, 16 GB RAM, and an RTX 5070 Laptop GPU for local generation. Retrieval runs on CPU with four PyTorch threads; Ollama version is 0.34.2. Each retrieval method receives one warm-up query. We time three repetitions per question and use their median, then summarize across questions. Loading and indexing are recorded separately. Generation runs once per question. Fixed method order, CPU load, and local model caches limit cross-machine latency comparisons.
+
+\section{Results}
+\subsection{Chunking ablation}
+\input{ablation-table}
+The maximum validation Recall@5 is 1.000 for three configurations. Fixed 240 wins the specified MRR tie-break. Boundary-aware 240 has a higher MRR than fixed 240 but misses some annotated evidence in the first five hits. This illustrates why choosing only the best-looking metric after observing the results would change the conclusion.
+
+\subsection{Retrieval and generation}
+\input{retrieval-table}
+\input{generation-table}
+\input{result-comparison}
+Table~\ref{tab:retrieval} compares all methods on the same 48 answerable test questions. Runtime summaries include all 60 test questions. The reranker incurs additional pairwise inference; this cost should be judged against the measured ranking change rather than assumed worthwhile. Table~\ref{tab:generation} describes output behavior on 240 method--question runs. It does not report answer accuracy or semantic citation precision.
+
+\input{error-analysis}
+
+\section{Demonstration and Reproduction}
+The Streamlit interface selects either the public course corpus, small introductory notes, or uploaded files. Users choose a retrieval method, compare all four rankings, inspect source excerpts, and optionally enable local generation. The default BM25 view runs without neural model downloads. The PowerShell launcher and Chinese walkthrough provide a short starting path; the lockfile and CI cover the lightweight environment. Full model inference remains an explicit local step.
+
+The repository includes the corpus manifest, question set, frozen selection, complete test records, report source, slides, and a recording of the implemented interface. The recorded demonstration supplements, rather than replaces, the evaluation records. The repository URL on the title page is the delivery entry point.
+
+\section{Limitations and Responsible Reporting}
+The corpus and question set are small and restricted to textbook prose. Most absent-answer questions concern facts outside the collection; this does not measure all forms of subtle underspecification or contradiction. The same AI-assisted workflow prepared the questions and implementation, creating possible selection bias. Automated span checks cannot eliminate reference-answer errors or missing evidence. Independent review and inter-annotator agreement are future work.
+
+No human correctness or citation-support scores are available, and no student contribution has been inferred from AI-generated commits. We provide a contribution template for later confirmation. The system neither guarantees factual accuracy nor protects against every document instruction attack. PDF extraction excludes OCR, and removed equations limit mathematical question coverage. Model and prompt fingerprints improve auditability, but deterministic seeds do not ensure identical generation across platforms.
+
+The planned review rubric uses separate 0--2 scales. Correctness ranges from incorrect, through partly correct or incomplete, to correct and complete. Semantic citation support ranges from unsupported, through partly supported, to support for every substantive claim. Reviewers should assess unanswerable items separately and retain disagreement records before adjudication. We have not performed this review or substituted an automated judge for it.
+
+\section{Conclusion}
+This project delivers a local Chinese RAG demonstration with four comparable retrieval paths, verifiable source locations, and a recorded evaluation protocol. The pilot supports concrete inspection of retrieval tradeoffs and generation failures. Independent annotation review and semantic assessment are required before treating its numbers as reliable measures of classroom answer quality.
+
+\section*{AI Assistance and Review Status}
+AI assistance contributed implementation, question drafting, documentation, analysis, and this report draft. All reported experiment numbers come from executed records. Human annotation review, author attribution, and individual contribution confirmation remain pending by the user's decision. This report is ready for technical review, not a claim of completed group sign-off.
+
+\bibliography{references}
+\end{document}
