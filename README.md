@@ -1,90 +1,75 @@
-# RAG-Knowledge-Base：中文课程资料问答
+# 中文课程资料问答：从零理解 RAG
 
-面向中文课程材料的轻量混合 RAG 实验，按照仓库中的 Track B 立项逐步推进。
+**先从资料里找证据，再让模型根据证据回答，并保留原文位置。** 这就是本项目的 RAG 流程，不需要从头训练大模型。
 
-**RAG 可以先理解成：先从讲义里找证据，再让模型根据证据回答，并标出来源。** 不需要从头训练一个大模型。本项目重点是资料处理、检索、排名融合、引用和实验比较。
+本仓库按 Track B 立项实现 PDF/TXT/MD 处理、四种检索、本地回答、引用检查、中文界面和可复现实验。刚入门请读 [从零认识这个项目](docs/00-start-here.md)。成品入口：[交付目录](delivery/README.md)、[英文报告](report/main.pdf)、[中文结果解读](docs/11-results.md)。
 
-如果你刚接触 RAG，先读 [从零认识这个项目](docs/00-start-here.md)，再运行下面两条 Python 命令。
+## 先运行起来
 
-## 目前做到了哪里
+安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 后，在仓库目录打开 PowerShell：
 
-第一版已跑通：PDF/TXT/MD → 带来源的文本块 → BM25 / BGE / RRF 混合检索 → 本地模型回答与引用检查 → 中文演示界面 → 逐题评测。
+```powershell
+.\start.ps1
+```
 
-目前使用六份自编笔记和 15 道配套开发题。这是用来理解代码和验证流程的演示数据，**不是正式课程数据集，不能用演示分数代替最终实验结论**。真实资料、100–150 道人工标注问题、H2 重排序和最终报告仍待后续完成。
+打开终端显示的本机地址，通常是 `http://127.0.0.1:8501`。默认使用 24 章公开中文教材，先查 BM25 证据，不要求 GPU 或生成模型。也可以切换到六份自编入门笔记，或上传自己的资料。
 
-## 先运行最简单的两步
-
-需要 Python 3.12 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。uv 负责建立项目独立环境和安装依赖，依赖版本记录在 `uv.lock`。这台开发电脑已经有 uv；其他 Windows 电脑可以用 `winget install --id=astral-sh.uv -e` 安装后重新打开终端。
-
-在仓库根目录执行：
+如果系统不允许运行 PowerShell 脚本，可逐行执行：
 
 ```powershell
 uv sync --locked
-
-# 1. 把演示资料切成小块
-uv run python prepare.py
-
-# 2. 输入问题，先只看 BM25 找到的原文
-uv run python retrieve.py "相邻文本块为什么要有重叠？" --method bm25
+uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
 ```
 
-第一条命令生成 `data/processed/chunks.jsonl`。第二条命令会显示相关片段、文件名、页码（PDF 才有）和分数。**这两步不需要生成模型。**
-
-## 再尝试语义和混合检索
+四种检索使用 `./start.ps1 -Full`，或先运行 `uv sync --locked --extra dense`。首次会下载 BGE 和重排序模型。生成回答另需本机 Ollama：
 
 ```powershell
-uv sync --locked --extra dense
-uv run --extra dense python retrieve.py "怎样减轻片段边界造成的信息丢失？" --method dense
-uv run --extra dense python retrieve.py "怎样减轻片段边界造成的信息丢失？" --method hybrid
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-首次使用会下载 `BAAI/bge-small-zh-v1.5`。BGE 在 CPU 上运行，生成的文档向量只缓存在本机。网络无法下载模型时，仍可以使用 BM25。
+然后勾选“使用本地 Ollama 组织回答”。详细安装、命令行操作和断点恢复见 [复现说明](docs/10-reproduce.md)。
 
-## 打开中文演示页面
+## 怎样看懂代码
 
-```powershell
-uv run --extra dense streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
-```
+先看前五个核心脚本，再看正式实验的两个入口。
 
-打开终端显示的地址，通常是 `http://127.0.0.1:8501`。可以上传资料、查看证据、切换检索方法。不上传时使用演示材料；默认只查资料。
-
-如果要生成回答，先准备本地 Ollama 模型 `qwen3:4b-instruct-2507-q4_K_M`，再勾选“使用本地 Ollama 组织回答”。安装和命令行问答见 [回答与界面说明](docs/03-answer-and-demo.md)。
-
-## 五个核心脚本，按顺序阅读
-
-| 步骤 | 脚本 | 作用 | 中文说明 |
+| 顺序 | 文件 | 作用 | 中文说明 |
 |---|---|---|---|
-| 1 | `prepare.py` | 读取资料、切块、保存来源 | [资料处理](docs/01-prepare.md) |
-| 2 | `retrieve.py` | BM25、BGE + FAISS、RRF | [三种检索](docs/02-retrieval.md) |
-| 3 | `answer.py` | 本地回答、拒答与引用检查 | [回答流程](docs/03-answer-and-demo.md) |
-| 4 | `app.py` | 中文交互演示 | [界面使用](docs/03-answer-and-demo.md) |
-| 5 | `evaluate.py` | 指标和逐题实验记录 | [评测与后续计划](docs/04-evaluation.md) |
+| 1 | [prepare.py](prepare.py) | 读资料、切块、保存来源位置 | [资料处理](docs/01-prepare.md) |
+| 2 | [retrieve.py](retrieve.py) | BM25、BGE、RRF、重排序 | [基础检索](docs/02-retrieval.md)、[重排与切分](docs/09-rerank-and-chunks.md) |
+| 3 | [answer.py](answer.py) | 本地回答、拒答和引用检查 | [回答流程](docs/03-answer-and-demo.md) |
+| 4 | [app.py](app.py) | 中文演示界面 | [界面使用](docs/03-answer-and-demo.md) |
+| 5 | [evaluate.py](evaluate.py) | 计算指标、保存逐题记录 | [评测与复现](docs/10-reproduce.md) |
+| 6 | [import_corpus.py](import_corpus.py) | 固定教材版本并检查指纹 | [公开课程资料](docs/07-course-data.md) |
+| 7 | [experiment.py](experiment.py) | 验证集选配置，再冻结测试 | [题库划分](docs/08-question-set.md) |
 
-代码、注释、README、步骤说明和提交信息尽量保持清楚简短；最后的 ACL 报告按课程要求使用英文。
+注释、README、每步说明和提交信息使用中文，最终技术报告使用英文。报告与演示稿的构建脚本放在 `report/`、`delivery/`，不属于 RAG 主流程。
 
-## 验证与实验
+## 数据与结果
+
+- [教材及许可](data/course/README.md)：24 章固定版本《动手学深度学习》中文正文，约 7.6 万字符。
+- [120 道题](data/course/questions.jsonl)：96 道可回答、24 道资料外问题，按章节划分开发、验证和测试。
+- [切分消融](experiments/validation-ablation.json)：两种策略、三种块大小。
+- [冻结配置](experiments/frozen-config.json)：240 字符固定窗口、40 字符重叠，四方法共用。
+- [正式测试记录](experiments/course-test.json)：60 道保留测试题，共 240 次方法与问题组合。
+
+**题库由 AI 辅助起草，人工独立复核尚未完成。** Recall/MRR 衡量找证据的效果，不是答案正确率。引用检查通过也不代表结论被原文支持。小组复核按用户要求暂缓，空白字段保留为待确认，见 [复核与贡献模板](docs/12-review-and-contributions.md)。
+
+## 验证代码
 
 ```powershell
-# 自动检查，不下载 BGE，不调用 Ollama
-uv run python -m unittest discover -s tests -v
-
-# 先做 BM25 检索评测
-uv run python evaluate.py --methods bm25 --output outputs/bm25.json
-
-# 比较三种检索；增加 --generate 可额外记录模型回答和拒答
-uv run --extra dense python evaluate.py --methods bm25 dense hybrid --output outputs/retrieval.json
+uv run --no-sync python import_corpus.py --verify-only
+uv run --no-sync python -m unittest discover -s tests -v
+uv run --no-sync python prepare.py --input data/course/documents
+uv run --no-sync python evaluate.py --questions data/course/questions.jsonl --split dev --methods bm25 --output outputs/my-dev.json
 ```
 
-本轮已通过 17 项自动检查，并实际运行 BGE、FAISS 和本地 Qwen。45 次开发题问答复跑仍有 1 次引用检查失败，已阻止展示该答案。人工答案正确性与语义引用支持尚未评分，程序检查通过不等于答案正确。
+24 项自动检查无需下载神经模型或调用 Ollama，GitHub Actions 自动执行轻量检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
 
-具体结果、限制和下一步安排见 [开发记录](docs/05-progress.md)，可复核数据见 [演示运行记录](experiments/demo-smoke.json)。
+## 文件整理约定
 
-## 文件怎么放
+正式实验只索引 `data/course/documents`，不要把题库、标准答案、许可文本或报告放进检索资料。
 
-- `data/demo/`：明确可共享的自编演示材料和题目。
-- `data/raw/`：自己的课程资料，默认不提交。
-- `data/processed/`、`.cache/`、`outputs/`：可重建的文本块、缓存、个人实验输出，默认不提交。
-- `experiments/`：人工选择保留的演示实验记录，清楚注明数据性质与限制。
-- `docs/`：按步骤的中文教程和开发记录。
+`data/raw/` 放自己的课件；`data/processed/`、`.cache/`、`outputs/` 保存可重建文件和个人输出，默认不提交。`experiments/` 保存用于报告的记录，代码版本、依赖锁和数据指纹帮助复现。
 
-下一步优先准备真实课程资料和第一批人工标注问题，再扩充比较实验。小规模演示中混合检索并未超过 BM25，我们会以实际证据决定后续改进方向。
+BM25/RRF 逻辑由项目实现；BGE、Qwen 和依赖库使用现有模型与工具。代码、题库草稿、文档和报告含 Codex 辅助，不将自动生成内容归为组员独立贡献。推进依据见 [交付计划](docs/06-delivery-plan.md) 与 [历史开发记录](docs/05-progress.md)。

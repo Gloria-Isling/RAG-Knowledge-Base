@@ -13,8 +13,10 @@
 ```powershell
 uv sync --locked --extra dense
 uv run --no-sync python import_corpus.py --verify-only
-uv run --no-sync streamlit run app.py --server.address 127.0.0.1
+uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
 ```
+
+启动后手动打开终端显示的地址，通常为 `http://127.0.0.1:8501`。保持终端开启，按 `Ctrl+C` 可停止服务。启动命令会跳过 Streamlit 首次运行的邮箱询问。
 
 生成回答另需本机安装 Ollama，并执行 `ollama pull qwen3:4b-instruct-2507-q4_K_M`。检索模型使用 CPU，Ollama 是否使用 GPU 由本机配置决定。生成结果不保证在不同硬件、Ollama 版本上逐字相同。
 

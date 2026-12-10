@@ -1,0 +1,68 @@
+// 实际操作本地网页并录屏；不读取其他浏览器标签或桌面内容。
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require(path.join(process.env.RUNTIME_NODE_MODULES, 'playwright'));
+const root = path.resolve(__dirname, '..');
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+let browser;
+
+(async () => {
+  browser = await chromium.launch({headless:true, channel:'msedge'});
+  const context = await browser.newContext({viewport:{width:1440,height:1000},recordVideo:{dir:path.join(root,'outputs/video'),size:{width:1440,height:1000}}});
+  const page = await context.newPage();
+  const started = Date.now();
+  const captions=[];
+  function caption(text){captions.push({start:(Date.now()-started)/1000,text});}
+  await page.goto('http://127.0.0.1:8501');
+  const submit=page.getByRole('button',{name:'查找证据并继续'});
+  await submit.waitFor();
+  caption('1. 内置 24 章公开教材，默认先使用关键词检索');
+  await wait(4000);
+  await page.getByText('同时对比四种检索结果',{exact:true}).click();
+  await submit.click();
+  caption('2. 同一个问题，实际运行 BM25、BGE、RRF 和重排序');
+  await page.getByRole('heading',{name:'混合检索 + 重排序',exact:true}).waitFor({timeout:180000});
+  await page.getByRole('heading',{name:'关键词检索',exact:true}).scrollIntoViewIfNeeded();
+  await wait(5000);
+  await page.getByRole('heading',{name:'语义检索',exact:true}).scrollIntoViewIfNeeded();
+  await wait(4000);
+  await page.getByRole('heading',{name:'混合检索',exact:true}).scrollIntoViewIfNeeded();
+  await wait(4000);
+  await page.getByRole('heading',{name:'混合检索 + 重排序',exact:true}).scrollIntoViewIfNeeded();
+  await wait(5000);
+  await page.getByText('同时对比四种检索结果',{exact:true}).click();
+  await wait(750);
+  await page.locator('input[type=file]').setInputFiles(path.join(__dirname,'demo-upload.txt'));
+  await page.getByText(/当前资料：上传资料/).waitFor({timeout:30000});
+  console.log('已确认界面使用上传资料。');
+  await page.getByText('使用本地 Ollama 组织回答',{exact:true}).click();
+  await wait(750);
+  await page.getByRole('textbox',{name:'你想了解什么？'}).fill('每个文本块保留哪些信息？');
+  caption('3. 上传一份自编课堂资料，并启用本机模型生成回答');
+  await submit.click();
+  await page.getByText('程序检查了引用编号和逐字摘录；原文是否真正支持结论，仍需人工核对。',{exact:true}).waitFor({timeout:180000});
+  await page.getByText('引用 [1]',{exact:true}).waitFor({timeout:30000});
+  await page.getByText('程序检查了引用编号和逐字摘录；原文是否真正支持结论，仍需人工核对。',{exact:true}).scrollIntoViewIfNeeded();
+  await wait(5000);
+  await page.screenshot({path:path.join(__dirname,'ui-demo.png')});
+  const first=await page.locator('body').innerText();
+  caption('引用可回到实际原文；程序检查通过不等于答案经过人工确认');
+  await wait(5000);
+  await page.getByRole('textbox',{name:'你想了解什么？'}).fill('本校期末考试具体是哪一天？');
+  await submit.click();
+  caption('4. 询问资料没有给出的日期，检查系统是否拒答');
+  await page.getByText('资料不足，无法回答。',{exact:true}).waitFor({timeout:180000});
+  await page.getByText('程序检查了引用编号和逐字摘录；原文是否真正支持结论，仍需人工核对。',{exact:true}).scrollIntoViewIfNeeded();
+  await wait(7000);
+  const second=await page.locator('body').innerText();
+  captions.push({start:(Date.now()-started)/1000,text:''});
+  const video=page.video();
+  await context.close();
+  await video.saveAs(path.join(root,'outputs/video/demo.webm'));
+  await browser.close();
+  function stamp(seconds){return new Date(seconds*1000).toISOString().slice(11,23).replace('.',',');}
+  const srt=captions.slice(0,-1).map((c,i)=>`${i+1}\n${stamp(c.start)} --> ${stamp(captions[i+1].start)}\n${c.text}\n`).join('\n');
+  await fs.writeFile(path.join(__dirname,'demo.srt'),srt,'utf8');
+  await fs.writeFile(path.join(root,'outputs/video/ui-transcript.json'),JSON.stringify({first,second,captions},null,2));
+  console.log('录屏、截图和字幕已保存。');
+})().catch(async error=>{console.error(error);await browser?.close();process.exitCode=1;});

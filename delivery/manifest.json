@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-10T17:07:18.886857+00:00",
+  "repository": "https://github.com/Gloria-Isling/RAG-Knowledge-Base",
+  "status": "技术交付已完成；题库人工复核、语义评分与小组贡献确认按用户要求延后",
+  "core_implementation_commit": "0cc1c99a9e3eaae57ce590e944edf81896014c5f",
+  "test_results_commit": "247a9b08c352ed4ab6a8b7984be1d25e8d04da91",
+  "checks": {
+    "unit_tests": 24,
+    "pdf_pages_visually_reviewed": 5,
+    "pptx_slides_visually_reviewed": 9,
+    "editable_tables": 5,
+    "video_seconds": 47.84,
+    "video_audio": "无配音，中文字幕",
+    "test_records_recomputed": 240,
+    "generation_citation_failures_preserved": 58,
+    "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/48592838044",
+    "launcher": "PowerShell 7：start.ps1 -Full，HTTP 200；首次邮箱询问已跳过",
+    "windows_powershell_note": "本机 Windows PowerShell 5.1 禁止脚本；未修改执行策略，README 提供逐行命令"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 128,
+      "sha256": "a2473623207f4984582d55c978626294f207b126c4da3f536bd2550a2c20f45d"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "bytes": 498,
+      "sha256": "79dde521eed922e6abbac262d990047ec7741d8ce431539d920920248df5abb3"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 4985,
+      "sha256": "920cb9e37f904639187da72ac4d5f16234682a1b9919377ef823266fbf8f5389"
+    },
+    {
+      "path": ".python-version",
+      "bytes": 5,
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": "A Lightweight Hybrid Retrieval-Augmented Generation System for Chinese Course Materials.pdf",
+      "bytes": 49345,
+      "sha256": "66032b1da8b2f17a35f2d3d0dc1b3d32c151b857f5c490f35c2b2412fcf3922a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4825,
+      "sha256": "4dd6fde8a5e3293f83f1d397227482790a033ffb9df95fa32a5826a35dd70d62"
+    },
+    {
+      "path": "answer.py",
+      "bytes": 7492,
+      "sha256": "f60dd6d5d6cda36299d40a7df6cb5650b56fa23681f1e0c16559a3f4920570bd"
+    },
+    {
+      "path": "app.py",
+      "bytes": 6508,
+      "sha256": "3b7cba9328ec383fbfe592d9ab40b9e62794cb0fd98a6dbd51104e0448ec19df"
+    },
+    {
+      "path": "data/course/LICENSE-CC-BY-SA-4.0.txt",
+      "bytes": 20137,
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "path": "data/course/README.md",
+      "bytes": 2901,
+      "sha256": "f83e0b9662646b7e047cd2dae0bad9bde05dee72913cbdd7c207d74a346a00b0"
+    },
+    {
+      "path": "data/course/UPSTREAM-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "data/course/documents/approx-training.txt",
+      "bytes": 4555,
+      "sha256": "2d504953e8d8cf218e243398842fa6cd12a903807f5fcf9af7559f07e675b1cf"
+    },
+    {
+      "path": "data/course/documents/attention-cues.txt",
+      "bytes": 5693,
+      "sha256": "49c9acd570de52f3bb2b43b6c4db42b2ed27264eb3a766f863b551e6c163c4d0"
+    },
+    {
+      "path": "data/course/documents/attention-scoring.txt",
+      "bytes": 5271,
+      "sha256": "ceeb42861b91a420b07787bac2b5c293e422a9128baabf2679f4617653c768b6"
+    },
+    {
+      "path": "data/course/documents/beam-search.txt",
+      "bytes": 6694,
+      "sha256": "1bb0e3221fcdfafdf7a06d53e8d5b2ae19429c0d360d8cb57e58200b9f0af719"
+    },
+    {
+      "path": "data/course/documents/bert-dataset.txt",
+      "bytes": 4870,
+      "sha256": "2a0064a6197bb9f94c69f91c1f4ca6065dfd2104f8e5042ea0e84235689a8f6b"
+    },
+    {
+      "path": "data/course/documents/bert.txt",
+      "bytes": 12965,
+      "sha256": "bf6b4d231eb2b85c315d1692596b87f4a03029e93debdec14e8d2b0aac6eaff1"
+    },
+    {
+      "path": "data/course/documents/bidirectional-rnn.txt",
+      "bytes": 9154,
+      "sha256": "55f2a3ffa7738dd82e48b307d507c28949530cbda434e64b9ce1ee1d833b551e"
+    },
+    {
+      "path": "data/course/documents/bptt.txt",
+      "bytes": 12662,
+      "sha256": "d5889cb760f874b446675bd1c27fd7539c5f9a464fae31bf6774484b5ee1367e"
+    },
+    {
+      "path": "data/course/documents/deep-rnn.txt",
+      "bytes": 4037,
+      "sha256": "621bf499426af236134f18edd86865bfae4c2e108e41a3c8edea515ef30f7034"
+    },
+    {
+      "path": "data/course/documents/encoder-decoder.txt",
+      "bytes": 2827,
+      "sha256": "bc23466e1d8e172dcbb95381153a3b2e0aa1dd28c8619c2e78f9b7bf6f2ee89d"
+    },
+    {
+      "path": "data/course/documents/glove.txt",
+      "bytes": 7801,
+      "sha256": "04fc786330369f528b95866039831fca202a18e3f9b59f9d6818ff566ee56957"
+    },
+    {
+      "path": "data/course/documents/gru.txt",
+      "bytes": 8172,
+      "sha256": "7f9326874259e8aed8601d57fa17edfd71f7340af8509ec82f8c24c1b3158ecc"
+    },
+    {
+      "path": "data/course/documents/language-models.txt",
+      "bytes": 11876,
+      "sha256": "c0d7166c8e6862c7f78fb33c8c4630b0882a5c4ab7ee5414497d2627b5e89a3c"
+    },
+    {
+      "path": "data/course/documents/lstm.txt",
+      "bytes": 6433,
+      "sha256": "0123218d8477924aaa6d575a0527c70b91b111167dddcb1fe9e6f0fcb40caff1"
+    },
+    {
+      "path": "data/course/documents/machine-translation.txt",
+      "bytes": 6143,
+      "sha256": "bbe7ca6cfe6ad332ea3829d6dc149a925a12d8ae44748428259548d9fff665ef"
+    },
+    {
+      "path": "data/course/documents/multihead.txt",
+      "bytes": 3106,
+      "sha256": "cd78816af6b379347b80ade7bea83a0824663168f2b3a6807a1e7f484c3e013f"
+    },
+    {
+      "path": "data/course/documents/rnn.txt",
+      "bytes": 12369,
+      "sha256": "163b80ae8e37f9c29c652a409fd705ae635f1a44086ee3ead849d601da8af789"
+    },
+    {
+      "path": "data/course/documents/self-attention.txt",
+      "bytes": 6550,
+      "sha256": "6172cd42f59ed834abe6a729ef1efd8bdc42c3941d0d099a17dfa56b502873ee"
+    },
+    {
+      "path": "data/course/documents/seq2seq.txt",
+      "bytes": 12443,
+      "sha256": "bb46040679560d7a65e8462ac3d3f213c7dd332c9e7f426310b47797ad4f2b6e"
+    },
+    {
+      "path": "data/course/documents/similarity-analogy.txt",
+      "bytes": 3250,
+      "sha256": "605c15ce387b90f108d5c5abae73eb08aedf4fdb79ae5d4c0e00dee3199e6e5b"
+    },
+    {
+      "path": "data/course/documents/subword.txt",
+      "bytes": 5752,
+      "sha256": "16698adb5e401daf3083aedf1885539e24dcb1848139fd82f69eb784951bdf9e"
+    },
+    {
+      "path": "data/course/documents/text-preprocessing.txt",
+      "bytes": 3361,
+      "sha256": "55c72593294a8a8c7d17d3197a95633704ca5f879296ce22c6e9f8b6e5ce671b"
+    },
+    {
+      "path": "data/course/documents/transformer.txt",
+      "bytes": 8943,
+      "sha256": "2eaff373f9662f7c5c3f8dfef3622e1544daa0ef21ca664022cfdea6ebf1c21c"
+    },
+    {
+      "path": "data/course/documents/word2vec.txt",
+      "bytes": 6996,
+      "sha256": "af53a0073ef2a6ccd8cd071c11af0b0418ebaa014ad3cd108544103b1a5e342c"
+    },
+    {
+      "path": "data/course/manifest.json",
+      "bytes": 14994,
+      "sha256": "5f40e0422705934551906814ce1ffcc0f417eda17465be745a727692daba02f1"
+    },
+    {
+      "path": "data/course/questions.jsonl",
+      "bytes": 61457,
+      "sha256": "439cfc05205f193639b2b4658b3558912b9a501a7608f5485bd23efe494f6cd1"
+    },
+    {
+      "path": "data/demo/README.md",
+      "bytes": 869,
+      "sha256": "52bbf0ecf99f1c4d1635ef6f6a542996bb3e0de011fbfe260083286dec8ca03b"
+    },
+    {
+      "path": "data/demo/notes/01_rag.txt",
+      "bytes": 1197,
+      "sha256": "5ee530d8ffb2494bdcd7eb5cb063f6f86a46a14d175916af849ea7adb502bf34"
+    },
+    {
+      "path": "data/demo/notes/02_chunking.txt",
+      "bytes": 1193,
+      "sha256": "2dda6aadd8ee8695605fc0156a7a13c3f107709a23352f4d769f27eacce6ae98"
+    },
+    {
+      "path": "data/demo/notes/03_bm25.txt",
+      "bytes": 1165,
+      "sha256": "c1bc67d2d757da9b769689e107ea6b554b5097c874fb1d853a279459e24985a4"
+    },
+    {
+      "path": "data/demo/notes/04_dense.txt",
+      "bytes": 1095,
+      "sha256": "a328082a06b9d51d02be2e8455c376ba8f9ea44fa02c77a57b42fdd475bcee93"
+    },
+    {
+      "path": "data/demo/notes/05_hybrid.txt",
+      "bytes": 1163,
+      "sha256": "1de7bd5cf73aad654f113578462d1b0c575b3e023dee521d06a61871947aa2f8"
+    },
+    {
+      "path": "data/demo/notes/06_evaluation.txt",
+      "bytes": 1224,
+      "sha256": "62b0cc18664f533f7e3466e5ae88ecff54f9cf9ad2b74a13b0ef4bd8778539b9"
+    },
+    {
+      "path": "data/demo/questions.jsonl",
+      "bytes": 4341,
+      "sha256": "f7381e410c46df7733526cf366fa120188d9dc5d43c55aa5cf698283e836150d"
+    },
+    {
+      "path": "delivery/README.md",
+      "bytes": 1287,
+      "sha256": "52d0adddf6ef730c040030406c3ba83b79d5e6fa03ec24c11701f014603c5edb"
+    },
+    {
+      "path": "delivery/build_slides.mjs",
+      "bytes": 12481,
+      "sha256": "13ca690a921bf6223534722f58be9d0f65fba35ccf658d84e83ff57edd1f0e52"
+    },
+    {
+      "path": "delivery/demo-upload.txt",
+      "bytes": 454,
+      "sha256": "1ce4cc6d8110d1e2701fd1a456e7a348acdd67732339dfc4a46ee958f067f0b1"
+    },
+    {
+      "path": "delivery/demo.mp4",
+      "bytes": 1630808,
+      "sha256": "1c2b5e5fa5df50d0d8a545a4a28c63693e0998ac41bea7b88e95e5560214daf2"
+    },
+    {
+      "path": "delivery/demo.srt",
+      "bytes": 506,
+      "sha256": "da81c3b39ae9183e89946d0476ec8cdbaad84fbee8fd699fecfdff8a0d3bbc4c"
+    },
+    {
+      "path": "delivery/rag-presentation.pptx",
+      "bytes": 223206,
+      "sha256": "d6712fd95ed0a413dbb4236a70a5032cb7e4cd33bd6d6a047bfdf15bf325c1d9"
+    },
+    {
+      "path": "delivery/record_demo.cjs",
+      "bytes": 4425,
+      "sha256": "8afbbdc0471406cae2ac0d071353785cee6170d27f79c92255b041a8a853cb64"
+    },
+    {
+      "path": "delivery/results-summary.json",
+      "bytes": 5731,
+      "sha256": "653740c73a891f008ff87d62c350c97d3a82343b6dd8eb8d058fe1760714416c"
+    },
+    {
+      "path": "delivery/talk.md",
+      "bytes": 2323,
+      "sha256": "e651356ecd6a08435a8b02ba472f0e5844a1462f979b2ae752c9a2c5279b05de"
+    },
+    {
+      "path": "delivery/ui-demo.png",
+      "bytes": 177214,
+      "sha256": "6d5fdfa2ffdab61a976f26dc5900a558ca3e9267026d909c1e3b8194b8fef0b5"
+    },
+    {
+      "path": "docs/00-start-here.md",
+      "bytes": 3958,
+      "sha256": "f558d62ba91b372630cc69d03b220cbea227eb3f943b85695b753023ea363292"
+    },
+    {
+      "path": "docs/01-prepare.md",
+      "bytes": 2961,
+      "sha256": "935a29bdd71696559b91c01cdcdf67d178443280369dee1596b877f27fa664ca"
+    },
+    {
+      "path": "docs/02-retrieval.md",
+      "bytes": 3825,
+      "sha256": "1d1bc43144fbb32147b49f8fa96d12216250b151a4c5eb26155db294b016e5f3"
+    },
+    {
+      "path": "docs/03-answer-and-demo.md",
+      "bytes": 3760,
+      "sha256": "e951dbd8f233267ccabb12a1f9b896582c08d7cb5e6132e298204d462a65517a"
+    },
+    {
+      "path": "docs/04-evaluation.md",
+      "bytes": 6390,
+      "sha256": "a8c68c6f1d4ec51fb80637f56bca8c5a74bc17d8b1077c80bd6d96c915792d8d"
+    },
+    {
+      "path": "docs/05-progress.md",
+      "bytes": 5489,
+      "sha256": "8ae6e3bb4687db745762c9928f20a880b88a44e71a82ec962f6c58250c6c4e0a"
+    },
+    {
+      "path": "docs/06-delivery-plan.md",
+      "bytes": 3602,
+      "sha256": "82f74faf810ff5cd291f78ce36b3fbdd53b848d8365c21e938395c334e250923"
+    },
+    {
+      "path": "docs/07-course-data.md",
+      "bytes": 1582,
+      "sha256": "4729114fb23eceb68db77d806f3fcddf80720efdbc4f7df8f2f0f27dcf5729d3"
+    },
+    {
+      "path": "docs/08-question-set.md",
+      "bytes": 2386,
+      "sha256": "1725f158ac03e3bf524403a400add71ae2e73299004361a463cb7ad3bff6b505"
+    },
+    {
+      "path": "docs/09-rerank-and-chunks.md",
+      "bytes": 1723,
+      "sha256": "fda62bd2c9d7ac43885fd5975ba285787dc2a23ad9a58c7b16caa20dc5998427"
+    },
+    {
+      "path": "docs/10-reproduce.md",
+      "bytes": 3380,
+      "sha256": "123249d92b44f89304a96db0232783c6aca02c5b0228d7c619d8b7d45030abf2"
+    },
+    {
+      "path": "docs/11-results.md",
+      "bytes": 4924,
+      "sha256": "6c17c35129f14463a7bbce2cc3f0cdb415d6a50a7cef8721fc63ebca00d257bc"
+    },
+    {
+      "path": "docs/12-review-and-contributions.md",
+      "bytes": 2414,
+      "sha256": "4aed5253c4b1d098328855a53b925597c4db08f3d26de8c7190a78d5a4784590"
+    },
+    {
+      "path": "evaluate.py",
+      "bytes": 14161,
+      "sha256": "2697543e9552ccc46a2b7d930191963c7d01f4a49c6826c8b9694913d72d9c28"
+    },
+    {
+      "path": "experiment.py",
+      "bytes": 4541,
+      "sha256": "a3b37262775d76e7606afd0e5ac11b0c22b9c592912513be9bb07384e8a71103"
+    },
+    {
+      "path": "experiments/course-dev-smoke.json",
+      "bytes": 143827,
+      "sha256": "946973de022b96217b4faa272871597e49b05d228c345e70b03edf3b4391bb3a"
+    },
+    {
+      "path": "experiments/course-test.json",
+      "bytes": 1113957,
+      "sha256": "a80c714c3ae03d2f283c7c2685f4cc96bce73c5911db09a04c8ba595ba20566c"
+    },
+    {
+      "path": "experiments/demo-smoke.json",
+      "bytes": 101822,
+      "sha256": "702ab3e35091b4f4202befb702aae575ba77f1e59f53a1cfa263c50016a01b9e"
+    },
+    {
+      "path": "experiments/frozen-config.json",
+      "bytes": 3689,
+      "sha256": "80383285279801a8398c671836139b94ea88221f33b693926403324be4746be6"
+    },
+    {
+      "path": "experiments/prompt-probe.json",
+      "bytes": 500,
+      "sha256": "107fc5beabc45fd4a2dbc6f698efd26e54f98ba9c49a59802dcdcac4ba1e9d29"
+    },
+    {
+      "path": "experiments/test-audit.json",
+      "bytes": 402,
+      "sha256": "9c7b44625d09410c3b791ed1ef5f84c92a31cec0feccdfa4d08b431bb9632e5f"
+    },
+    {
+      "path": "experiments/validation-ablation.json",
+      "bytes": 782281,
+      "sha256": "1bd0d252f5668f2a1cb6582431cea058dcca7108568a30b49ad1b284f60ad807"
+    },
+    {
+      "path": "import_corpus.py",
+      "bytes": 3707,
+      "sha256": "e9086b4c5af25f7425dda29386384d03ba66f35c353b164b0755ee082e497433"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 5862,
+      "sha256": "9bb53cb23a0a0cf3957988d86a0b95ca430b6c9cfc06f7e5a0595131b8818af9"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 730,
+      "sha256": "2f440521c606f291fa350d3482e86ad18c1c64acb2fd7114d6a9505ee94dd03b"
+    },
+    {
+      "path": "report/README.md",
+      "bytes": 1060,
+      "sha256": "11adafed8a2af4f97094e705afa0094b8fce661de9e80343b8bcba92477c7e49"
+    },
+    {
+      "path": "report/ablation-table.tex",
+      "bytes": 533,
+      "sha256": "a79e11c9070a3796c973cd4cfa4714eacce78ef372da70b0eab8c5e8ab9a6d45"
+    },
+    {
+      "path": "report/acl.sty",
+      "bytes": 11615,
+      "sha256": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
+    },
+    {
+      "path": "report/acl_natbib.bst",
+      "bytes": 45442,
+      "sha256": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e"
+    },
+    {
+      "path": "report/build_tables.py",
+      "bytes": 7130,
+      "sha256": "78b9cf0f07c217feea20e85b7c2dfdb83aef74b657b36e87b885e004b65b719c"
+    },
+    {
+      "path": "report/error-analysis.tex",
+      "bytes": 753,
+      "sha256": "e4d9cbf666f186d9f52deb1be55e972655cde902b7d7dfa20a1d76a2d9f9e3d8"
+    },
+    {
+      "path": "report/generation-table.tex",
+      "bytes": 563,
+      "sha256": "0f5384e4b250e23e074d8bc84d4d48b5cf1f6ec4d025901f552b887c94213536"
+    },
+    {
+      "path": "report/main.pdf",
+      "bytes": 192362,
+      "sha256": "63b5be646ab9e946d9557d213c446530f4a0d3a14c01dd615a940adf0641c83d"
+    },
+    {
+      "path": "report/main.tex",
+      "bytes": 16132,
+      "sha256": "4eb2617960b279008e5878bdde7de72fc1141ab617eb30cbaa4ddf29e57eb196"
+    },
+    {
+      "path": "report/metrics.tex",
+      "bytes": 64,
+      "sha256": "e664b7ac25483a4138e4e1af78f704bb95db14539edf03728693d6c914323249"
+    },
+    {
+      "path": "report/references.bib",
+      "bytes": 1623,
+      "sha256": "b3f1834b8fe018f99e4dea59ecda1c9e317c9ba745420f591e3b88cf56e47b2e"
+    },
+    {
+      "path": "report/result-comparison.tex",
+      "bytes": 354,
+      "sha256": "d3484f5114b9ae90428b97f9d99a04b2020dcde5aefc8414ed12c8137a5a40c3"
+    },
+    {
+      "path": "report/retrieval-table.tex",
+      "bytes": 479,
+      "sha256": "02aa34952cd96c8f78ec2a4823de06065ae9c88e5bb2a0b19d6a9c57f4bac641"
+    },
+    {
+      "path": "retrieve.py",
+      "bytes": 10526,
+      "sha256": "26b48ac269769a7786d04fb592246b1e3f3e3357801284d2bacfdc6f7a6da240"
+    },
+    {
+      "path": "start.ps1",
+      "bytes": 1194,
+      "sha256": "09fe357acc66b847f3b4fb1ee1305a277481fd7d2e415ccedbe86c243332bb58"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bytes": 12953,
+      "sha256": "04a14981ffa211921ae256663b14906fb93f442806c7bc45fede2bcfbf9b3c24"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 124896,
+      "sha256": "3ed5e3d914b07b17df5f48e2fd96f31c042f11b45b6b2d48bd6eda6564fa6f5f"
+    }
+  ],
+  "hash_scope": "Git 提交文件的原始字节；文本统一 LF 换行，不包含清单自身"
+}
