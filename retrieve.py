@@ -17,7 +17,10 @@ MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 # 固定模型版本，避免未来下载到更新的权重而无法复现实验。
 MODEL_REVISION = "7999e1d3359715c523056ef9478215996d62a620"
 QUERY_PREFIX = "为这个句子生成表示以用于检索相关文章："
-METHODS = ("bm25", "dense", "hybrid")
+RERANKER_NAME = "BAAI/bge-reranker-base"
+RERANKER_REVISION = "2cfc18c9415c912f9d8155881c133215df768a70"
+CPU_THREADS = 4
+METHODS = ("bm25", "dense", "hybrid", "rerank")
 STOPWORDS = set("的 了 是 在 和 与 及 吗 呢 啊 请 什么 如何 为什么 一个 哪些 怎样".split())
 jieba.setLogLevel(logging.WARNING)
 
@@ -95,6 +98,7 @@ class Retriever:
         self.cache_dir = Path(cache_dir)
         self.candidates, self.rrf_k = candidates, rrf_k
         self.model = self.index = None
+        self.reranker = None
 
     def ensure_dense(self):
         if self.index is not None:
@@ -102,12 +106,14 @@ class Retriever:
         try:
             import faiss
             import numpy as np
+            import torch
             from sentence_transformers import SentenceTransformer
         except ImportError as error:
             raise RuntimeError(
                 "向量依赖未安装。请使用 uv run --extra dense ...，或先运行 uv sync --extra dense。"
             ) from error
 
+        torch.set_num_threads(CPU_THREADS)
         self.model = SentenceTransformer(
             MODEL_NAME,
             revision=MODEL_REVISION,
@@ -130,12 +136,48 @@ class Retriever:
                 texts, batch_size=16, normalize_embeddings=True, show_progress_bar=False
             )
             np.save(cache_path, vectors, allow_pickle=False)
-        expected = (len(texts), self.model.get_sentence_embedding_dimension())
+        expected = (len(texts), self.model.get_embedding_dimension())
         if vectors.shape != expected or not np.isfinite(vectors).all():
             raise ValueError(f"向量缓存损坏，请删除该缓存后重试：{cache_path}")
         vectors = np.ascontiguousarray(vectors, dtype="float32")
         self.index = faiss.IndexFlatIP(vectors.shape[1])
         self.index.add(vectors)
+
+    def ensure_reranker(self):
+        if self.reranker is not None:
+            return
+        try:
+            import torch
+            from sentence_transformers import CrossEncoder
+        except ImportError as error:
+            raise RuntimeError("重排序需要 uv sync --extra dense。") from error
+        torch.set_num_threads(CPU_THREADS)
+        self.reranker = CrossEncoder(
+            RERANKER_NAME,
+            revision=RERANKER_REVISION,
+            device="cpu",
+            max_length=512,
+            trust_remote_code=False,
+            model_kwargs={"use_safetensors": True},
+            activation_fn=torch.nn.Identity(),
+        )
+
+    def rerank(self, query, candidates, top_k):
+        """只重排 RRF 的前 candidates 个结果；分数是相关性 logit，不是概率。"""
+        self.ensure_reranker()
+        pairs = [(query, hit["text"]) for hit in candidates]
+        lengths = self.reranker.tokenizer(
+            [p[0] for p in pairs],
+            [p[1] for p in pairs],
+            truncation=False,
+            padding=False,
+            return_length=True,
+        )["length"]
+        if max(lengths, default=0) > 512:
+            raise ValueError("问题与片段合计超过重排序器的 512 token 限制，请缩短输入。")
+        scores = self.reranker.predict(pairs, batch_size=8, show_progress_bar=False)
+        ranked = [dict(hit, score=float(score)) for hit, score in zip(candidates, scores)]
+        return sorted(ranked, key=lambda hit: (-hit["score"], hit["chunk_id"]))[:top_k]
 
     def _check_token_lengths(self, texts):
         # 字符数与 token 数不同：超长输入直接报错，避免模型静默截断证据。
@@ -173,11 +215,12 @@ class Retriever:
         if method == "dense":
             return self.dense_search(query, top_k)
         count = max(self.candidates, top_k)
-        return reciprocal_rank_fusion(
+        fused = reciprocal_rank_fusion(
             [self.bm25.search(query, count), self.dense_search(query, count)],
-            top_k,
+            count if method == "rerank" else top_k,
             self.rrf_k,
         )
+        return self.rerank(query, fused, top_k) if method == "rerank" else fused
 
 
 def format_source(chunk):

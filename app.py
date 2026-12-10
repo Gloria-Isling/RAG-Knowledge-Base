@@ -22,20 +22,34 @@ def get_retriever(serialized_chunks):
 
 with st.sidebar:
     st.header("1 · 选择资料")
+    corpus_label = st.radio("内置资料", ["公开中文教材（24 章）", "自编入门样例（6 份）"])
+    frozen_path = ROOT / "experiments/frozen-config.json"
+    defaults = (
+        json.loads(frozen_path.read_text(encoding="utf-8"))["selected"]
+        if frozen_path.exists()
+        else {"size": 240, "strategy": "fixed"}
+    )
     uploads = st.file_uploader(
         "上传 PDF、TXT 或 Markdown", type=["pdf", "txt", "md"], accept_multiple_files=True
     )
-    st.caption("不上传时使用六份自编演示笔记。上传内容只用于当前本地演示，不会提交到 GitHub。")
-    chunk_size = st.slider("每块字符数", 120, 400, 240, step=20)
+    st.caption("上传文件时优先使用上传资料。内置教材来源和许可见 data/course/README.md。")
+    chunk_size = st.slider("每块字符数", 120, 400, defaults["size"], step=20)
     overlap = st.slider("重叠字符数", 0, 80, 40, step=10)
+    strategy = st.selectbox(
+        "切分策略",
+        ["fixed", "paragraph"],
+        index=int(defaults["strategy"] == "paragraph"),
+        format_func=lambda s: {"fixed": "固定字符窗口", "paragraph": "优先段落与句末"}[s],
+    )
     st.header("2 · 选择检索方式")
     labels = {
         "BM25 · 按关键词查找": "bm25",
         "BGE · 按语义查找": "dense",
         "混合检索 · 合并两份排名": "hybrid",
+        "混合 + 重排序 · 精读候选片段": "rerank",
     }
     method = labels[st.selectbox("检索方法", list(labels))]
-    compare = st.checkbox("同时对比三种检索结果")
+    compare = st.checkbox("同时对比四种检索结果")
     st.header("3 · 是否生成回答")
     use_model = st.checkbox("使用本地 Ollama 组织回答")
     model = st.text_input("本地模型名称", value=DEFAULT_MODEL, disabled=not use_model)
@@ -51,10 +65,15 @@ try:
             chunks = [
                 chunk
                 for upload in sorted(uploads, key=lambda item: item.name)
-                for chunk in chunk_document(upload.name, upload.getvalue(), chunk_size, overlap)
+                for chunk in chunk_document(
+                    upload.name, upload.getvalue(), chunk_size, overlap, strategy
+                )
             ]
         else:
-            chunks = prepare_folder(ROOT / "data/demo/notes", chunk_size, overlap)
+            folder = (
+                "data/course/documents" if corpus_label.startswith("公开") else "data/demo/notes"
+            )
+            chunks = prepare_folder(ROOT / folder, chunk_size, overlap, strategy)
     for notice in extraction_warnings:
         st.warning(str(notice.message))
     if not chunks:
@@ -65,10 +84,15 @@ except Exception as error:
     st.stop()
 
 st.info(
-    f"当前资料：{'上传资料' if uploads else '教学演示样例'} · {len({c['source'] for c in chunks})} 份文件 · {len(chunks)} 个文本块"
+    f"当前资料：{'上传资料' if uploads else corpus_label} · {len({c['source'] for c in chunks})} 份文件 · {len(chunks)} 个文本块"
 )
 with st.form("question_form"):
-    question = st.text_input("你想了解什么？", value="相邻文本块为什么要有重叠？")
+    question = st.text_input(
+        "你想了解什么？",
+        value="词元化的作用是什么？"
+        if corpus_label.startswith("公开")
+        else "相邻文本块为什么要有重叠？",
+    )
     submitted = st.form_submit_button("查找证据并继续", type="primary")
 
 
@@ -96,7 +120,14 @@ if submitted:
             except Exception as error:
                 st.error(f"{chosen} 检索失败：{error}")
                 continue
-        st.subheader({"bm25": "关键词检索", "dense": "语义检索", "hybrid": "混合检索"}[chosen])
+        st.subheader(
+            {
+                "bm25": "关键词检索",
+                "dense": "语义检索",
+                "hybrid": "混合检索",
+                "rerank": "混合检索 + 重排序",
+            }[chosen]
+        )
         st.caption(
             f"本次用时 {elapsed:.2f} 秒，可能包含首次加载/建索引；正式检索计时请用 evaluate.py。"
         )

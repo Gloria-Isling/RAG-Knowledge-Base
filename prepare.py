@@ -40,16 +40,24 @@ def read_pages(name, content):
     return pages
 
 
-def chunk_document(name, content, chunk_size=240, overlap=40):
-    """固定字符窗口切分，便于之后只改变块大小做对照实验。"""
-    if not 0 <= overlap < chunk_size:
-        raise ValueError("需要满足 0 <= overlap < chunk_size。")
+def chunk_document(name, content, chunk_size=240, overlap=40, strategy="fixed"):
+    """固定窗口或优先在段落/句末结束；均保留原文坐标与字符重叠。"""
+    if not 0 <= overlap < chunk_size or strategy not in {"fixed", "paragraph"}:
+        raise ValueError("需要 0 <= overlap < chunk_size，strategy 为 fixed 或 paragraph。")
     chunks = []
     source_hash = hashlib.sha256(content).hexdigest()
     for page, text in read_pages(name, content):
         start = 0
         while start < len(text):
             end = min(start + chunk_size, len(text))
+            if strategy == "paragraph" and end < len(text):
+                # 只在窗口后半部寻找边界；找不到时退回固定窗口，不丢弃长段落。
+                lower = start + max(chunk_size // 2, overlap + 1)
+                for boundary in (r"\n\n", r"[。！？]\s*|\n"):
+                    matches = list(re.finditer(boundary, text[lower:end]))
+                    if matches:
+                        end = lower + matches[-1].end()
+                        break
             passage = text[start:end]
             # 编号包含来源、页码、位置和文本。输入不变时编号不变。
             identity = f"{name}\0{page}\0{start}\0{passage}"
@@ -71,7 +79,7 @@ def chunk_document(name, content, chunk_size=240, overlap=40):
     return chunks
 
 
-def prepare_folder(folder, chunk_size=240, overlap=40):
+def prepare_folder(folder, chunk_size=240, overlap=40, strategy="fixed"):
     folder = Path(folder)
     if not folder.is_dir():
         raise ValueError(f"资料目录不存在：{folder}")
@@ -80,7 +88,7 @@ def prepare_folder(folder, chunk_size=240, overlap=40):
     for path in sorted(folder.rglob("*")):
         if path.is_file() and path.suffix.lower() in SUPPORTED:
             name = path.relative_to(folder).as_posix()
-            chunks.extend(chunk_document(name, path.read_bytes(), chunk_size, overlap))
+            chunks.extend(chunk_document(name, path.read_bytes(), chunk_size, overlap, strategy))
     if not chunks:
         raise ValueError("没有可用文本。请检查资料类型、UTF-8 编码，或先对扫描 PDF 做 OCR。")
     return chunks
@@ -118,9 +126,10 @@ def main():
         "--chunk-size", type=int, default=240, help="每块最多多少个字符（不是模型 token 数）"
     )
     parser.add_argument("--overlap", type=int, default=40, help="相邻块共享的字符数")
+    parser.add_argument("--strategy", choices=("fixed", "paragraph"), default="fixed")
     args = parser.parse_args()
     try:
-        chunks = prepare_folder(args.input, args.chunk_size, args.overlap)
+        chunks = prepare_folder(args.input, args.chunk_size, args.overlap, args.strategy)
         save_chunks(chunks, args.output)
     except (ValueError, OSError, UnicodeError) as error:
         parser.exit(1, f"资料处理失败：{error}\n")

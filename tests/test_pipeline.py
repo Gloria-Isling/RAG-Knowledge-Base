@@ -13,7 +13,7 @@ from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from answer import generate_answer, validate_answer
-from evaluate import evidence_matches, load_questions, retrieval_metrics, summarize
+from evaluate import evidence_matches, load_questions, retrieval_metrics, run_evaluation, summarize
 from import_corpus import markdown_to_text, sha256
 from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
 from retrieve import BM25, Retriever, reciprocal_rank_fusion
@@ -53,6 +53,17 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(text, content.decode())
         self.assertEqual(chunks, chunk_document("notes.txt", content, 6, 2))
         self.assertTrue(all(c["page"] is None for c in chunks))
+
+    def test_paragraph_chunks_cover_text_and_preserve_offsets(self):
+        text = "第一段。\n\n第二段比前一段长。\n\n" + "长" * 100 + "。末段。"
+        for overlap in (0, 4, 15):
+            chunks = chunk_document("a.txt", text.encode(), 20, overlap, "paragraph")
+            covered = set()
+            for c in chunks:
+                self.assertEqual(c["text"], text[c["start"] : c["end"]])
+                self.assertLessEqual(len(c["text"]), 20)
+                covered.update(range(c["start"], c["end"]))
+            self.assertEqual(covered, set(range(len(text))))
 
     def test_parameter_errors(self):
         for size, overlap in [(0, 0), (10, 10), (10, -1)]:
@@ -132,12 +143,24 @@ class RetrievalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             index.search("abc", method="unknown")
 
+    def test_reranker_receives_fused_candidates_and_preserves_sources(self):
+        chunks = [record(str(i), "检索 " + str(i)) for i in range(25)]
+        index = Retriever(chunks, candidates=20)
+        with (
+            patch.object(index, "dense_search", return_value=list(reversed(chunks))[:20]),
+            patch.object(index, "rerank", side_effect=lambda q, hits, k: hits[:k]) as call,
+        ):
+            hits = index.search("检索", "rerank", top_k=5)
+        self.assertEqual(len(call.call_args.args[1]), 20)
+        self.assertEqual(len(hits), 5)
+        self.assertTrue(all(hit["source"] == "notes.txt" for hit in hits))
+
 
 class EvaluationTests(unittest.TestCase):
     def test_course_annotations_and_chapter_split(self):
         groups = {}
-        for size in (160, 240, 360):
-            chunks = prepare_folder(ROOT / "data/course/documents", size, 40)
+        for size, strategy in ((s, t) for s in (160, 240, 360) for t in ("fixed", "paragraph")):
+            chunks = prepare_folder(ROOT / "data/course/documents", size, 40, strategy)
             questions = load_questions(ROOT / "data/course/questions.jsonl", chunks, "all")
             self.assertEqual(len(questions), 120)
             self.assertEqual(sum(q["answerable"] for q in questions), 96)
@@ -147,6 +170,29 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len({q["question"] for q in questions}), 120)
         with self.assertRaises(ValueError):
             load_questions(ROOT / "data/course/questions.jsonl", chunks)
+
+    def test_checkpoint_resume_and_mismatch(self):
+        chunks = [record("1", "apple")]
+        questions = [
+            {
+                "id": "q",
+                "question": "apple",
+                "answerable": True,
+                "evidence": [{"source": "notes.txt", "page": None, "quote": "apple"}],
+            }
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            checkpoint = Path(temporary) / "progress.json"
+            _, first, rows = run_evaluation(
+                chunks, questions, ["bm25"], repeats=1, checkpoint=checkpoint, run_key="same"
+            )
+            _, resumed, reused = run_evaluation(
+                chunks, questions, ["bm25"], repeats=1, checkpoint=checkpoint, run_key="same"
+            )
+            self.assertEqual(first, resumed)
+            self.assertEqual(rows, reused)
+            with self.assertRaises(ValueError):
+                run_evaluation(chunks, questions, ["bm25"], checkpoint=checkpoint, run_key="other")
 
     def test_evidence_offset_disambiguates_repeated_text(self):
         evidence = {"source": "notes.txt", "page": None, "quote": "甲", "start": 10, "end": 11}
@@ -224,7 +270,7 @@ class InterfaceTests(unittest.TestCase):
         app.button[0].click().run(timeout=30)
         self.assertEqual(len(app.exception), 0)
         self.assertGreater(len(app.expander), 0)
-        self.assertTrue(any("重叠" in element.value for element in app.text))
+        self.assertTrue(any("词元" in element.value for element in app.text))
 
 
 if __name__ == "__main__":

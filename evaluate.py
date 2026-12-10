@@ -14,7 +14,17 @@ from urllib.request import urlopen
 
 from answer import ANSWER_SCHEMA, DEFAULT_MODEL, GENERATION_OPTIONS, SYSTEM_PROMPT, generate_answer
 from prepare import DEFAULT_CHUNKS, ROOT, load_chunks
-from retrieve import METHODS, MODEL_NAME, MODEL_REVISION, QUERY_PREFIX, Retriever, corpus_digest
+from retrieve import (
+    CPU_THREADS,
+    METHODS,
+    MODEL_NAME,
+    MODEL_REVISION,
+    QUERY_PREFIX,
+    RERANKER_NAME,
+    RERANKER_REVISION,
+    Retriever,
+    corpus_digest,
+)
 
 
 def evidence_matches(evidence, hit):
@@ -114,13 +124,34 @@ def summarize(rows, generated):
         summary["generation_failure_count"] = sum(
             row["generation"]["status"] in {"invalid_output", "error"} for row in rows
         )
+        generation_times = sorted(row.get("generation_ms", 0) for row in rows)
+        summary["generation_ms_median"] = median(generation_times)
+        summary["generation_ms_p95"] = generation_times[math.ceil(0.95 * len(rows)) - 1]
         # 正确性与语义引用支持留给人工打分，不能用程序格式检查冒充。
         summary["answer_correctness_human"] = None
         summary["citation_support_human"] = None
     return summary
 
 
-def run_evaluation(chunks, questions, methods, generate=False, model=DEFAULT_MODEL):
+def run_evaluation(
+    chunks,
+    questions,
+    methods,
+    generate=False,
+    model=DEFAULT_MODEL,
+    repeats=3,
+    checkpoint=None,
+    run_key=None,
+):
+    if repeats < 1:
+        raise ValueError("计时重复次数至少为 1。")
+    saved = []
+    if checkpoint and checkpoint.exists():
+        progress = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if progress["run_key"] != run_key:
+            raise ValueError("断点与当前代码/数据/配置不一致。请换 --output 路径，保留旧结果。")
+        saved = progress["rows"]
+    completed = {(row["method"], row["id"]): row for row in saved}
     started = perf_counter()
     retriever = Retriever(chunks)
     setup_seconds = {"bm25_index": perf_counter() - started}
@@ -128,16 +159,30 @@ def run_evaluation(chunks, questions, methods, generate=False, model=DEFAULT_MOD
         started = perf_counter()
         retriever.ensure_dense()
         setup_seconds["dense_load_and_index"] = perf_counter() - started
+    if "rerank" in methods:
+        started = perf_counter()
+        retriever.ensure_reranker()
+        setup_seconds["reranker_load"] = perf_counter() - started
     records, summaries = [], {}
     for method in methods:
         # 将一次预热和模型加载移出检索计时；混合检索包含两个检索器和融合本身。
         retriever.search("检索资料", method, top_k=10)
         rows = []
         for question in questions:
-            started = perf_counter()
-            hits = retriever.search(question["question"], method, top_k=10)
+            if (method, question["id"]) in completed:
+                rows.append(completed[(method, question["id"])])
+                continue
+            samples = []
+            for _ in range(repeats):
+                started = perf_counter()
+                hits = retriever.search(question["question"], method, top_k=10)
+                samples.append((perf_counter() - started) * 1000)
             row = dict(
-                question, method=method, retrieval_ms=(perf_counter() - started) * 1000, hits=hits
+                question,
+                method=method,
+                retrieval_ms=median(samples),
+                retrieval_ms_samples=samples,
+                hits=hits,
             )
             if question["answerable"]:
                 row.update(retrieval_metrics(hits, question["evidence"]))
@@ -148,12 +193,21 @@ def run_evaluation(chunks, questions, methods, generate=False, model=DEFAULT_MOD
                 except (ValueError, RuntimeError, OSError) as error:
                     row["generation"] = {"status": "error", "error": str(error)}
                 row["generation_ms"] = (perf_counter() - started) * 1000
-                row["human_review"] = {
+                row["answer_human_review"] = {
                     "correctness_0_to_2": None,
                     "citation_support_0_to_2": None,
                     "notes": "",
                 }
             rows.append(row)
+            saved.append(row)
+            if checkpoint:
+                checkpoint.parent.mkdir(parents=True, exist_ok=True)
+                temporary = checkpoint.with_suffix(".tmp")
+                temporary.write_text(
+                    json.dumps({"run_key": run_key, "rows": saved}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                temporary.replace(checkpoint)
             print(f"已完成 {method} / {question['id']}", flush=True)
         summaries[method] = summarize(rows, generate)
         records.extend(rows)
@@ -167,6 +221,7 @@ def main():
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=["bm25"])
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/evaluation.json")
     parser.add_argument("--split", choices=("dev", "validation", "test", "all"))
+    parser.add_argument("--repeats", type=int, default=3, help="预热后每题检索重复次数，报告中位数")
     parser.add_argument(
         "--generate", action="store_true", help="额外调用本地生成模型；默认只评测检索"
     )
@@ -184,8 +239,31 @@ def main():
                 raise ValueError(
                     f"本地没有模型 {args.model}，请先安装或通过 --model 指定已安装模型。"
                 )
+        code_hashes = {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in ("prepare.py", "retrieve.py", "answer.py", "evaluate.py")
+        }
+        identity = {
+            "code": code_hashes,
+            "corpus": corpus_digest(chunks),
+            "questions": questions,
+            "methods": args.methods,
+            "split": args.split,
+            "generate": args.generate,
+            "model": args.model,
+            "digest": model_digest,
+            "repeats": args.repeats,
+        }
+        run_key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         setup, summaries, records = run_evaluation(
-            chunks, questions, list(dict.fromkeys(args.methods)), args.generate, args.model
+            chunks,
+            questions,
+            list(dict.fromkeys(args.methods)),
+            args.generate,
+            args.model,
+            args.repeats,
+            args.output.with_suffix(".progress.json"),
+            run_key,
         )
         package_names = (
             "pypdf",
@@ -214,6 +292,8 @@ def main():
             "corpus_sha256": corpus_digest(chunks),
             "questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest(),
             "chunk_count": len(chunks),
+            "code_sha256": code_hashes,
+            "run_key": run_key,
             "python": platform.python_version(),
             "packages": versions,
             "config": {
@@ -225,6 +305,10 @@ def main():
                 "embedding_revision": MODEL_REVISION,
                 "query_prefix": QUERY_PREFIX,
                 "device": "cpu",
+                "cpu_threads": CPU_THREADS,
+                "retrieval_repeats": args.repeats,
+                "reranker_model": RERANKER_NAME,
+                "reranker_revision": RERANKER_REVISION,
                 "generation_enabled": args.generate,
                 "generation_model": args.model if args.generate else None,
                 "generation_model_digest": model_digest,
