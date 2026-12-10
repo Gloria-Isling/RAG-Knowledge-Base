@@ -1,0 +1,121 @@
+"""第四步：把同一套检索与回答函数放进一个中文演示界面。"""
+
+import json
+import warnings
+from time import perf_counter
+
+import streamlit as st
+
+from answer import DEFAULT_MODEL, generate_answer
+from prepare import ROOT, chunk_document, prepare_folder
+from retrieve import Retriever, format_source
+
+st.set_page_config(page_title="课程资料问答 · RAG 实验", page_icon="📚", layout="wide")
+st.title("课程资料问答")
+st.caption("先查资料，再根据证据回答。每条结论都应当能够回到原文。")
+
+
+@st.cache_resource(show_spinner=False)
+def get_retriever(serialized_chunks):
+    return Retriever(json.loads(serialized_chunks))
+
+
+with st.sidebar:
+    st.header("1 · 选择资料")
+    uploads = st.file_uploader(
+        "上传 PDF、TXT 或 Markdown", type=["pdf", "txt", "md"], accept_multiple_files=True
+    )
+    st.caption("不上传时使用六份自编演示笔记。上传内容只用于当前本地演示，不会提交到 GitHub。")
+    chunk_size = st.slider("每块字符数", 120, 400, 240, step=20)
+    overlap = st.slider("重叠字符数", 0, 80, 40, step=10)
+    st.header("2 · 选择检索方式")
+    labels = {
+        "BM25 · 按关键词查找": "bm25",
+        "BGE · 按语义查找": "dense",
+        "混合检索 · 合并两份排名": "hybrid",
+    }
+    method = labels[st.selectbox("检索方法", list(labels))]
+    compare = st.checkbox("同时对比三种检索结果")
+    st.header("3 · 是否生成回答")
+    use_model = st.checkbox("使用本地 Ollama 组织回答")
+    model = st.text_input("本地模型名称", value=DEFAULT_MODEL, disabled=not use_model)
+    st.caption("未勾选时只展示检索到的原文，不会调用生成模型。")
+
+try:
+    with warnings.catch_warnings(record=True) as extraction_warnings:
+        warnings.simplefilter("always")
+        if uploads:
+            names = [upload.name for upload in uploads]
+            if len(names) != len(set(names)):
+                raise ValueError("上传文件不能重名，请修改文件名后重新上传。")
+            chunks = [
+                chunk
+                for upload in sorted(uploads, key=lambda item: item.name)
+                for chunk in chunk_document(upload.name, upload.getvalue(), chunk_size, overlap)
+            ]
+        else:
+            chunks = prepare_folder(ROOT / "data/demo/notes", chunk_size, overlap)
+    for notice in extraction_warnings:
+        st.warning(str(notice.message))
+    if not chunks:
+        raise ValueError("没有提取到文字；扫描 PDF 请先做 OCR。")
+    retriever = get_retriever(json.dumps(chunks, ensure_ascii=False))
+except Exception as error:
+    st.error(f"资料处理失败：{error}")
+    st.stop()
+
+st.info(
+    f"当前资料：{'上传资料' if uploads else '教学演示样例'} · {len({c['source'] for c in chunks})} 份文件 · {len(chunks)} 个文本块"
+)
+with st.form("question_form"):
+    question = st.text_input("你想了解什么？", value="相邻文本块为什么要有重叠？")
+    submitted = st.form_submit_button("查找证据并继续", type="primary")
+
+
+def show_hits(hits):
+    if not hits:
+        st.warning("没有检索到匹配片段。")
+    for rank, hit in enumerate(hits, 1):
+        with st.expander(f"{rank}. {format_source(hit)}", expanded=(rank == 1)):
+            st.caption(f"编号 {hit['chunk_id']} · 得分 {hit['score']:.4f}（不是可信度概率）")
+            st.text(hit["text"])
+
+
+if submitted:
+    if not question.strip():
+        st.warning("请先输入问题。")
+        st.stop()
+    methods = list(labels.values()) if compare else [method]
+    results = {}
+    for chosen in methods:
+        with st.spinner(f"正在运行 {chosen}；首次使用 BGE 需要下载模型……"):
+            try:
+                started = perf_counter()
+                results[chosen] = retriever.search(question, chosen, top_k=5)
+                elapsed = perf_counter() - started
+            except Exception as error:
+                st.error(f"{chosen} 检索失败：{error}")
+                continue
+        st.subheader({"bm25": "关键词检索", "dense": "语义检索", "hybrid": "混合检索"}[chosen])
+        st.caption(
+            f"本次用时 {elapsed:.2f} 秒，可能包含首次加载/建索引；正式检索计时请用 evaluate.py。"
+        )
+        show_hits(results[chosen])
+
+    if use_model and method in results:
+        st.subheader("根据证据生成的回答")
+        st.caption(f"本次使用 {method} 的前五个片段和本地模型 {model}。")
+        try:
+            with st.spinner("正在请本地模型阅读证据……"):
+                response = generate_answer(question, results[method], model)
+            st.text(response["answer"])
+            for citation in response["citations"]:
+                st.markdown(f"**引用 [{citation['number']}]**")
+                st.text(citation["source"] + "\n" + citation["quote"])
+            if "error" in response:
+                st.warning(response["error"])
+            st.caption("程序检查了引用编号和逐字摘录；原文是否真正支持结论，仍需人工核对。")
+        except (ValueError, RuntimeError) as error:
+            st.error(str(error))
+    elif not use_model:
+        st.caption("以上是检索证据。勾选“使用本地 Ollama 组织回答”后才会执行 RAG 的生成部分。")
