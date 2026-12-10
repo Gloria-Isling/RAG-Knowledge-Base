@@ -14,6 +14,7 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from answer import generate_answer, validate_answer
 from evaluate import load_questions, retrieval_metrics, summarize
+from import_corpus import markdown_to_text, sha256
 from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
 from retrieve import BM25, Retriever, reciprocal_rank_fusion
 
@@ -30,6 +31,20 @@ def record(chunk_id, text, source="notes.txt"):
 
 
 class PreparationTests(unittest.TestCase):
+    def test_textbook_cleanup_drops_code_and_exercises(self):
+        markdown = "# 标题\n正文 **词元** &lt;unk&gt;。\n\n```python\nraise RuntimeError()\n```\n\n## 练习\n这不是给定的答案"
+        text = markdown_to_text(markdown)
+        self.assertIn("词元 <unk>", text)
+        self.assertNotIn("RuntimeError", text)
+        self.assertNotIn("这不是给定的答案", text)
+
+    def test_pinned_textbook_files_match_manifest(self):
+        manifest = json.loads((ROOT / "data/course/manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["documents"]), 24)
+        for item in manifest["documents"]:
+            content = (ROOT / "data/course/documents" / item["file"]).read_bytes()
+            self.assertEqual(sha256(content), item["text_sha256"])
+
     def test_coverage_overlap_and_stable_ids(self):
         content = "甲乙丙丁戊己庚辛壬癸子丑寅卯".encode()
         chunks = chunk_document("notes.txt", content, chunk_size=6, overlap=2)
