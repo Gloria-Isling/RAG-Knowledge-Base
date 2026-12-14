@@ -2,12 +2,11 @@
   "schema_version": 1,
   "created_at_utc": "2026-12-10T17:07:18.886857+00:00",
   "repository": "https://github.com/Gloria-Isling/RAG-Knowledge-Base",
-  "status": "技术交付已完成；题库人工复核、语义评分与小组贡献确认按用户要求延后",
+  "status": "技术交付已完成；英文报告已扩为 8 页正文；题库人工复核、语义评分与小组贡献确认按用户要求延后",
   "core_implementation_commit": "0cc1c99a9e3eaae57ce590e944edf81896014c5f",
   "test_results_commit": "247a9b08c352ed4ab6a8b7984be1d25e8d04da91",
   "checks": {
     "unit_tests": 24,
-    "pdf_pages_visually_reviewed": 5,
     "pptx_slides_visually_reviewed": 9,
     "editable_tables": 5,
     "video_seconds": 47.84,
@@ -16,7 +15,11 @@
     "generation_citation_failures_preserved": 58,
     "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/48592838044",
     "launcher": "PowerShell 7：start.ps1 -Full，HTTP 200；首次邮箱询问已跳过",
-    "windows_powershell_note": "本机 Windows PowerShell 5.1 禁止脚本；未修改执行策略，README 提供逐行命令"
+    "windows_powershell_note": "本机 Windows PowerShell 5.1 禁止脚本；未修改执行策略，README 提供逐行命令",
+    "pdf_body_pages": 8,
+    "pdf_reference_pages": 1,
+    "pdf_pages_layout_checked": 9,
+    "pdf_layout_check": "PDF 9 pages total: 8-page body plus 1-page references; successful ACL/LaTeX compile, no overfull boxes, rendered ink bounds inside page margins."
   },
   "files": [
     {
@@ -246,8 +249,8 @@
     },
     {
       "path": "delivery/README.md",
-      "bytes": 1287,
-      "sha256": "52d0adddf6ef730c040030406c3ba83b79d5e6fa03ec24c11701f014603c5edb"
+      "bytes": 1326,
+      "sha256": "79ffd566f210fd6cc5b40a9241f1c36266c07876f7520efa79e1fc837a7d8097"
     },
     {
       "path": "delivery/build_slides.mjs",
@@ -326,8 +329,8 @@
     },
     {
       "path": "docs/06-delivery-plan.md",
-      "bytes": 3602,
-      "sha256": "82f74faf810ff5cd291f78ce36b3fbdd53b848d8365c21e938395c334e250923"
+      "bytes": 3643,
+      "sha256": "8cc9d0ec6cc2e24a17278adc1acb8f82b9c3bcf60002caf62a9ede26b27cc728"
     },
     {
       "path": "docs/07-course-data.md",
@@ -421,8 +424,8 @@
     },
     {
       "path": "report/README.md",
-      "bytes": 1060,
-      "sha256": "11adafed8a2af4f97094e705afa0094b8fce661de9e80343b8bcba92477c7e49"
+      "bytes": 1108,
+      "sha256": "6f6dd318448c2086d4ce099393c81a2da79368f7aa6f0338b2c28ad060404d59"
     },
     {
       "path": "report/ablation-table.tex",
@@ -441,13 +444,18 @@
     },
     {
       "path": "report/build_tables.py",
-      "bytes": 7130,
-      "sha256": "78b9cf0f07c217feea20e85b7c2dfdb83aef74b657b36e87b885e004b65b719c"
+      "bytes": 10639,
+      "sha256": "8ea34ac204c1bd62312bf3c14e33fa7433b01a6128c4d574af53d35dbe6ba826"
     },
     {
       "path": "report/error-analysis.tex",
       "bytes": 753,
       "sha256": "e4d9cbf666f186d9f52deb1be55e972655cde902b7d7dfa20a1d76a2d9f9e3d8"
+    },
+    {
+      "path": "report/generation-outcomes.tex",
+      "bytes": 616,
+      "sha256": "000b342f5e95ec6473b69cf5a5e571fbe9da52b0bf8168a16c7b7061ecb89f1c"
     },
     {
       "path": "report/generation-table.tex",
@@ -456,13 +464,13 @@
     },
     {
       "path": "report/main.pdf",
-      "bytes": 192362,
-      "sha256": "63b5be646ab9e946d9557d213c446530f4a0d3a14c01dd615a940adf0641c83d"
+      "bytes": 237703,
+      "sha256": "1e644e163d644b4a0005bd1226c2d9b42b60ec4dd6f1fcd18c77d7cc74f74b04"
     },
     {
       "path": "report/main.tex",
-      "bytes": 16132,
-      "sha256": "4eb2617960b279008e5878bdde7de72fc1141ab617eb30cbaa4ddf29e57eb196"
+      "bytes": 33386,
+      "sha256": "8a14483afac1e587e6c43a1c847ee3768b87bf081f716944e777dccc5afa9ffd"
     },
     {
       "path": "report/metrics.tex",
@@ -471,8 +479,8 @@
     },
     {
       "path": "report/references.bib",
-      "bytes": 1623,
-      "sha256": "b3f1834b8fe018f99e4dea59ecda1c9e317c9ba745420f591e3b88cf56e47b2e"
+      "bytes": 2466,
+      "sha256": "a9349dcb9cc34eefb3eac0c304e2671fae3e7b9a4b3b452b090db24ad797a366"
     },
     {
       "path": "report/result-comparison.tex",
@@ -481,8 +489,13 @@
     },
     {
       "path": "report/retrieval-table.tex",
-      "bytes": 479,
-      "sha256": "02aa34952cd96c8f78ec2a4823de06065ae9c88e5bb2a0b19d6a9c57f4bac641"
+      "bytes": 608,
+      "sha256": "636fdc1412c6af04a0e53bceaa7d18c805b6f7afceafaad88f0e87ad477b5dee"
+    },
+    {
+      "path": "report/uncertainty-table.tex",
+      "bytes": 667,
+      "sha256": "c2eb7f2a2d9ddb328dea07fa89efff7e873d0b3c4dd81cc5b0d22f5dd593d7db"
     },
     {
       "path": "retrieve.py",

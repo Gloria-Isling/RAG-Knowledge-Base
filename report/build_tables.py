@@ -4,6 +4,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
+from random import Random
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,20 +15,25 @@ def write(name, text):
     (REPORT / name).write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
-def table(name, columns, header, rows, caption, label):
+def table(name, columns, header, rows, caption, label, resize=False):
+    tabular = [
+        r"\begin{tabular}{" + columns + "}",
+        r"\toprule",
+        header + r"\\",
+        r"\midrule",
+        *[r + r"\\" for r in rows],
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    if resize:
+        tabular = [r"\resizebox{\columnwidth}{!}{", *tabular, r"}"]
     write(
         name,
         "\n".join(
             [
                 r"\begin{table}[t]",
                 r"\centering\small",
-                r"\begin{tabular}{" + columns + "}",
-                r"\toprule",
-                header + r"\\",
-                r"\midrule",
-                *[r + r"\\" for r in rows],
-                r"\bottomrule",
-                r"\end{tabular}",
+                *tabular,
                 r"\caption{" + caption + "}",
                 r"\label{" + label + "}",
                 r"\end{table}",
@@ -74,17 +80,95 @@ def main():
             ]
         ),
     )
+    answerable_by_method = {
+        method: {
+            row["id"]: row
+            for row in result["records"]
+            if row["method"] == method and row["answerable"]
+        }
+        for method in names
+    }
+    zero_recall = {
+        method: sum(row["recall_at_5"] == 0 for row in rows.values())
+        for method, rows in answerable_by_method.items()
+    }
     table(
         "retrieval-table.tex",
-        "lrrrr",
-        "Method & R@5 & MRR@10 & P50 & P95",
+        "lrrrrr",
+        "Method & R@5 & MRR@10 & Zero@5 & P50 & P95",
         [
             f"{name} & {s[m]['recall_at_5']:.3f} & {s[m]['mrr_at_10']:.3f} & "
-            f"{s[m]['retrieval_ms_median']:.1f} & {s[m]['retrieval_ms_p95']:.1f}"
+            f"{zero_recall[m]}/48 & {s[m]['retrieval_ms_median']:.1f} & "
+            f"{s[m]['retrieval_ms_p95']:.1f}"
             for m, name in names.items()
         ],
-        "Test retrieval results. R@5 measures annotated evidence recall. P50/P95 are retrieval latency in milliseconds, excluding initialization.",
+        "Test retrieval results. R@5 measures annotated evidence recall; Zero@5 counts answerable questions with no evidence in the top five. P50/P95 are latency in milliseconds, excluding initialization.",
         "tab:retrieval",
+        resize=True,
+    )
+
+    outcome_rows = []
+    for method, name in names.items():
+        rows = [row for row in result["records"] if row["method"] == method]
+        answerable = [row for row in rows if row["answerable"]]
+        absent = [row for row in rows if not row["answerable"]]
+        answerable_status = Counter(row["generation"]["status"] for row in answerable)
+        absent_status = Counter(row["generation"]["status"] for row in absent)
+        outcome_rows.append(
+            f"{name} & {answerable_status['answered']} & "
+            f"{answerable_status['invalid_output'] + answerable_status['error']} & "
+            f"{absent_status['abstained'] + absent_status['no_evidence']} & "
+            f"{absent_status['answered']} & "
+            f"{absent_status['invalid_output'] + absent_status['error']}"
+        )
+    table(
+        "generation-outcomes.tex",
+        "lrrrrr",
+        "Method & A-Valid & A-Invalid & U-Abstain & U-Answer & U-Invalid",
+        outcome_rows,
+        "Generation outcomes on 48 answerable (A) and 12 absent-answer (U) test questions. A-Valid passes structural and quotation checks but is not human-rated as correct. U-Answer is an unsupported answer to a question labelled absent from the corpus.",
+        "tab:outcomes",
+        resize=True,
+    )
+
+    question_ids = sorted(answerable_by_method["bm25"])
+    rng = Random(42)
+    bootstrap_samples = 10_000
+
+    def paired_interval(first, second, metric):
+        deltas = [
+            answerable_by_method[first][question_id][metric]
+            - answerable_by_method[second][question_id][metric]
+            for question_id in question_ids
+        ]
+        estimates = []
+        for _ in range(bootstrap_samples):
+            sample = [deltas[rng.randrange(len(deltas))] for _ in deltas]
+            estimates.append(mean(sample))
+        estimates.sort()
+        return mean(deltas), estimates[249], estimates[9749]
+
+    uncertainty_rows = []
+    for label, first, second in (
+        ("H1 - B1", "hybrid", "bm25"),
+        ("H2 - H1", "rerank", "hybrid"),
+        ("H2 - B1", "rerank", "bm25"),
+        ("B2 - B1", "dense", "bm25"),
+    ):
+        recall_mean, recall_low, recall_high = paired_interval(first, second, "recall_at_5")
+        mrr_mean, mrr_low, mrr_high = paired_interval(first, second, "mrr_at_10")
+        uncertainty_rows.append(
+            f"{label} & {recall_mean:+.3f} & [{recall_low:+.3f}, {recall_high:+.3f}] & "
+            f"{mrr_mean:+.3f} & [{mrr_low:+.3f}, {mrr_high:+.3f}]"
+        )
+    table(
+        "uncertainty-table.tex",
+        "lrrrr",
+        r"Comparison & $\Delta$R@5 & 95\% CI & $\Delta$MRR & 95\% CI",
+        uncertainty_rows,
+        "Paired bootstrap sensitivity analysis over 48 answerable test questions. Intervals use 10,000 fixed-seed resamples and describe only this provisional question set.",
+        "tab:uncertainty",
+        resize=True,
     )
     table(
         "ablation-table.tex",

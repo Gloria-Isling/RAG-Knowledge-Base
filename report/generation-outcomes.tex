@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lrrrrr}
+\toprule
+Method & A-Valid & A-Invalid & U-Abstain & U-Answer & U-Invalid\\
+\midrule
+B1 BM25 & 38 & 10 & 9 & 2 & 1\\
+B2 BGE & 36 & 12 & 9 & 2 & 1\\
+H1 RRF & 31 & 17 & 8 & 3 & 1\\
+H2 Rerank & 32 & 16 & 10 & 2 & 0\\
+\bottomrule
+\end{tabular}
+}
+\caption{Generation outcomes on 48 answerable (A) and 12 absent-answer (U) test questions. A-Valid passes structural and quotation checks but is not human-rated as correct. U-Answer is an unsupported answer to a question labelled absent from the corpus.}
+\label{tab:outcomes}
+\end{table}

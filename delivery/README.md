@@ -8,7 +8,7 @@
 - `talk.md`：约 5 分钟的中文讲解提纲。
 - `manifest.json`：交付文件的 SHA-256 指纹与核对记录。
 
-英文报告位于 `report/main.pdf`，源稿和生成表格脚本也在 `report/`。小组署名和人工复核仍为待确认，详见 `docs/12-review-and-contributions.md`。
+英文报告位于 `report/main.pdf`，正文 8 页、参考文献另 1 页；源稿和生成表格脚本也在 `report/`。小组署名和人工复核仍为待确认，详见 `docs/12-review-and-contributions.md`。
 
 `build_slides.mjs` 是材料构建脚本，不是运行 RAG 所需依赖。它使用 Codex 的 `@oai/artifact-tool`，并从环境变量读取 `RUNTIME_NODE_MODULES`、`RUNTIME_PYTHON`、`SLIDES_SKILL_DIR`。正常答辩直接用 PowerPoint 修改已交付的 PPTX，无需安装这套构建工具。
 
