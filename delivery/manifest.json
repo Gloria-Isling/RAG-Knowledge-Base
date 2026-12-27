@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "created_at_utc": "2026-12-10T17:07:18.886857+00:00",
+  "created_at_utc": "2026-12-27T17:20:39.491213+00:00",
   "repository": "https://github.com/Gloria-Isling/RAG-Knowledge-Base",
   "status": "技术交付已完成；英文报告已扩为 8 页正文；题库人工复核、语义评分与小组贡献确认按用户要求延后",
   "core_implementation_commit": "0cc1c99a9e3eaae57ce590e944edf81896014c5f",
   "test_results_commit": "247a9b08c352ed4ab6a8b7984be1d25e8d04da91",
   "checks": {
-    "unit_tests": 24,
+    "unit_tests": 25,
     "pptx_slides_visually_reviewed": 9,
     "editable_tables": 5,
     "video_seconds": 47.84,
@@ -203,6 +203,11 @@
       "sha256": "5f40e0422705934551906814ce1ffcc0f417eda17465be745a727692daba02f1"
     },
     {
+      "path": "data/course/questions-v2.jsonl",
+      "bytes": 62455,
+      "sha256": "f8615e55607816ffa635b70f7486815a47542f09971bc7a100d9b371ecd3735f"
+    },
+    {
       "path": "data/course/questions.jsonl",
       "bytes": 61457,
       "sha256": "439cfc05205f193639b2b4658b3558912b9a501a7608f5485bd23efe494f6cd1"
@@ -359,8 +364,18 @@
     },
     {
       "path": "docs/12-review-and-contributions.md",
-      "bytes": 2414,
-      "sha256": "4aed5253c4b1d098328855a53b925597c4db08f3d26de8c7190a78d5a4784590"
+      "bytes": 2564,
+      "sha256": "0427581166c6fc8272eb08aed103398add4116af9fbdc320a5a952a51b01d89b"
+    },
+    {
+      "path": "docs/13-document-processing.md",
+      "bytes": 3811,
+      "sha256": "c536c97261149319df16839cc118666c1c880467f7861ece8715ff40c4d954bf"
+    },
+    {
+      "path": "docs/14-evidence-review.md",
+      "bytes": 21114,
+      "sha256": "b7b610915db68ce82a732fcea13115cd1e7c22d3fa3cd1b476af3639a40ffb94"
     },
     {
       "path": "evaluate.py",
@@ -506,6 +521,11 @@
       "path": "start.ps1",
       "bytes": 1194,
       "sha256": "09fe357acc66b847f3b4fb1ee1305a277481fd7d2e415ccedbe86c243332bb58"
+    },
+    {
+      "path": "tests/test_chunk_audit.py",
+      "bytes": 3795,
+      "sha256": "212e310f9b8017f832175685767135875625d14cbe5929887d2e61f076bd605a"
     },
     {
       "path": "tests/test_pipeline.py",
