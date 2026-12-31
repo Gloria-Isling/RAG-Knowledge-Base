@@ -1,5 +1,11 @@
 # 展示与交付文件
 
+## 中期检查
+
+[中期目录](midterm/README.md)包含 [3 页中文报告](midterm/OurTeam_Milestone.pdf)、[5 页进展幻灯片](midterm/OurTeam_Milestone_Slides.pdf)、可编辑源稿、讲解提纲与复算命令。两份 PDF 使用 OurTeam 暂代组号。单独演示时可用下面列出的录屏和样例文本。
+
+## 期末答辩与项目资料
+
 - `rag-presentation.pptx`：9 页中文答辩稿，文字、流程和结果表均可编辑，每页带讲者备注。
 - `demo.mp4`：47.8 秒实际本地页面操作录屏，附中文字幕，无配音。
 - `demo.srt`：可修改的独立字幕。

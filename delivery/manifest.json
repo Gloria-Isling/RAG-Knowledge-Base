@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "created_at_utc": "2026-12-27T17:20:39.491213+00:00",
+  "created_at_utc": "2026-12-31T13:52:42.338274+00:00",
   "repository": "https://github.com/Gloria-Isling/RAG-Knowledge-Base",
-  "status": "技术交付已完成；英文报告已扩为 8 页正文；题库人工复核、语义评分与小组贡献确认按用户要求延后",
+  "status": "中文中期报告与进展幻灯片已完成。英文期末报告正文 8 页。题库人工复核、语义评分与个人贡献核实待完成。",
   "core_implementation_commit": "0cc1c99a9e3eaae57ce590e944edf81896014c5f",
   "test_results_commit": "247a9b08c352ed4ab6a8b7984be1d25e8d04da91",
   "checks": {
-    "unit_tests": 25,
+    "unit_tests": 27,
     "pptx_slides_visually_reviewed": 9,
     "editable_tables": 5,
     "video_seconds": 47.84,
     "video_audio": "无配音，中文字幕",
     "test_records_recomputed": 240,
     "generation_citation_failures_preserved": 58,
-    "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/48592838044",
+    "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/52969462107",
     "launcher": "PowerShell 7：start.ps1 -Full，HTTP 200；首次邮箱询问已跳过",
     "windows_powershell_note": "本机 Windows PowerShell 5.1 禁止脚本；未修改执行策略，README 提供逐行命令",
     "pdf_body_pages": 8,
@@ -24,13 +24,13 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 128,
-      "sha256": "a2473623207f4984582d55c978626294f207b126c4da3f536bd2550a2c20f45d"
+      "bytes": 156,
+      "sha256": "1c5e1b0065e27378cf8f070f5486c85f7c30f171c324933615d041d682e9e757"
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 498,
-      "sha256": "79dde521eed922e6abbac262d990047ec7741d8ce431539d920920248df5abb3"
+      "bytes": 611,
+      "sha256": "565ee1cf06ae08d2777ba20fa7d4f10458c4f613b72e292f1f674c3b9d67fb22"
     },
     {
       "path": ".gitignore",
@@ -49,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4825,
-      "sha256": "4dd6fde8a5e3293f83f1d397227482790a033ffb9df95fa32a5826a35dd70d62"
+      "bytes": 5789,
+      "sha256": "b0656e40e748be0159905da3070e39fe5606bc9f7155f1dee540db74b07f758e"
     },
     {
       "path": "answer.py",
@@ -61,6 +61,11 @@
       "path": "app.py",
       "bytes": 6508,
       "sha256": "3b7cba9328ec383fbfe592d9ab40b9e62794cb0fd98a6dbd51104e0448ec19df"
+    },
+    {
+      "path": "compare_versions.py",
+      "bytes": 5472,
+      "sha256": "1d9c130ca909e629951a46e5eccac3af7c0476b2f7e12c3bbef5d904136acc28"
     },
     {
       "path": "data/course/LICENSE-CC-BY-SA-4.0.txt",
@@ -254,8 +259,8 @@
     },
     {
       "path": "delivery/README.md",
-      "bytes": 1326,
-      "sha256": "79ffd566f210fd6cc5b40a9241f1c36266c07876f7520efa79e1fc837a7d8097"
+      "bytes": 1682,
+      "sha256": "308bde4c31cc8856f99ee2970ce879e625bf20f9593d187f16626d577c337a23"
     },
     {
       "path": "delivery/build_slides.mjs",
@@ -276,6 +281,31 @@
       "path": "delivery/demo.srt",
       "bytes": 506,
       "sha256": "da81c3b39ae9183e89946d0476ec8cdbaad84fbee8fd699fecfdff8a0d3bbc4c"
+    },
+    {
+      "path": "delivery/midterm/OurTeam_Milestone.docx",
+      "bytes": 140243,
+      "sha256": "917464c38f59de889c854956cca9cc014d3f3d24a1a35c4b310c33a539b35938"
+    },
+    {
+      "path": "delivery/midterm/OurTeam_Milestone.pdf",
+      "bytes": 554572,
+      "sha256": "686e37f83ebfe84fd005ddb15075d7403ed5f25a3f7ffef1eedd1b59cc8c2a07"
+    },
+    {
+      "path": "delivery/midterm/OurTeam_Milestone_Slides.pdf",
+      "bytes": 409019,
+      "sha256": "410022706ba1d55a97e89f89eebd1d1fbca7858aa8353a40b03f86272d026af9"
+    },
+    {
+      "path": "delivery/midterm/OurTeam_Milestone_Slides.pptx",
+      "bytes": 322126,
+      "sha256": "464703ca7db14d98f4be2a290318ddf30d4d9a653eec0afadb863a9160675373"
+    },
+    {
+      "path": "delivery/midterm/README.md",
+      "bytes": 7346,
+      "sha256": "deb93aa6b55147500c7fc082ea1062135772cb43c9fd421170e119004fad96eb"
     },
     {
       "path": "delivery/rag-presentation.pptx",
@@ -329,13 +359,13 @@
     },
     {
       "path": "docs/05-progress.md",
-      "bytes": 5489,
-      "sha256": "8ae6e3bb4687db745762c9928f20a880b88a44e71a82ec962f6c58250c6c4e0a"
+      "bytes": 6371,
+      "sha256": "f09b160d3f327d8feca3b00de3a57c5b8c112d3006666a450d723430359f8dae"
     },
     {
       "path": "docs/06-delivery-plan.md",
-      "bytes": 3643,
-      "sha256": "8cc9d0ec6cc2e24a17278adc1acb8f82b9c3bcf60002caf62a9ede26b27cc728"
+      "bytes": 3981,
+      "sha256": "74c3aae2f93bb592107a587d60be412e75c929c01e83506b29c6c01330f359d0"
     },
     {
       "path": "docs/07-course-data.md",
@@ -354,8 +384,8 @@
     },
     {
       "path": "docs/10-reproduce.md",
-      "bytes": 3380,
-      "sha256": "123249d92b44f89304a96db0232783c6aca02c5b0228d7c619d8b7d45030abf2"
+      "bytes": 4531,
+      "sha256": "eff3b752464e89dbbd9e71ffbcf3625de261ca04038c623bbedba44338bcf73a"
     },
     {
       "path": "docs/11-results.md",
@@ -374,8 +404,18 @@
     },
     {
       "path": "docs/14-evidence-review.md",
-      "bytes": 21114,
-      "sha256": "b7b610915db68ce82a732fcea13115cd1e7c22d3fa3cd1b476af3639a40ffb94"
+      "bytes": 21163,
+      "sha256": "9d163e0f057cd138da9b108d797515a34d3e1f00828fb95e7092c795025da4e5"
+    },
+    {
+      "path": "docs/15-version-comparison.md",
+      "bytes": 5309,
+      "sha256": "95044acefadf50a03c0f7e8db5c0ba3648f65abbad2c9fd21229ec2ac2964a28"
+    },
+    {
+      "path": "docs/16-citation-replay.md",
+      "bytes": 3384,
+      "sha256": "fa2cd42bfc58d069065404440bee7bd26704dd860e056900cd36165c359b1e86"
     },
     {
       "path": "evaluate.py",
@@ -388,6 +428,11 @@
       "sha256": "a3b37262775d76e7606afd0e5ac11b0c22b9c592912513be9bb07384e8a71103"
     },
     {
+      "path": "experiments/citation-replay.json",
+      "bytes": 44379,
+      "sha256": "27f10eaf6d414fbf82c75486edb1324754300f1f3e909d138d68e19b7746d499"
+    },
+    {
       "path": "experiments/course-dev-smoke.json",
       "bytes": 143827,
       "sha256": "946973de022b96217b4faa272871597e49b05d228c345e70b03edf3b4391bb3a"
@@ -396,6 +441,11 @@
       "path": "experiments/course-test.json",
       "bytes": 1113957,
       "sha256": "a80c714c3ae03d2f283c7c2685f4cc96bce73c5911db09a04c8ba595ba20566c"
+    },
+    {
+      "path": "experiments/course-v2-followup.json",
+      "bytes": 1111965,
+      "sha256": "77f3e7e13b58638a2ced13529f478ee938c05371448b8bf7de881d89bf2fd882"
     },
     {
       "path": "experiments/demo-smoke.json",
@@ -518,6 +568,11 @@
       "sha256": "26b48ac269769a7786d04fb592246b1e3f3e3357801284d2bacfdc6f7a6da240"
     },
     {
+      "path": "review_failures.py",
+      "bytes": 5778,
+      "sha256": "ff5d2063e8adab70b57a624fea40f0694fa2fb59e2415d5548a313e130c6cf83"
+    },
+    {
       "path": "start.ps1",
       "bytes": 1194,
       "sha256": "09fe357acc66b847f3b4fb1ee1305a277481fd7d2e415ccedbe86c243332bb58"
@@ -529,8 +584,8 @@
     },
     {
       "path": "tests/test_pipeline.py",
-      "bytes": 12953,
-      "sha256": "04a14981ffa211921ae256663b14906fb93f442806c7bc45fede2bcfbf9b3c24"
+      "bytes": 14042,
+      "sha256": "bd7f029c114da341710a3c818c8e79f36e13ffec754e6aa6b6dcbaffc9c7b9ea"
     },
     {
       "path": "uv.lock",
@@ -538,5 +593,28 @@
       "sha256": "3ed5e3d914b07b17df5f48e2fd96f31c042f11b45b6b2d48bd6eda6564fa6f5f"
     }
   ],
-  "hash_scope": "Git 提交文件的原始字节；文本统一 LF 换行，不包含清单自身"
+  "hash_scope": "Git 跟踪文件的原始字节。文本统一 LF 换行，清单自身不计入指纹。",
+  "midterm": {
+    "evidence_commit": "41d03ccc67a5bd8b96228f2613f999ab59adebeb",
+    "folder": "delivery/midterm",
+    "report_pdf_pages": 3,
+    "slides_pdf_pages": 5,
+    "pptx_speaker_notes_pages": 5,
+    "pptx_editable_tables": 3,
+    "check": "使用 Word 和 PowerPoint 导出 PDF，逐页检查并比对实测表格。在 PowerPoint 副本中编辑三张表格后保存、重新打开核对。",
+    "revised_test_records": 240,
+    "same_query_identical_top10": 236,
+    "replayed_original_failures": 58,
+    "replay_outcomes": {
+      "前五块均无逐字匹配": 43,
+      "原句在其他候选块": 10,
+      "本次未复现": 5
+    },
+    "offline_newline_recovery": {
+      "answerable": 19,
+      "unanswerable": 2
+    },
+    "group_id": "OurTeam",
+    "group_id_status": "占位，正式编号待定"
+  }
 }

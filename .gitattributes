@@ -1,3 +1,5 @@
 # 固定文本换行，避免 Windows/Linux 检出后数据指纹因换行符不同而变化。
 * text=auto eol=lf
 *.pdf binary
+*.docx binary
+*.pptx binary

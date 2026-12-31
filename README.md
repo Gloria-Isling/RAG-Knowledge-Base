@@ -4,6 +4,10 @@
 
 本仓库按 Track B 立项实现 PDF/TXT/MD 处理、四种检索、本地回答、引用检查、中文界面和可复现实验。刚入门请读 [从零认识这个项目](docs/00-start-here.md)。成品入口：[交付目录](delivery/README.md)、[英文报告](report/main.pdf)、[中文结果解读](docs/11-results.md)。
 
+## 中期检查
+
+先看 [3 页中文报告](delivery/midterm/OurTeam_Milestone.pdf)和 [5 页进展幻灯片](delivery/midterm/OurTeam_Milestone_Slides.pdf)。[中期目录](delivery/midterm/README.md)包含 Word、PowerPoint 源文件、逐页讲解和复查命令。两版题库分开报告，引用失败另有[重放分析](docs/16-citation-replay.md)。
+
 ## 先运行起来
 
 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 后，在仓库目录打开 PowerShell：
@@ -27,7 +31,7 @@ uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.headle
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-然后勾选“使用本地 Ollama 组织回答”。详细安装、命令行操作和断点恢复见 [复现说明](docs/10-reproduce.md)。
+然后勾选“使用本地 Ollama 组织回答”。[复现说明](docs/10-reproduce.md)给出了模型来源、固定版本、安装与断点恢复步骤。
 
 ## 怎样看懂代码
 

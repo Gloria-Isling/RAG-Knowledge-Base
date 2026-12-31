@@ -20,6 +20,18 @@ uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.headle
 
 生成回答另需本机安装 Ollama，并执行 `ollama pull qwen3:4b-instruct-2507-q4_K_M`。检索模型使用 CPU，Ollama 是否使用 GPU 由本机配置决定。生成结果不保证在不同硬件、Ollama 版本上逐字相同。
 
+## 模型版本与获取方式
+
+实验程序固定了下列版本。完整依赖由 `uv sync --locked --extra dense` 安装。两个 BGE 模型在首次使用对应方法时从 Hugging Face 获取，本地已有缓存时复用。权重无需放进 Git 仓库。
+
+| 用途 | 模型及来源 | 实验版本 |
+|---|---|---|
+| 中文向量编码 | [BAAI/bge-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) | `7999e1d3359715c523056ef9478215996d62a620` |
+| 问题与片段成对打分 | [BAAI/bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base) | `2cfc18c9415c912f9d8155881c133215df768a70` |
+| 本地生成 | [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | 由 Ollama 拉取 `qwen3:4b-instruct-2507-q4_K_M`，本次模型指纹以 `0edcdef34593` 开头 |
+
+完整模型指纹、检索参数、提示词指纹和包版本见[原版结果](../experiments/course-test.json)的 `config` 与 `packages`。向量索引使用 FAISS 的 `IndexFlatIP`，归一化后按内积计算相似度。题库辅助起草、程序、结果核对与材料整理使用 Codex，实验中的问答模型为本地 Qwen。
+
 ## 实验顺序
 
 ```powershell
