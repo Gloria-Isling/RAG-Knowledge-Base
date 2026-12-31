@@ -6,6 +6,8 @@
 
 ## 期末答辩
 
+[材料清单与分阶段打包](delivery/README.md) · [实验结果文件索引](experiments/README.md) · [中文逐题复盘](docs/17-evidence-trace.md)
+
 - 先看[实机录屏](delivery/demo.mp4)，再按[8 分钟讲稿](delivery/talk.md)对照[中文幻灯片](delivery/final/OurTeam_Final_Slides.pdf)。[PowerPoint 源稿](delivery/rag-presentation.pptx)每页都带讲者备注。
 - [英文 ACL 报告](report/main.pdf)含 8 页正文和 1 页参考文献。[贡献说明](delivery/final/OurTeam_Contributions.pdf)按立项分工与实际记录分列，个人工作待核对。
 - 重排在原版前五块找全了 48 道可答题的证据。其中 32 次作答通过引用检查，22 次实际摘录覆盖全部标注。可直接[打开实验复盘](docs/17-evidence-trace.md)查看各题原文。

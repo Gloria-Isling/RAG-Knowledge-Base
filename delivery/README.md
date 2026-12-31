@@ -19,6 +19,25 @@
 
 讲稿与幻灯片用相同的页码。用 PowerPoint 编辑后重新导出 PDF，贡献说明改动后同步导出对应 PDF。技术报告在 `report/` 编译。组号暂用 OurTeam。按课程原要求，最终幻灯片须在所属汇报日期前一天 23:59 前提交。汇报时间和最终截止日期以课程通知为准。
 
+## 第十九步　核对交付包
+
+在仓库根目录或解压后的源码根目录执行，打包程序只用 Python 标准库。
+
+```powershell
+uv run --no-sync python delivery/package_final.py --check
+uv run --no-sync python delivery/package_final.py
+```
+
+第一条核对[文件清单](manifest.json)与内外两层 ZIP。第二条在 `outputs/` 下同时输出 `NLP2026_OurTeam_Demo/` 和同名 ZIP。已有同名文件时，使用 `--out outputs/review-2` 指定新目录。打包程序不上传文件。
+
+| 阶段 | 目录内容 |
+|---|---|
+| Phase1 | 按课程文件名复制原始立项书，保留原文件内容 |
+| Phase2 | 中期报告与进展幻灯片 PDF |
+| Phase3 | 期末报告、幻灯片、贡献说明、源码 ZIP、实机视频和独立的 [Experimental_Results](../experiments/README.md) 目录 |
+
+源码包内保留可编辑文件、说明、依赖锁、教材、实验记录和复算代码。默认以清单中的路径与指纹核对，未收录的本地文件不会进入包。维护者发布新版时，先检查 Git 已跟踪的路径及文件内容，把新增交付文件纳入版本管理，再执行 `uv run --no-sync python delivery/package_final.py --refresh --check` 更新清单。该选项只供仓库维护使用。
+
 ## 材料来源与编辑
 
 [演示稿构建脚本](build_slides.mjs)读取实验 JSON 和真实界面截图。它使用 Codex 的 `@oai/artifact-tool`，依赖环境变量 `RUNTIME_NODE_MODULES`、`RUNTIME_PYTHON`、`SLIDES_SKILL_DIR`。构建结果保存在项目内 `outputs/final-build/` 下的新目录。日常编辑可直接使用 PowerPoint。

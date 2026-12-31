@@ -1,25 +1,29 @@
 {
-  "schema_version": 1,
-  "created_at_utc": "2026-12-31T13:52:42.338274+00:00",
+  "schema_version": 2,
+  "created_at_utc": "2026-12-31T17:38:35.266244+00:00",
   "repository": "https://github.com/Gloria-Isling/RAG-Knowledge-Base",
-  "status": "中文中期报告与进展幻灯片已完成。英文期末报告正文 8 页。题库人工复核、语义评分与个人贡献核实待完成。",
+  "status": "三阶段技术材料已整理。组号暂用 OurTeam，个人记录及署名待核对，未进行独立人工语义评分。",
   "core_implementation_commit": "0cc1c99a9e3eaae57ce590e944edf81896014c5f",
   "test_results_commit": "247a9b08c352ed4ab6a8b7984be1d25e8d04da91",
   "checks": {
-    "unit_tests": 27,
-    "pptx_slides_visually_reviewed": 9,
-    "editable_tables": 5,
+    "unit_tests": 30,
+    "pptx_slides_visually_reviewed": 11,
+    "editable_tables": 7,
     "video_seconds": 47.84,
     "video_audio": "无配音，中文字幕",
-    "test_records_recomputed": 240,
+    "test_records_recomputed": 480,
     "generation_citation_failures_preserved": 58,
-    "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/52969462107",
+    "ci_verified_run": "https://github.com/Gloria-Isling/RAG-Knowledge-Base/actions/runs/53009682622",
     "launcher": "PowerShell 7：start.ps1 -Full，HTTP 200；首次邮箱询问已跳过",
     "windows_powershell_note": "本机 Windows PowerShell 5.1 禁止脚本；未修改执行策略，README 提供逐行命令",
     "pdf_body_pages": 8,
     "pdf_reference_pages": 1,
     "pdf_pages_layout_checked": 9,
-    "pdf_layout_check": "PDF 9 pages total: 8-page body plus 1-page references; successful ACL/LaTeX compile, no overfull boxes, rendered ink bounds inside page margins."
+    "pdf_layout_check": "ACL 双栏。正文 8 页，参考文献 1 页。逐页渲染核对，无溢出警告。",
+    "pptx_speaker_notes_pages": 11,
+    "contributions_pdf_pages": 1,
+    "ui_check": "本轮浏览器实测四种检索、文件上传、两版离线复盘，生成与拒答沿用已有实验和实机录屏。",
+    "editable_table_check": "在 PowerPoint 副本改写 7 张表的首尾单元格并保存，重开验证。"
   },
   "files": [
     {
@@ -29,8 +33,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 611,
-      "sha256": "565ee1cf06ae08d2777ba20fa7d4f10458c4f613b72e292f1f674c3b9d67fb22"
+      "bytes": 808,
+      "sha256": "6e5745eb2c43d7a146805497e9cf263e7b75367cb06891f1b75b0a8bc39b899d"
     },
     {
       "path": ".gitignore",
@@ -49,8 +53,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5789,
-      "sha256": "b0656e40e748be0159905da3070e39fe5606bc9f7155f1dee540db74b07f758e"
+      "bytes": 7277,
+      "sha256": "7ebf11f30aed540a1a2ae115438c0c68b5602db0e34d51cfe0b811149059da8a"
     },
     {
       "path": "answer.py",
@@ -59,8 +63,8 @@
     },
     {
       "path": "app.py",
-      "bytes": 6508,
-      "sha256": "3b7cba9328ec383fbfe592d9ab40b9e62794cb0fd98a6dbd51104e0448ec19df"
+      "bytes": 10284,
+      "sha256": "165d4fca125365acbd779461f40e690a70dd512dc34933ef1303941030b96626"
     },
     {
       "path": "compare_versions.py",
@@ -259,13 +263,18 @@
     },
     {
       "path": "delivery/README.md",
-      "bytes": 1682,
-      "sha256": "308bde4c31cc8856f99ee2970ce879e625bf20f9593d187f16626d577c337a23"
+      "bytes": 4070,
+      "sha256": "cbbc64513ae8f793fc39a7ba95126a284eded4b789d78b75b1dcbae0a2c62193"
+    },
+    {
+      "path": "delivery/answer-demo.png",
+      "bytes": 296609,
+      "sha256": "054aa07bc4994dcaff27d315cf29ecb6655f65370ca1aed03bfc5a18e083494d"
     },
     {
       "path": "delivery/build_slides.mjs",
-      "bytes": 12481,
-      "sha256": "13ca690a921bf6223534722f58be9d0f65fba35ccf658d84e83ff57edd1f0e52"
+      "bytes": 24456,
+      "sha256": "9e74c2fd1874d223e6fe741055083b39e87aa95d3af195b416841b9f0f56d689"
     },
     {
       "path": "delivery/demo-upload.txt",
@@ -280,7 +289,22 @@
     {
       "path": "delivery/demo.srt",
       "bytes": 506,
-      "sha256": "da81c3b39ae9183e89946d0476ec8cdbaad84fbee8fd699fecfdff8a0d3bbc4c"
+      "sha256": "436f8ef93126d9dfa09c3cb1cde8cdf8b220efa4de10035cedfd1af275bb0426"
+    },
+    {
+      "path": "delivery/final/OurTeam_Contributions.docx",
+      "bytes": 41538,
+      "sha256": "b8e17d162d20fcbec4bbc4ef37891b374ac776aac46b7825eb33db3a406a9b0d"
+    },
+    {
+      "path": "delivery/final/OurTeam_Contributions.pdf",
+      "bytes": 313198,
+      "sha256": "ac176b1ea6ced15f6c60e6b8f0f01e9643650c78b85ddd3dc78b5cdd78289196"
+    },
+    {
+      "path": "delivery/final/OurTeam_Final_Slides.pdf",
+      "bytes": 612802,
+      "sha256": "64ba4d2e65c96716b3c7371aa3ed8da15e29a5e4e3f88bc63eaa74e43db78d74"
     },
     {
       "path": "delivery/midterm/OurTeam_Milestone.docx",
@@ -308,9 +332,14 @@
       "sha256": "deb93aa6b55147500c7fc082ea1062135772cb43c9fd421170e119004fad96eb"
     },
     {
+      "path": "delivery/package_final.py",
+      "bytes": 4935,
+      "sha256": "22288e959611c1d4ce67098d623fd7cac651b4a617e1924021ffd095709a22f7"
+    },
+    {
       "path": "delivery/rag-presentation.pptx",
-      "bytes": 223206,
-      "sha256": "d6712fd95ed0a413dbb4236a70a5032cb7e4cd33bd6d6a047bfdf15bf325c1d9"
+      "bytes": 480835,
+      "sha256": "c273c7f76e6640c9035ad0d1664aa5b08f9bba66124af9901aee0ba4c008cbbd"
     },
     {
       "path": "delivery/record_demo.cjs",
@@ -323,9 +352,14 @@
       "sha256": "653740c73a891f008ff87d62c350c97d3a82343b6dd8eb8d058fe1760714416c"
     },
     {
+      "path": "delivery/review-demo.png",
+      "bytes": 142304,
+      "sha256": "1c0c4879e550f13490167cb332fd4fbf2094c2f87ad80c6347d54835a254e94e"
+    },
+    {
       "path": "delivery/talk.md",
-      "bytes": 2323,
-      "sha256": "e651356ecd6a08435a8b02ba472f0e5844a1462f979b2ae752c9a2c5279b05de"
+      "bytes": 7631,
+      "sha256": "b4abb7b293c61c59b14d45273bfdcc0b808dfd961baf1d5fcfada794ebf04fd1"
     },
     {
       "path": "delivery/ui-demo.png",
@@ -359,13 +393,13 @@
     },
     {
       "path": "docs/05-progress.md",
-      "bytes": 6371,
-      "sha256": "f09b160d3f327d8feca3b00de3a57c5b8c112d3006666a450d723430359f8dae"
+      "bytes": 7583,
+      "sha256": "53e3fffdea3acd1b384d9c39d49f4c36b1b5eb5c1fb75b0ba8649c44658400cb"
     },
     {
       "path": "docs/06-delivery-plan.md",
-      "bytes": 3981,
-      "sha256": "74c3aae2f93bb592107a587d60be412e75c929c01e83506b29c6c01330f359d0"
+      "bytes": 4040,
+      "sha256": "298c8d5f3c8a2edbd2e0375c6f79166f8d79761724e05129e35c95631037d0ed"
     },
     {
       "path": "docs/07-course-data.md",
@@ -394,8 +428,8 @@
     },
     {
       "path": "docs/12-review-and-contributions.md",
-      "bytes": 2564,
-      "sha256": "0427581166c6fc8272eb08aed103398add4116af9fbdc320a5a952a51b01d89b"
+      "bytes": 2787,
+      "sha256": "0e4dea8cbb644a6d6c009b8191c1ec5abfcdf10e16c21ea515c8308b7f73bf02"
     },
     {
       "path": "docs/13-document-processing.md",
@@ -418,6 +452,11 @@
       "sha256": "fa2cd42bfc58d069065404440bee7bd26704dd860e056900cd36165c359b1e86"
     },
     {
+      "path": "docs/17-evidence-trace.md",
+      "bytes": 3315,
+      "sha256": "83ce5e7d8029747f5d0df68d275ddfc04011c282f6a5e0feb3d0f6208f9dea24"
+    },
+    {
       "path": "evaluate.py",
       "bytes": 14161,
       "sha256": "2697543e9552ccc46a2b7d930191963c7d01f4a49c6826c8b9694913d72d9c28"
@@ -426,6 +465,11 @@
       "path": "experiment.py",
       "bytes": 4541,
       "sha256": "a3b37262775d76e7606afd0e5ac11b0c22b9c592912513be9bb07384e8a71103"
+    },
+    {
+      "path": "experiments/README.md",
+      "bytes": 2823,
+      "sha256": "39f952aa124574bc1c8daf3ccaaa8d1d08f8621810656dc3e9422a09f9abe6c7"
     },
     {
       "path": "experiments/citation-replay.json",
@@ -451,6 +495,11 @@
       "path": "experiments/demo-smoke.json",
       "bytes": 101822,
       "sha256": "702ab3e35091b4f4202befb702aae575ba77f1e59f53a1cfa263c50016a01b9e"
+    },
+    {
+      "path": "experiments/evidence-trace.json",
+      "bytes": 130612,
+      "sha256": "f6a1c56f4a4770a27ce8781832a6ab7788685b1600f67474f88a389a589c9493"
     },
     {
       "path": "experiments/frozen-config.json",
@@ -489,13 +538,13 @@
     },
     {
       "path": "report/README.md",
-      "bytes": 1108,
-      "sha256": "6f6dd318448c2086d4ce099393c81a2da79368f7aa6f0338b2c28ad060404d59"
+      "bytes": 1616,
+      "sha256": "d10ae2610a1cfc33a20dfd6c7df6ed5a444b2407a990d54cc731e47a9909d263"
     },
     {
       "path": "report/ablation-table.tex",
       "bytes": 533,
-      "sha256": "a79e11c9070a3796c973cd4cfa4714eacce78ef372da70b0eab8c5e8ab9a6d45"
+      "sha256": "ab4a6a9dd19d2029421bc6d46207fe559e94b44c51b229058864534c3f0facad"
     },
     {
       "path": "report/acl.sty",
@@ -509,33 +558,38 @@
     },
     {
       "path": "report/build_tables.py",
-      "bytes": 10639,
-      "sha256": "8ea34ac204c1bd62312bf3c14e33fa7433b01a6128c4d574af53d35dbe6ba826"
+      "bytes": 13349,
+      "sha256": "c09e9d345d6f3ee0b73e2b3957a52a6df0a5eb0613bb9379dbe9783ec92dfcdb"
     },
     {
       "path": "report/error-analysis.tex",
-      "bytes": 753,
-      "sha256": "e4d9cbf666f186d9f52deb1be55e972655cde902b7d7dfa20a1d76a2d9f9e3d8"
+      "bytes": 241,
+      "sha256": "707e4cdeeb40cb154a7bf6d87bc5ff242627cb2f6faa7b6ddf51b26bb9777603"
+    },
+    {
+      "path": "report/followup-table.tex",
+      "bytes": 530,
+      "sha256": "263069bc62c2f1f858b3311bb1f0da7ab003126f0e71849fd6982976702a5e64"
     },
     {
       "path": "report/generation-outcomes.tex",
-      "bytes": 616,
-      "sha256": "000b342f5e95ec6473b69cf5a5e571fbe9da52b0bf8168a16c7b7061ecb89f1c"
+      "bytes": 507,
+      "sha256": "dd9ffe43057f1a6a9c294e79840ed4a1c19a8b4ae6386c46bd05e245458dd048"
     },
     {
       "path": "report/generation-table.tex",
-      "bytes": 563,
-      "sha256": "0f5384e4b250e23e074d8bc84d4d48b5cf1f6ec4d025901f552b887c94213536"
+      "bytes": 464,
+      "sha256": "c157e7a6ee948f7bb8d27ea40a1f927190987494bf61ccda664414ee46ded975"
     },
     {
       "path": "report/main.pdf",
-      "bytes": 237703,
-      "sha256": "1e644e163d644b4a0005bd1226c2d9b42b60ec4dd6f1fcd18c77d7cc74f74b04"
+      "bytes": 241563,
+      "sha256": "86f78bf9aa8e454f04c215da62cbfba0d356cc994077d001ea44ec370da89f53"
     },
     {
       "path": "report/main.tex",
-      "bytes": 33386,
-      "sha256": "8a14483afac1e587e6c43a1c847ee3768b87bf081f716944e777dccc5afa9ffd"
+      "bytes": 32055,
+      "sha256": "7f3fb6f701d0bc10cce3e6b31520c556e5572d9f531520ead8e92962de61b7d9"
     },
     {
       "path": "report/metrics.tex",
@@ -543,19 +597,29 @@
       "sha256": "e664b7ac25483a4138e4e1af78f704bb95db14539edf03728693d6c914323249"
     },
     {
+      "path": "report/pairs-table.tex",
+      "bytes": 426,
+      "sha256": "b18466b35998012446e14c39c6ff1bd0277482f56e5acf389188580879dfd3d7"
+    },
+    {
       "path": "report/references.bib",
-      "bytes": 2466,
-      "sha256": "a9349dcb9cc34eefb3eac0c304e2671fae3e7b9a4b3b452b090db24ad797a366"
+      "bytes": 2436,
+      "sha256": "7dc0377361e7c07ac1e577d0673fcfcff93abe524b0daa8ff6c4d1fb22ec4af3"
     },
     {
       "path": "report/result-comparison.tex",
-      "bytes": 354,
-      "sha256": "d3484f5114b9ae90428b97f9d99a04b2020dcde5aefc8414ed12c8137a5a40c3"
+      "bytes": 251,
+      "sha256": "96ffcf6a4d0f6ebd3df5ab4b1b6672f7a3f3e912fc5d682829134e69fcef4872"
     },
     {
       "path": "report/retrieval-table.tex",
-      "bytes": 608,
-      "sha256": "636fdc1412c6af04a0e53bceaa7d18c805b6f7afceafaad88f0e87ad477b5dee"
+      "bytes": 566,
+      "sha256": "64993767e25195c2aed49af6a5b737e983f6f0ed76c45451e8b290ac1af2ad7c"
+    },
+    {
+      "path": "report/trace-table.tex",
+      "bytes": 599,
+      "sha256": "bc810a74352a2ca3a9c500a9b0afac49ddf29619f018cb49b780090371c04a93"
     },
     {
       "path": "report/uncertainty-table.tex",
@@ -584,8 +648,13 @@
     },
     {
       "path": "tests/test_pipeline.py",
-      "bytes": 14042,
-      "sha256": "bd7f029c114da341710a3c818c8e79f36e13ffec754e6aa6b6dcbaffc9c7b9ea"
+      "bytes": 16466,
+      "sha256": "2fc18de78e95ce152e42a24b9e9e9133f43f0a45941cf74af85104440da403fd"
+    },
+    {
+      "path": "trace_evidence.py",
+      "bytes": 4247,
+      "sha256": "8f4f198fed4eb09f95c45d07cb393a8bf27496ced5d013e68a880248c6ab5dd5"
     },
     {
       "path": "uv.lock",
@@ -593,7 +662,7 @@
       "sha256": "3ed5e3d914b07b17df5f48e2fd96f31c042f11b45b6b2d48bd6eda6564fa6f5f"
     }
   ],
-  "hash_scope": "Git 跟踪文件的原始字节。文本统一 LF 换行，清单自身不计入指纹。",
+  "hash_scope": "记录 Git 跟踪路径在发布时的文件字节，文本使用 LF。清单自身不计算指纹，但收入源码包。",
   "midterm": {
     "evidence_commit": "41d03ccc67a5bd8b96228f2613f999ab59adebeb",
     "folder": "delivery/midterm",
@@ -616,5 +685,20 @@
     },
     "group_id": "OurTeam",
     "group_id_status": "占位，正式编号待定"
+  },
+  "final": {
+    "evidence_commit": "9d03e77ebde3de8cb4a2389064174e61f9591e0a",
+    "presentation_commit": "2e98fe4951331399c233f0070cc0ae08156f7e4a",
+    "folder": "NLP2026_OurTeam_Demo",
+    "phase_names": [
+      "Phase1",
+      "Phase2",
+      "Phase3"
+    ],
+    "report": "report/main.pdf",
+    "slides": "delivery/final/OurTeam_Final_Slides.pdf",
+    "contributions": "delivery/final/OurTeam_Contributions.pdf",
+    "demo": "delivery/demo.mp4",
+    "recompute": "uv run --no-sync python delivery/package_final.py --check"
   }
 }
