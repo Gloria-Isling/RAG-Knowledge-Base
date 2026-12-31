@@ -1,0 +1,650 @@
+{
+  "bm25": [
+    {
+      "chunk_id": "e39b58b7427c826f",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 6000,
+      "end": 6057,
+      "score": 16.009058475664624
+    },
+    {
+      "chunk_id": "cfb3c819c482aada",
+      "source": "gru.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 12.74168264624346
+    },
+    {
+      "chunk_id": "58de54c30627c01a",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5600,
+      "end": 5840,
+      "score": 10.8794510007578
+    },
+    {
+      "chunk_id": "2f4da851b3328e20",
+      "source": "bert.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 10.496200647576616
+    },
+    {
+      "chunk_id": "b37020e215bb84e8",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 9.07533785530103
+    },
+    {
+      "chunk_id": "d66f09146219c5f5",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 9.015390833615431
+    },
+    {
+      "chunk_id": "9e3af7f5940e70da",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 4000,
+      "end": 4240,
+      "score": 8.937637462689457
+    },
+    {
+      "chunk_id": "c6f96a3194577a79",
+      "source": "attention-scoring.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 8.58082654652649
+    },
+    {
+      "chunk_id": "ee05082c7c30bd42",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 8.215462838104012
+    },
+    {
+      "chunk_id": "39125e6184812f8d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 400,
+      "end": 640,
+      "score": 8.212112046139813
+    },
+    {
+      "chunk_id": "28ab9f2f290fd3e3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5200,
+      "end": 5440,
+      "score": 7.797496189699795
+    },
+    {
+      "chunk_id": "e7ca382c8b196ce5",
+      "source": "gru.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 7.652862046527801
+    },
+    {
+      "chunk_id": "8ef531e4bdd9ec2d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5000,
+      "end": 5240,
+      "score": 7.64533020440342
+    },
+    {
+      "chunk_id": "42af52378ccf6853",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 4200,
+      "end": 4440,
+      "score": 7.6260661893208805
+    },
+    {
+      "chunk_id": "40ba3e2398e46bc1",
+      "source": "multihead.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 7.419458224074898
+    },
+    {
+      "chunk_id": "50a413c28bf0e411",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 7.295669031021875
+    },
+    {
+      "chunk_id": "62b761a8610325db",
+      "source": "attention-cues.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 7.212765937933728
+    },
+    {
+      "chunk_id": "86170880d0ca38d3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 3200,
+      "end": 3440,
+      "score": 7.171433554374451
+    },
+    {
+      "chunk_id": "1cac5166d370e7a1",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 3800,
+      "end": 4040,
+      "score": 7.006447510288499
+    },
+    {
+      "chunk_id": "3ce5a9eecb98eefe",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1800,
+      "end": 2040,
+      "score": 6.891781058754413
+    }
+  ],
+  "dense": [
+    {
+      "chunk_id": "9e3af7f5940e70da",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 4000,
+      "end": 4240,
+      "score": 0.6590404510498047
+    },
+    {
+      "chunk_id": "b37020e215bb84e8",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 0.6293814182281494
+    },
+    {
+      "chunk_id": "cfb3c819c482aada",
+      "source": "gru.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 0.6101982593536377
+    },
+    {
+      "chunk_id": "fc8101625f315d03",
+      "source": "word2vec.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 0.6084076166152954
+    },
+    {
+      "chunk_id": "e39b58b7427c826f",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 6000,
+      "end": 6057,
+      "score": 0.6067899465560913
+    },
+    {
+      "chunk_id": "39125e6184812f8d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 400,
+      "end": 640,
+      "score": 0.5995231866836548
+    },
+    {
+      "chunk_id": "d66f09146219c5f5",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 0.5993168354034424
+    },
+    {
+      "chunk_id": "28ab9f2f290fd3e3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5200,
+      "end": 5440,
+      "score": 0.5799826383590698
+    },
+    {
+      "chunk_id": "50a413c28bf0e411",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 0.5794367790222168
+    },
+    {
+      "chunk_id": "36f824ef113a447b",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 2000,
+      "end": 2240,
+      "score": 0.5779826045036316
+    },
+    {
+      "chunk_id": "86170880d0ca38d3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 3200,
+      "end": 3440,
+      "score": 0.5778155326843262
+    },
+    {
+      "chunk_id": "037ab460bb52aa1a",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 0.5710551142692566
+    },
+    {
+      "chunk_id": "9ad5ca12a6c1e21e",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 600,
+      "end": 840,
+      "score": 0.5708213448524475
+    },
+    {
+      "chunk_id": "be5b1c0c3f4a10e0",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 2600,
+      "end": 2840,
+      "score": 0.551296591758728
+    },
+    {
+      "chunk_id": "bdee0b5b4e1ff2f2",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 0.5490249395370483
+    },
+    {
+      "chunk_id": "3ce5a9eecb98eefe",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1800,
+      "end": 2040,
+      "score": 0.540871262550354
+    },
+    {
+      "chunk_id": "b02e7aaedcfc5690",
+      "source": "bert.txt",
+      "page": null,
+      "start": 1400,
+      "end": 1640,
+      "score": 0.5346730947494507
+    },
+    {
+      "chunk_id": "59b01bb7e0c7adb4",
+      "source": "self-attention.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 0.534366250038147
+    },
+    {
+      "chunk_id": "58de54c30627c01a",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5600,
+      "end": 5840,
+      "score": 0.5293067693710327
+    },
+    {
+      "chunk_id": "ee05082c7c30bd42",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 0.5288957953453064
+    }
+  ],
+  "hybrid": [
+    {
+      "chunk_id": "cfb3c819c482aada",
+      "source": "gru.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 0.03200204813108039
+    },
+    {
+      "chunk_id": "e39b58b7427c826f",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 6000,
+      "end": 6057,
+      "score": 0.03177805800756621
+    },
+    {
+      "chunk_id": "b37020e215bb84e8",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 0.0315136476426799
+    },
+    {
+      "chunk_id": "9e3af7f5940e70da",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 4000,
+      "end": 4240,
+      "score": 0.03131881575727918
+    },
+    {
+      "chunk_id": "d66f09146219c5f5",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 0.03007688828584351
+    },
+    {
+      "chunk_id": "39125e6184812f8d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 400,
+      "end": 640,
+      "score": 0.029437229437229435
+    },
+    {
+      "chunk_id": "28ab9f2f290fd3e3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5200,
+      "end": 5440,
+      "score": 0.028790389395194696
+    },
+    {
+      "chunk_id": "58de54c30627c01a",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5600,
+      "end": 5840,
+      "score": 0.028531243721117136
+    },
+    {
+      "chunk_id": "50a413c28bf0e411",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 0.027650648360030512
+    },
+    {
+      "chunk_id": "ee05082c7c30bd42",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 0.026992753623188405
+    },
+    {
+      "chunk_id": "86170880d0ca38d3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 3200,
+      "end": 3440,
+      "score": 0.02690501986276634
+    },
+    {
+      "chunk_id": "3ce5a9eecb98eefe",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1800,
+      "end": 2040,
+      "score": 0.025657894736842105
+    },
+    {
+      "chunk_id": "2f4da851b3328e20",
+      "source": "bert.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 0.015625
+    },
+    {
+      "chunk_id": "fc8101625f315d03",
+      "source": "word2vec.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": 0.015625
+    },
+    {
+      "chunk_id": "c6f96a3194577a79",
+      "source": "attention-scoring.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": 0.014705882352941176
+    },
+    {
+      "chunk_id": "36f824ef113a447b",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 2000,
+      "end": 2240,
+      "score": 0.014285714285714285
+    },
+    {
+      "chunk_id": "037ab460bb52aa1a",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": 0.013888888888888888
+    },
+    {
+      "chunk_id": "e7ca382c8b196ce5",
+      "source": "gru.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": 0.013888888888888888
+    },
+    {
+      "chunk_id": "8ef531e4bdd9ec2d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5000,
+      "end": 5240,
+      "score": 0.0136986301369863
+    },
+    {
+      "chunk_id": "9ad5ca12a6c1e21e",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 600,
+      "end": 840,
+      "score": 0.0136986301369863
+    }
+  ],
+  "rerank": [
+    {
+      "chunk_id": "9e3af7f5940e70da",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 4000,
+      "end": 4240,
+      "score": 3.0175061225891113
+    },
+    {
+      "chunk_id": "39125e6184812f8d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 400,
+      "end": 640,
+      "score": 2.335923671722412
+    },
+    {
+      "chunk_id": "58de54c30627c01a",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5600,
+      "end": 5840,
+      "score": 2.040658473968506
+    },
+    {
+      "chunk_id": "28ab9f2f290fd3e3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5200,
+      "end": 5440,
+      "score": 1.1012799739837646
+    },
+    {
+      "chunk_id": "86170880d0ca38d3",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 3200,
+      "end": 3440,
+      "score": -0.17558076977729797
+    },
+    {
+      "chunk_id": "e39b58b7427c826f",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 6000,
+      "end": 6057,
+      "score": -0.5524411201477051
+    },
+    {
+      "chunk_id": "b37020e215bb84e8",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": -1.4144726991653442
+    },
+    {
+      "chunk_id": "d66f09146219c5f5",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": -1.5344794988632202
+    },
+    {
+      "chunk_id": "ee05082c7c30bd42",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": -1.7353383302688599
+    },
+    {
+      "chunk_id": "cfb3c819c482aada",
+      "source": "gru.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": -2.0180675983428955
+    },
+    {
+      "chunk_id": "3ce5a9eecb98eefe",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 1800,
+      "end": 2040,
+      "score": -3.462843179702759
+    },
+    {
+      "chunk_id": "8ef531e4bdd9ec2d",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 5000,
+      "end": 5240,
+      "score": -3.4935388565063477
+    },
+    {
+      "chunk_id": "037ab460bb52aa1a",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 1200,
+      "end": 1440,
+      "score": -3.731959342956543
+    },
+    {
+      "chunk_id": "fc8101625f315d03",
+      "source": "word2vec.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": -4.935446739196777
+    },
+    {
+      "chunk_id": "e7ca382c8b196ce5",
+      "source": "gru.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": -6.412129878997803
+    },
+    {
+      "chunk_id": "36f824ef113a447b",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 2000,
+      "end": 2240,
+      "score": -6.5008225440979
+    },
+    {
+      "chunk_id": "50a413c28bf0e411",
+      "source": "approx-training.txt",
+      "page": null,
+      "start": 200,
+      "end": 440,
+      "score": -6.78453254699707
+    },
+    {
+      "chunk_id": "9ad5ca12a6c1e21e",
+      "source": "bptt.txt",
+      "page": null,
+      "start": 600,
+      "end": 840,
+      "score": -7.060579776763916
+    },
+    {
+      "chunk_id": "c6f96a3194577a79",
+      "source": "attention-scoring.txt",
+      "page": null,
+      "start": 0,
+      "end": 240,
+      "score": -7.169416904449463
+    },
+    {
+      "chunk_id": "2f4da851b3328e20",
+      "source": "bert.txt",
+      "page": null,
+      "start": 1600,
+      "end": 1840,
+      "score": -10.196643829345703
+    }
+  ]
+}
