@@ -4,11 +4,19 @@
 
 本仓库按 Track B 立项实现 PDF/TXT/MD 处理、四种检索、本地回答、引用检查、中文界面和可复现实验。刚入门请读 [从零认识这个项目](docs/00-start-here.md)。成品入口：[交付目录](delivery/README.md)、[英文报告](report/main.pdf)、[中文结果解读](docs/11-results.md)。
 
+## 期末答辩
+
+- 先看[实机录屏](delivery/demo.mp4)，再按[8 分钟讲稿](delivery/talk.md)对照[中文幻灯片](delivery/final/OurTeam_Final_Slides.pdf)。[PowerPoint 源稿](delivery/rag-presentation.pptx)每页都带讲者备注。
+- [英文 ACL 报告](report/main.pdf)含 8 页正文和 1 页参考文献。[贡献说明](delivery/final/OurTeam_Contributions.pdf)按立项分工与实际记录分列，个人工作待核对。
+- 重排在原版前五块找全了 48 道可答题的证据。其中 32 次作答通过引用检查，22 次实际摘录覆盖全部标注。可直接[打开实验复盘](docs/17-evidence-trace.md)查看各题原文。
+
 ## 中期检查
 
 先看 [3 页中文报告](delivery/midterm/OurTeam_Milestone.pdf)和 [5 页进展幻灯片](delivery/midterm/OurTeam_Milestone_Slides.pdf)。[中期目录](delivery/midterm/README.md)包含 Word、PowerPoint 源文件、逐页讲解和复查命令。两版题库分开报告，引用失败另有[重放分析](docs/16-citation-replay.md)。
 
 ## 先运行起来
+
+使用 Python 3.12，依赖版本由 `uv.lock` 锁定。仓库内含公开教材、题库和已保存结果，可直接运行关键词检索和实验复盘。正式实验使用 Windows、Python 3.12.14 和 CPU 检索。
 
 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 后，在仓库目录打开 PowerShell：
 

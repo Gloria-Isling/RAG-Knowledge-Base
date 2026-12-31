@@ -1,6 +1,6 @@
 # 留给小组的复核与贡献记录
 
-这部分按用户要求暂不等待小组完成。空白表示尚未核对，不表示任务失败，也不应替任何人填上“已确认”。工程、实验和交付文件可以先使用。
+[贡献说明 PDF](../delivery/final/OurTeam_Contributions.pdf) 和 [可编辑 Word](../delivery/final/OurTeam_Contributions.docx) 按立项分工列出仓库成果与已知个人记录。未核实的工作保持待确认。
 
 ## 先复核题目，再评价回答
 
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | Li Ranjing | 资料处理、切分与消融 | [六组切分复核、耗时与漏检分析](13-document-processing.md)，新增离线回归测试与[题库证据初审](14-evidence-review.md)（草稿） | AI 辅助核验与整理 | 待确认 |
 | Ma Haidong | BM25 与词法检索实验 | 待本人填写 | 待本人填写 | 待确认 |
-| Wang Xinyi | BGE 与向量检索实验 | 待本人填写 | 待本人填写 | 待确认 |
+| Wang Xinyi | BGE 与向量检索实验 | [初始化仓库](https://github.com/Gloria-Isling/RAG-Knowledge-Base/commit/8843904)和[提交立项书](https://github.com/Gloria-Isling/RAG-Knowledge-Base/commit/16edb57)，向量检索模块待本人核对 | 待本人填写 | 待确认 |
 | Ma Siyuan | RRF、重排与检索消融 | 待本人填写 | 待本人填写 | 待确认 |
 | Li Haotian | 回答、引用、界面与端到端检查 | 待本人填写 | 待本人填写 | 待确认 |
 
