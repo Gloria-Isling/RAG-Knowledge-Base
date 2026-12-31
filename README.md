@@ -31,7 +31,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 
 ## 怎样看懂代码
 
-先看前五个核心脚本，再看正式实验的两个入口。
+先看前五个核心脚本，再按需要查看资料导入、正式实验和复算入口。
 
 | 顺序 | 文件 | 作用 | 中文说明 |
 |---|---|---|---|
@@ -42,6 +42,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 | 5 | [evaluate.py](evaluate.py) | 计算指标、保存逐题记录 | [评测与复现](docs/10-reproduce.md) |
 | 6 | [import_corpus.py](import_corpus.py) | 固定教材版本并检查指纹 | [公开课程资料](docs/07-course-data.md) |
 | 7 | [experiment.py](experiment.py) | 验证集选配置，再冻结测试 | [题库划分](docs/08-question-set.md) |
+| 8 | [compare_versions.py](compare_versions.py) | 用教材和保存的排名复算两版结果 | [两版题库复测](docs/15-version-comparison.md) |
 
 注释、README、每步说明和提交信息使用中文，最终技术报告使用英文。报告与演示稿的构建脚本放在 `report/`、`delivery/`，不属于 RAG 主流程。
 
@@ -52,6 +53,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 - [切分消融](experiments/validation-ablation.json)：两种策略、三种块大小。
 - [冻结配置](experiments/frozen-config.json)：240 字符固定窗口、40 字符重叠，四方法共用。
 - [正式测试记录](experiments/course-test.json)：60 道保留测试题，共 240 次方法与问题组合。
+- [修订版补充复测](experiments/course-v2-followup.json)沿用原版配置。两版各 240 条，差异见[逐题对照](docs/15-version-comparison.md)。
 
 **题库由 AI 辅助起草，人工独立复核尚未完成。** Recall/MRR 衡量找证据的效果，不是答案正确率。引用检查通过也不代表结论被原文支持。小组复核按用户要求暂缓，空白字段保留为待确认，见 [复核与贡献模板](docs/12-review-and-contributions.md)。
 
@@ -59,12 +61,13 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 
 ```powershell
 uv run --no-sync python import_corpus.py --verify-only
+uv run --no-sync python compare_versions.py
 uv run --no-sync python -m unittest discover -s tests -v
 uv run --no-sync python prepare.py --input data/course/documents
 uv run --no-sync python evaluate.py --questions data/course/questions.jsonl --split dev --methods bm25 --output outputs/my-dev.json
 ```
 
-24 项自动检查无需下载神经模型或调用 Ollama，GitHub Actions 自动执行轻量检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
+25 项单元测试和两版记录复算均可离线运行。GitHub Actions 自动执行这些检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
 
 ## 文件整理约定
 
