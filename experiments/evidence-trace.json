@@ -1,0 +1,6010 @@
+{
+  "原版": {
+    "source": "course-test.json",
+    "run_key": "ed81638a8eb8b3da750f1987baa654827620e3ebd502585bed9241167e8e5ab8",
+    "summary": {
+      "bm25": {
+        "answerable": 48,
+        "full_at_1": 34,
+        "full_at_3": 42,
+        "full_at_5": 45,
+        "full_at_10": 47,
+        "answered": 38,
+        "in_cited_block": 34,
+        "in_quote": 28,
+        "ambiguous_quotes": 0
+      },
+      "dense": {
+        "answerable": 48,
+        "full_at_1": 20,
+        "full_at_3": 33,
+        "full_at_5": 37,
+        "full_at_10": 40,
+        "answered": 36,
+        "in_cited_block": 25,
+        "in_quote": 16,
+        "ambiguous_quotes": 1
+      },
+      "hybrid": {
+        "answerable": 48,
+        "full_at_1": 27,
+        "full_at_3": 38,
+        "full_at_5": 43,
+        "full_at_10": 48,
+        "answered": 31,
+        "in_cited_block": 25,
+        "in_quote": 18,
+        "ambiguous_quotes": 0
+      },
+      "rerank": {
+        "answerable": 48,
+        "full_at_1": 33,
+        "full_at_3": 47,
+        "full_at_5": 48,
+        "full_at_10": 48,
+        "answered": 32,
+        "in_cited_block": 29,
+        "in_quote": 22,
+        "ambiguous_quotes": 0
+      }
+    },
+    "records": [
+      {
+        "id": "rnn-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 10,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "dense",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 1
+      },
+      {
+        "id": "beam-search-05",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 9,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "dense",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 9,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 9,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      }
+    ]
+  },
+  "修订版": {
+    "source": "course-v2-followup.json",
+    "run_key": "bc40d1c312bac876aca13bc45410bfe7d436f509fd14d1ac5fa7075b17832264",
+    "summary": {
+      "bm25": {
+        "answerable": 48,
+        "full_at_1": 33,
+        "full_at_3": 41,
+        "full_at_5": 44,
+        "full_at_10": 47,
+        "answered": 37,
+        "in_cited_block": 32,
+        "in_quote": 26,
+        "ambiguous_quotes": 0
+      },
+      "dense": {
+        "answerable": 48,
+        "full_at_1": 20,
+        "full_at_3": 33,
+        "full_at_5": 37,
+        "full_at_10": 39,
+        "answered": 36,
+        "in_cited_block": 25,
+        "in_quote": 16,
+        "ambiguous_quotes": 1
+      },
+      "hybrid": {
+        "answerable": 48,
+        "full_at_1": 27,
+        "full_at_3": 38,
+        "full_at_5": 42,
+        "full_at_10": 47,
+        "answered": 31,
+        "in_cited_block": 24,
+        "in_quote": 17,
+        "ambiguous_quotes": 0
+      },
+      "rerank": {
+        "answerable": 48,
+        "full_at_1": 33,
+        "full_at_3": 46,
+        "full_at_5": 47,
+        "full_at_10": 48,
+        "answered": 33,
+        "in_cited_block": 29,
+        "in_quote": 21,
+        "ambiguous_quotes": 0
+      }
+    },
+    "records": [
+      {
+        "id": "rnn-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 10,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 4,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "bm25",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "bm25",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "bm25",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "dense",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 6,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 1
+      },
+      {
+        "id": "beam-search-05",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "dense",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "dense",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "dense",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "dense",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 8,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 9,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 9,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": null,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "hybrid",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "hybrid",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 4,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "hybrid",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "rnn-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bptt-05",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "bidirectional-rnn-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "deep-rnn-05",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "seq2seq-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-04",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "beam-search-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 7,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "glove-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "subword-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "similarity-analogy-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-01",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-02",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 3,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-03",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "attention-scoring-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          },
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "multihead-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-01",
+        "method": "rerank",
+        "status": "invalid_output",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-02",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 2,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-03",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 5,
+            "in_cited_block": true,
+            "in_quote": true
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-04",
+        "method": "rerank",
+        "status": "answered",
+        "spans": [
+          {
+            "rank": 1,
+            "in_cited_block": false,
+            "in_quote": false
+          }
+        ],
+        "ambiguous_quotes": 0
+      },
+      {
+        "id": "self-attention-05",
+        "method": "rerank",
+        "status": "abstained",
+        "spans": [],
+        "ambiguous_quotes": 0
+      }
+    ]
+  }
+}

@@ -18,6 +18,7 @@ from import_corpus import markdown_to_text, sha256
 from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
 from retrieve import BM25, Retriever, reciprocal_rank_fusion
 from review_failures import diagnose, restore_lines
+from trace_evidence import count, locate_quote, trace
 
 
 def record(chunk_id, text, source="notes.txt"):
@@ -281,11 +282,58 @@ class AnswerTests(unittest.TestCase):
             self.assertEqual(generate_answer("问题", self.hits)["status"], "invalid_output")
 
 
+class EvidenceTraceTests(unittest.TestCase):
+    def test_quote_uses_absolute_offsets_and_rejects_ambiguous_location(self):
+        chunk = dict(record("a", "起点原句。"), start=120, end=125)
+        span = locate_quote(chunk, "原句")
+        self.assertEqual((span["start"], span["end"]), (122, 124))
+        self.assertIsNone(locate_quote(record("b", "甲甲甲"), "甲甲"))
+        with self.assertRaises(ValueError):
+            locate_quote(chunk, "不存在")
+
+    def test_two_spans_and_absent_questions_have_different_denominators(self):
+        chunk = record("a", "甲乙丙丁")
+        row = {
+            "id": "q1",
+            "method": "bm25",
+            "hits": [chunk],
+            "evidence": [
+                dict(source="notes.txt", page=None, start=0, end=2, quote="甲乙"),
+                dict(source="notes.txt", page=None, start=2, end=4, quote="丙丁"),
+            ],
+            "generation": {"status": "answered", "citations": [{"chunk_id": "a", "quote": "甲乙"}]},
+        }
+        saved = trace(row, {"a": chunk})
+        stats = count([saved, dict(saved, id="q2", spans=[])])
+        self.assertEqual(stats["answerable"], 1)
+        self.assertEqual(stats["in_cited_block"], 1)
+        self.assertEqual(stats["in_quote"], 0)
+        self.assertEqual(stats["full_at_1"], 1)
+
+
 class InterfaceTests(unittest.TestCase):
+    def test_offline_review_switches_version_and_supports_absent_questions(self):
+        from streamlit.testing.v1 import AppTest
+
+        with patch("answer.urlopen") as model, patch("retrieve.Retriever.search") as search:
+            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+            app.radio[0].set_value("实验复盘").run()
+            self.assertFalse(app.exception or app.error)
+            self.assertEqual(len(app.selectbox[0].options), 60)
+            self.assertEqual(app.table[0].value["原句名次"].tolist(), ["3", "前十未见", "8", "3"])
+            app.selectbox[0].set_value("glove-01").run()
+            app.radio[1].set_value("修订版").run()
+            self.assertEqual(app.table[0].value["原句名次"].iloc[3], "7、3")
+            app.selectbox[0].set_value("bptt-05").run()
+            self.assertIn("资料外", app.info[0].value)
+            self.assertFalse(app.exception or app.error)
+            model.assert_not_called()
+            search.assert_not_called()
+
     def test_default_ui_and_bm25_submit(self):
         from streamlit.testing.v1 import AppTest
 
-        app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=30)
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.assertEqual(len(app.exception), 0)
         app.button[0].click().run(timeout=30)
         self.assertEqual(len(app.exception), 0)

@@ -48,6 +48,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 | 7 | [experiment.py](experiment.py) | 验证集选配置，再冻结测试 | [题库划分](docs/08-question-set.md) |
 | 8 | [compare_versions.py](compare_versions.py) | 用教材和保存的排名复算两版结果 | [两版题库复测](docs/15-version-comparison.md) |
 | 9 | [review_failures.py](review_failures.py) | 检查引用失败的原因 | [58 次重放与换行实验](docs/16-citation-replay.md) |
+| 10 | [trace_evidence.py](trace_evidence.py) | 比较排名、引用块和逐字摘录 | [逐题复盘](docs/17-evidence-trace.md) |
 
 注释、README、每步说明和提交信息使用中文，最终技术报告使用英文。报告与演示稿的构建脚本放在 `report/`、`delivery/`，不属于 RAG 主流程。
 
@@ -62,18 +63,23 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 
 **题库由 AI 辅助起草，人工独立复核尚未完成。** Recall/MRR 衡量找证据的效果，不是答案正确率。引用检查通过也不代表结论被原文支持。小组复核按用户要求暂缓，空白字段保留为待确认，见 [复核与贡献模板](docs/12-review-and-contributions.md)。
 
+## 离线查看实验
+
+启动网页，左侧选“实验复盘”。先看原版 `bptt-03`，再切到 `glove-01` 比较两版标注。复盘读取已保存的实验记录，基础环境即可使用。见[操作与统计](docs/17-evidence-trace.md)。
+
 ## 验证代码
 
 ```powershell
 uv run --no-sync python import_corpus.py --verify-only
 uv run --no-sync python compare_versions.py
 uv run --no-sync python review_failures.py
+uv run --no-sync python trace_evidence.py
 uv run --no-sync python -m unittest discover -s tests -v
 uv run --no-sync python prepare.py --input data/course/documents
 uv run --no-sync python evaluate.py --questions data/course/questions.jsonl --split dev --methods bm25 --output outputs/my-dev.json
 ```
 
-27 项单元测试、两版记录复算和引用重放核验均可离线运行。GitHub Actions 自动执行这些检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
+30 项单元测试、两版记录复算、引用重放核验和证据追踪均可离线运行。GitHub Actions 自动执行这些检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
 
 ## 文件整理约定
 

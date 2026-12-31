@@ -9,6 +9,7 @@ import streamlit as st
 from answer import DEFAULT_MODEL, generate_answer
 from prepare import ROOT, chunk_document, prepare_folder
 from retrieve import Retriever, format_source
+from trace_evidence import METHODS, VERSIONS, load_run
 
 st.set_page_config(page_title="课程资料问答 · RAG 实验", page_icon="📚", layout="wide")
 st.title("课程资料问答")
@@ -18,6 +19,82 @@ st.caption("先查资料，再根据证据回答。每条结论都应当能够�
 @st.cache_resource(show_spinner=False)
 def get_retriever(serialized_chunks):
     return Retriever(json.loads(serialized_chunks))
+
+
+@st.cache_data(show_spinner=False)
+def saved_results(version):
+    # 只从发布的教材和实测文件复算。上传材料不会参与，模型也不会被调用。
+    return load_run(version)
+
+
+def show_review():
+    version = st.sidebar.radio("题库版本", list(VERSIONS))
+    audit, report, index = saved_results(version)
+    questions = {r["id"]: r["question"] for r in report["records"]}
+    examples = ["bptt-03", "glove-01", "bptt-05", "rnn-01", "attention-scoring-04"]
+    ids = list(dict.fromkeys(examples + list(questions)))
+    key = st.sidebar.selectbox("测试题号", ids, help="输入题号可在全部 60 道题中查找")
+    selected = st.sidebar.selectbox("展开一组原文", list(METHODS), index=3, format_func=METHODS.get)
+    st.sidebar.caption("建议先看 bptt-03 的排名，再切到 glove-01 比较两版标注。")
+    st.caption(f"离线复盘  /  {version}  /  已保存的实验记录  /  本页不调用模型")
+    st.subheader(questions[key])
+    rows = {r["method"]: r for r in report["records"] if r["id"] == key}
+    traces = {r["method"]: r for r in audit["records"] if r["id"] == key}
+    row = rows[selected]
+    if row["answerable"]:
+        for i, ev in enumerate(row["evidence"], 1):
+            st.write(f"标注 {i}　{ev['quote']}")
+            st.caption(format_source(ev))
+    else:
+        st.info("此题标为资料外问题，预期是拒答。不计算证据召回。")
+    statuses = {"answered": "作答通过引用检查", "invalid_output": "引用失败", "abstained": "拒答"}
+    comparison = []
+    for method, label in METHODS.items():
+        detail = traces[method]
+        spans = detail["spans"]
+        ranks = [str(e["rank"]) if e["rank"] else "前十未见" for e in spans]
+        comparison.append(
+            {
+                "检索方法": label,
+                "原句名次": "、".join(ranks) or "—",
+                "前五覆盖": f"{rows[method]['recall_at_5']:.0%}" if spans else "—",
+                "生成结果": statuses[detail["status"]],
+                "摘录覆盖原句": f"{sum(e['in_quote'] for e in spans)} / {len(spans)}"
+                if spans
+                else "—",
+            }
+        )
+    st.table(comparison)
+    st.caption(
+        "名次依标注顺序列出。摘录须在来源块内唯一定位并完整覆盖标注区间。语义正确性另行评价。"
+    )
+    st.subheader(f"{METHODS[selected]} 的保存结果")
+    gen = row["generation"]
+    st.text(gen["answer"])
+    if gen.get("error"):
+        st.warning(gen["error"])
+    for citation in gen["citations"]:
+        st.caption(f"引用 [{citation['number']}]　{citation['source']}")
+        st.text(citation["quote"])
+    if traces[selected]["ambiguous_quotes"]:
+        st.info("同一摘录在该块内出现多次，无法确认具体位置，不计入摘录覆盖。")
+    with st.expander("查看参考答案和前十名原文"):
+        st.write("参考答案", row["reference_answer"])
+        for i, hit in enumerate(row["hits"], 1):
+            if i == 6:
+                st.divider()
+                st.caption("以下片段没有传给生成模型。")
+            st.write(f"第 {i} 名　{format_source(hit)}")
+            st.text(index[hit["chunk_id"]]["text"])
+    st.caption(f"数据文件　experiments/{audit['source']}　题号　{key}")
+
+
+if st.sidebar.radio("使用方式", ["现场问答", "实验复盘"], horizontal=True) == "实验复盘":
+    try:
+        show_review()
+    except (OSError, ValueError, KeyError, StopIteration) as exc:
+        st.error(f"复盘记录无法核对，请检查教材及 experiments 文件。{exc}")
+    st.stop()
 
 
 with st.sidebar:
@@ -135,7 +212,9 @@ if submitted:
 
     if use_model and method in results:
         st.subheader("根据证据生成的回答")
-        st.caption(f"本次使用 {method} 的前五个片段和本地模型 {model}。")
+        st.caption(
+            f"本次使用 {METHODS[method]} 的前 {len(results[method])} 个片段和本地模型 {model}。"
+        )
         try:
             with st.spinner("正在请本地模型阅读证据……"):
                 response = generate_answer(question, results[method], model)
