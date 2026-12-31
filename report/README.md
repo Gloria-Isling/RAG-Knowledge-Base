@@ -6,11 +6,17 @@
 
 ```powershell
 uv run --no-sync python report/build_tables.py
-cd report
+Set-Location report
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-英文正文明确说明：题库由 AI 起草，人工质量评分、作者信息和小组贡献暂未确认。技术内容和实验结果可以审核，署名不能替小组虚构。中文理解路线见 `docs/00-start-here.md`，答辩讲解另放在 `delivery/`。
+## 第十七步　复核英文报告
+
+正文第 4–5 页列出切分对照、检索耗时和输出统计。第 6 页的表 7、表 8 追踪到模型实际摘录的区间，并按题号比较两种方法的交集。第 7 页的表 9 单列修订版复测。第 8 页说明界面、复现步骤和 AI 辅助范围。表 7 的 A 列与前五块是否找全分别统计。
+
+重新编译前可在仓库根目录执行 `uv run --no-sync python trace_evidence.py`。持续集成会重建表格并核对版本。作者栏暂用项目名称，个人贡献另见[贡献记录](../docs/12-review-and-contributions.md)。报告未把自动引用检查写成人工正确率。
+
+中文讲解见[逐题复盘](../docs/17-evidence-trace.md)和[答辩讲稿](../delivery/talk.md)。

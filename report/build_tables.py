@@ -42,6 +42,95 @@ def table(name, columns, header, rows, caption, label, resize=False):
     )
 
 
+def followup_tables(result, names):
+    """复测沿用原有题号。每个版本单列指标，不能把两次运行算成两套独立样本。"""
+    folder = ROOT / "experiments"
+    followup = json.loads((folder / "course-v2-followup.json").read_bytes())
+    trace = json.loads((folder / "evidence-trace.json").read_bytes())
+    rows = []
+    for version, records in (("原版", result), ("修订版", followup)):
+        assert trace[version]["run_key"] == records["run_key"]
+        assert len(records["records"]) == len(trace[version]["records"]) == 240
+    # 问题、标注均未变的记录逐项比较。失败记录只含状态和错误信息。
+    after = {(r["method"], r["id"]): r for r in followup["records"]}
+    stable = []
+    for old in result["records"]:
+        new = after[old["method"], old["id"]]
+        if old["question"] == new["question"] and old["evidence"] == new["evidence"]:
+            assert old["generation"] == new["generation"]
+            stable.append(old["generation"]["status"])
+    assert Counter(stable) == {"answered": 140, "invalid_output": 56, "abstained": 36}
+    keys = (
+        "full_at_1",
+        "full_at_3",
+        "full_at_5",
+        "full_at_10",
+        "answered",
+        "in_cited_block",
+        "in_quote",
+    )
+    for method, name in names.items():
+        counts = trace["原版"]["summary"][method]
+        assert counts["answerable"] == 48
+        rows.append(name.split()[0] + " & " + " & ".join(str(counts[k]) for k in keys))
+    table(
+        "trace-table.tex",
+        "lrrrrrrr",
+        r"ID & @1 & @3 & @5 & @10 & A & C & Q",
+        rows,
+        "Original test set, 48 answerable questions. The first four counts require all "
+        "spans by rank $k$. A counts accepted answers. C and Q require complete coverage "
+        "by cited passages and by uniquely located quotations, respectively.",
+        "tab:trace",
+        resize=True,
+    )
+    # 同一道题在两种检索方法下的摘录有无覆盖全部标注，四列互斥。
+    matched = {}
+    for m in names:
+        matched[m] = {
+            r["id"]
+            for r in trace["原版"]["records"]
+            if r["method"] == m and r["spans"] and all(e["in_quote"] for e in r["spans"])
+        }
+        assert len(matched[m]) == trace["原版"]["summary"][m]["in_quote"]
+    rows = []
+    right = matched["rerank"]
+    for m in ("bm25", "dense", "hybrid"):
+        left = matched[m]
+        rows.append(
+            f"{names[m].split()[0]} & {len(left & right)} & {len(left - right)} & "
+            f"{len(right - left)} & {48 - len(left | right)}"
+        )
+    table(
+        "pairs-table.tex",
+        "lrrrr",
+        "X & Both & X only & H2 only & Neither",
+        rows,
+        "Complete quotation coverage by method X and H2 for the same 48 original questions. "
+        "Each row partitions the questions into four disjoint sets.",
+        "tab:pairs",
+        resize=True,
+    )
+    rows = []
+    for method, name in names.items():
+        s = followup["summary"][method]
+        c = trace["修订版"]["summary"][method]
+        rows.append(
+            f"{name.split()[0]} & {s['recall_at_5']:.4f} & {s['mrr_at_10']:.4f} & "
+            f"{c['full_at_5']} & {c['answered']} & {c['in_cited_block']} & {c['in_quote']}"
+        )
+    table(
+        "followup-table.tex",
+        "lrrrrrr",
+        "ID & R@5 & MRR@10 & @5 & A & C & Q",
+        rows,
+        r"Revised annotations on the same test IDs. The last four columns count questions "
+        r"as in Table~\ref{tab:trace}. R@5 also credits partial coverage.",
+        "tab:followup",
+        resize=True,
+    )
+
+
 def main():
     result = json.loads((ROOT / "experiments/course-test.json").read_text(encoding="utf-8"))
     ablations = json.loads(
@@ -59,6 +148,7 @@ def main():
             assert math.isclose(mean(r[key] for r in answerable), result["summary"][method][key])
         statuses[method] = dict(Counter(r["generation"]["status"] for r in rows))
     s = result["summary"]
+    followup_tables(result, names)
     write(
         "result-comparison.tex",
         (
@@ -67,8 +157,7 @@ def main():
             f"{s['hybrid']['recall_at_5'] - s['dense']['recall_at_5']:+.3f} relative to dense retrieval. "
             f"Adding reranking changes Recall@5 by {s['rerank']['recall_at_5'] - s['hybrid']['recall_at_5']:+.3f} "
             f"and MRR@10 by {s['rerank']['mrr_at_10'] - s['hybrid']['mrr_at_10']:+.3f}. "
-            f"Its median query time is {s['rerank']['retrieval_ms_median'] / s['hybrid']['retrieval_ms_median']:.1f} times the H1 median. "
-            "These point estimates do not establish statistical significance or a general advantage across courses."
+            f"Its median query time is {s['rerank']['retrieval_ms_median'] / s['hybrid']['retrieval_ms_median']:.1f} times the H1 median."
         ),
     )
     write(
@@ -102,7 +191,7 @@ def main():
             f"{s[m]['retrieval_ms_p95']:.1f}"
             for m, name in names.items()
         ],
-        "Test retrieval results. R@5 measures annotated evidence recall; Zero@5 counts answerable questions with no evidence in the top five. P50/P95 are latency in milliseconds, excluding initialization.",
+        "Retrieval on the original test set. Zero@5 counts queries with no annotated span in the first five passages. Latency percentiles are in ms after warm-up.",
         "tab:retrieval",
         resize=True,
     )
@@ -126,7 +215,7 @@ def main():
         "lrrrrr",
         "Method & A-Valid & A-Invalid & U-Abstain & U-Answer & U-Invalid",
         outcome_rows,
-        "Generation outcomes on 48 answerable (A) and 12 absent-answer (U) test questions. A-Valid passes structural and quotation checks but is not human-rated as correct. U-Answer is an unsupported answer to a question labelled absent from the corpus.",
+        "Output counts for 48 answerable (A) and 12 absent (U) questions. Valid denotes an accepted answer. Invalid denotes a suppressed output.",
         "tab:outcomes",
         resize=True,
     )
@@ -179,7 +268,7 @@ def main():
             f"{r['summary']['hybrid']['recall_at_5']:.3f} & {r['summary']['hybrid']['mrr_at_10']:.3f}"
             for r in ablations
         ],
-        "H1 validation ablation on 24 answerable questions. Size and overlap are measured in characters; overlap is 40 throughout.",
+        "H1 validation ablation on 24 answerable questions. Size and overlap are measured in characters. Overlap is 40 throughout.",
         "tab:ablation",
     )
     table(
@@ -192,43 +281,25 @@ def main():
             f"{s[m]['generation_ms_median'] / 1000:.2f}"
             for m, name in names.items()
         ],
-        "Generation behavior: valid abstention rate on 12 absent-answer questions; false abstention rate on 48 answerable questions; failed outputs among all 60; median generation time in seconds. Semantic correctness is not measured.",
+        "Abstention rates on 12 absent and 48 answerable questions, failures across all 60 calls and median generation time in seconds.",
         "tab:generation",
     )
     failures = [
         r for r in result["records"] if r["generation"]["status"] in {"error", "invalid_output"}
     ]
     misses = [r for r in result["records"] if r.get("recall_at_5") == 0]
+    # 同一题的多个方法可能得到不同结果，按“方法 × 问题”计次。
+    missed_but_accepted = sum(r["generation"]["status"] == "answered" for r in misses)
+    valid = [r for r in result["records"] if r["answerable"]]
+    failed_with_all = sum(
+        r["recall_at_5"] == 1 and r["generation"]["status"] == "invalid_output" for r in valid
+    )
     write(
         "error-analysis.tex",
-        (
-            f"Across the four methods, {len(failures)} of 240 generation calls fail structural or citation checks. "
-            f"There are {len(misses)} answerable method--question pairs with zero annotated evidence recall in the top five. "
-            "These events represent different failure stages: retrieval can miss the reference span, while a model can also alter a quotation despite retrieving relevant text. "
-            "The validator suppresses invalid answers without replacing them with fabricated evidence. "
-            + (
-                "For example, "
-                + ", ".join(
-                    r"\texttt{" + r["id"] + "}" + " under " + names[r["method"]]
-                    for r in failures[:3]
-                )
-                + " fail citation/output validation. "
-                if failures
-                else ""
-            )
-            + (
-                "A retrieval miss occurs for "
-                + r"\texttt{"
-                + misses[0]["id"]
-                + "}"
-                + " under "
-                + names[misses[0]["method"]]
-                + ". "
-                if misses
-                else ""
-            )
-            + "All cases, including successful outputs and refusals, remain available in the per-question release."
-        ),
+        f"Of the {len(misses)} runs with no reference in the top five, {missed_but_accepted} "
+        f"still produced an accepted answer. Conversely, {failed_with_all} runs failed "
+        "validation despite retrieving every reference span. The two checks therefore "
+        "identify different sets of cases for inspection.",
     )
     delivery = ROOT / "delivery"
     delivery.mkdir(exist_ok=True)
@@ -256,7 +327,7 @@ def main():
         encoding="utf-8",
         newline="\n",
     )
-    print("已核对 240 条测试记录并生成报告表格。")
+    print("已核对两版各 240 条记录的运行标识并生成论文表格。")
 
 
 if __name__ == "__main__":

@@ -18,5 +18,7 @@ jobs:
       - run: uv run --no-sync python compare_versions.py
       - run: uv run --no-sync python review_failures.py
       - run: uv run --no-sync python trace_evidence.py
+      - run: uv run --no-sync python report/build_tables.py
+      - run: git diff --exit-code -- 'report/*.tex' delivery/results-summary.json
       - run: uv run --no-sync python -m unittest discover -s tests -v
       - run: uvx ruff@0.14.8 check .
