@@ -1,0 +1,1104 @@
+{
+  "original_run_key": "ed81638a8eb8b3da750f1987baa654827620e3ebd502585bed9241167e8e5ab8",
+  "config": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "candidates": 20,
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "device": "cpu",
+    "cpu_threads": 4,
+    "retrieval_repeats": 3,
+    "reranker_model": "BAAI/bge-reranker-base",
+    "reranker_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "generation_enabled": true,
+    "generation_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "generation_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "generation_options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 768
+    },
+    "generation_context_top_k": 5,
+    "prompt_sha256": "47f0ad24d2b94171f6bc954e9847f3c412ac488f8b17ced5346564a0b9c9fc86"
+  },
+  "started_at_utc": "2026-12-31T12:58:43.419029+00:00",
+  "records": [
+    {
+      "method": "bm25",
+      "id": "rnn-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "模型参数的数量也会随之呈指数增长，因为词表$\\mathcal{V}$需要存储$|\\mathcal{V}|^n$个数字",
+            "source_id": "3",
+            "text": "对于时间步$t-(n-1)$之前的单词，如果我们想将其可能产生的影响合并到$x_t$上，需要增加$n$，然而模型参数的数量也会随之呈指数增长，因为词表$\\mathcal"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "bptt-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "为了计算的效率，\"通过时间反向传播\"在计算期间会缓存中间值。",
+            "source_id": "1",
+            "text": "的发散或消失，将以梯度爆炸或梯度消失的形式表现。\n* 为了计算的效率，“通过时间反向传播”在计算期间会缓存中间值。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "bidirectional-rnn-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "所以我们不能盲目地将这一语言模型应用于任何预测任务。尽管模型产出的困惑度是合理的，该模型预测未来词元的",
+            "source_id": "1",
+            "text": "所以我们不能盲目地将这一语言模型应用于任何预测任务。尽管模型产出的困惑度是合理的，该模型预测未来词元的"
+          },
+          {
+            "quote": "因为在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。",
+            "source_id": "5",
+            "text": "因为在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "deep-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。",
+            "source_id": "1",
+            "text": "事实上，我们可以将多层循环神经网络堆叠在一起，\n通过对几个简单层的组合，产生了一个灵活的机制。"
+          },
+          {
+            "quote": "事实上，我们可以将多层循环神经网络堆叠在一起，\n通过对几个简单层的组",
+            "source_id": "2",
+            "text": "事实上，我们可以将多层循环神经网络堆叠在一起，\n通过对几个简单层的组"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "beam-search-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在正确率和计算代价之间进行权衡。",
+            "source_id": "1",
+            "text": "通过灵活地选择束宽，束搜索可以在正确率和计算代价之间进行权衡。"
+          },
+          {
+            "quote": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$k\\left|\\mathcal{Y}\\right|$个可能的选择中挑出具有最高条件概率的$k$个候选输出序列。",
+            "source_id": "4",
+            "text": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$k\\left|\\mathcal{Y}\\right|$个可能的选择中挑出具有最高条件概率的$k$个候选输出序列。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "subword-05",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "词表包含4000的词（词元）和一个特殊的未知词元。",
+            "source_id": "4",
+            "text": "输出词表大小。词表包含400000个词（词元）和一个特殊的未知词元。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "similarity-analogy-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在大型语料库上预先训练的词向量可以应用于下游的自然语言处理任务。",
+            "source_id": "2",
+            "text": "在实践中，在大型语料库上预先练的词向量可以应用于下游的自然语言处理任务。"
+          },
+          {
+            "quote": "预训练的词向量可以应用于词的相似性和类比任务。",
+            "source_id": "2",
+            "text": "预训练的词向量可以应用于词的相似性和类比任务。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "similarity-analogy-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "为了根据词向量之间的余弦相似性为输入词查找语义相似的词，我们实现了以下knn（$k$近邻）函数。",
+            "source_id": "1",
+            "text": "为了根据词向量之间的余弦相似性为输入词查找语义相似的词，我们实现了以下knn（$k$近邻）函数。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "bm25",
+      "id": "multihead-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "捕获序列内各种范围的依赖关系（例如，短距离依赖和长距离依赖关系）",
+            "source_id": "1",
+            "text": "在实践中，当给定相同的查询、键和值的集合时，\n我们希望模型可以基于相同的注意力机制学习到不同的行为，\n然后将不同的行为作为知识组合起来，\n捕获序列内各种范围的依赖关系\n（例如，短距离依赖和长距离的依赖"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "bm25",
+      "id": "multihead-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在实现过程中通常选择缩放点积注意力作为每一个注意力头。",
+            "source_id": "1",
+            "text": "在实现过程中通常选择缩放点积注意力作为每一个注意力头。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "bm25",
+      "id": "self-attention-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在自注意力中，查询、键和值都来自同一组输入。",
+            "source_id": "4",
+            "text": "在自注意力中，查询、键和值都来自同一组输入。"
+          }
+        ]
+      },
+      "status": "answered",
+      "issue": "本次未复现"
+    },
+    {
+      "method": "dense",
+      "id": "rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "循环神经网络的隐状态可以捕获直到当前时间步序列的历史信息。",
+            "source_id": "2",
+            "text": "循环神经网络的隐状态可以捕获直到当前时间步序列的历史信息。"
+          },
+          {
+            "quote": "这些变量捕获并保留了序列直到其当前时间步的历史信息，就如当前时间步下神经网络的状态或记忆，因此这样的隐藏变量被称为隐状态（hidden state）。",
+            "source_id": "5",
+            "text": "这些变量捕获并保留了序列直到其当前时间步的历史信息，就如当前时间步下神经网络的状态或记忆，因此这样的隐藏变量被称为隐状态（hidden state）。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "rnn-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在这种情况下的困惑度等于词表中唯一词元的数量。",
+            "source_id": "2",
+            "text": "* 在基线上，该模型的预测是词表的所有可用词元上的均匀分布。 在这种情况下，困惑度等于词表中唯一词元的数量。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "bptt-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "它要求我们将循",
+            "source_id": "1",
+            "text": "它要求我们将循"
+          },
+          {
+            "quote": "我们已经在 （参考 sec_backprop）中描述了多层感知机中的前向与反向传播及相关的计算图。",
+            "source_id": "1",
+            "text": "我们在 （参考 sec_backprop）中描述了多层感知机中的前向与反向传播及相关的计算图。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "bidirectional-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在双向架构中，我们设该时间步的前向和反向隐状态分别为$\\overrightarrow{\\mathbf{H}}_t \\in \\mathbb{R}^{n \\times h}$和$\\overleftarrow{\\mathbf{H}}_t \\in \\mathbb{R}^{n \\times h}$。",
+            "source_id": "2",
+            "text": "对于任意时间步$t$，给定一个小批量的输入数据$\\mathbf{X}_t \\in \\mathbb{R}^{n \\times d}$（样本数$n$，每个示例中的输入数$d$），并且令隐藏层激活函数为$\\"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "deep-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。",
+            "source_id": "1",
+            "text": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "seq2seq-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "序列开始词元（“<bos>”）在初始时间步被输入到解码器中。",
+            "source_id": "5",
+            "text": "与训练类似，序列开始词元（“<bos>”）在初始时间步被输入到解码器中。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "beam-search-05",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "因为一个较长的序列在 （参考 eq_beam-search-score）的求和中会有更多的对数项，因此分母中的$L^\\alpha$用于惩罚长序列。",
+            "source_id": "1",
+            "text": "因为一个较长的序列在 （参考 eq_beam-search-score）的求和中会有更多的对数项，因此分母中的$L^\\alpha$用于惩罚长序列。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "glove-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "因此，在GloVe模型中，任意词的中心词向量和上下文词向量在数学上是等价的。",
+            "source_id": "1",
+            "text": "因此，在GloVe模型中，任意词的中心词向量和上下文词向量在数学上是等价的。"
+          }
+        ]
+      },
+      "status": "answered",
+      "issue": "本次未复现"
+    },
+    {
+      "method": "dense",
+      "id": "subword-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "其子词向量之和",
+            "source_id": "3",
+            "text": "词$w$的向量$\\mathbf{v}_w$是其子词向量的和："
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "dense",
+      "id": "attention-scoring-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "注意力汇聚的输出计算成为值的加权和，其中$a$表示注意力评分函数。",
+            "source_id": "1",
+            "text": "汇聚的输出计算成为值的加权和，\n其中$a$表示注意力评分函数。\n由于注意力权重是概率分布，\n因此加权和其本质上是加权平均值。"
+          },
+          {
+            "quote": "最后，注意力汇聚的输出就是基于这些注意力权重的值的加权和。",
+            "source_id": "3",
+            "text": "通过上述步骤，将得到与键对应的值的概率分布（即注意力权重）。\n最后，注意力汇聚的输出就是基于这些注意力权重的值的加权和。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "attention-scoring-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "任何超出有效长度的位置都被掩蔽并置为0。",
+            "source_id": "1",
+            "text": "下面的masked_softmax函数\n实现了这样的掩蔽softmax操作（masked softmax operation），\n其中任何超出有效长度的位置都被掩蔽并置为0。"
+          },
+          {
+            "quote": "超出有效长度的值都被掩蔽为0。",
+            "source_id": "3",
+            "text": "在某些情况下，并非所有的值都应该被纳入到注意力汇聚中。\n例如，为了在 （参考 sec_machine_translation）中高效处理小批量数据集，\n某些文本序列被填充了没有意义的特殊词元。\n为了仅"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "dense",
+      "id": "multihead-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "捕获序列内各种范围的依赖关系（例如，短距离依赖和长距离依赖关系）",
+            "source_id": "1",
+            "text": "在实践中，当给定相同的查询、键和值的集合时，\n我们希望模型可以基于相同的注意力机制学习到不同的行为，\n然后将不同的行为作为知识组合起来，\n捕获序列内各种范围的依赖关系\n（例如，短距离依赖和长距离依赖）"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "dense",
+      "id": "self-attention-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "因为一个较长的序列在 （参考 eq_beam-search-score）\n的求和中会有更多的对数项，\n因此分母中的$L^\\alpha$用于惩罚长序列。",
+            "source_id": "1",
+            "text": "因为一个较长的序列在 （参考 eq_beam-search-score）\n的求和中会有更多的对数项，\n因此分母中的$L^\\alpha$用于惩罚长序列。"
+          }
+        ]
+      },
+      "status": "answered",
+      "issue": "本次未复现"
+    },
+    {
+      "method": "hybrid",
+      "id": "rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "循环神经网络的隐状态可以捕获直到当前时间步序列的历史信息。",
+            "source_id": "1",
+            "text": "循环神经网络的隐状态可以捕获直到当前时间步序列的历史信息。"
+          },
+          {
+            "quote": "这些变量捕获并保留了序列直到其当前时间步的历史信息，就如当前时间步下神经网络的状态或记忆，因此这样的隐藏变量被称为隐状态（hidden state）。",
+            "source_id": "3",
+            "text": "这些变量捕获并保留了序列直到其当前时间步的历史信息，就如当前时间步下神经网络的状态或记忆，因此这样的隐藏变量被称为隐状态（hidden state）。“"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "rnn-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在这种情况下，模型的困惑度为1。",
+            "source_id": "1",
+            "text": "在最好的情况下，模型总是完美地估计标签词元的概率为1。\n 在这种情况下，模型的困惑度为1。"
+          }
+        ]
+      },
+      "status": "answered",
+      "issue": "本次未复现"
+    },
+    {
+      "method": "hybrid",
+      "id": "rnn-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在这种情况下的困惑度等于词表中唯一词元的数量。",
+            "source_id": "2",
+            "text": "在基线上，该模型的预测是词表的所有可用词元上的均匀分布。在这种情况下，困惑度等于词表中唯一词元的数量。"
+          },
+          {
+            "quote": "困惑度的最好的理解是“下一个词元的实际选择数的调和平均数”。",
+            "source_id": "2",
+            "text": "困惑度的最好的理解是“下一个词元的实际选择数的调和平均数”。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "bidirectional-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "两个子序列是由隐状态所在的时间步的位置之前的序列和之后的序列（包括隐状态所在的）",
+            "source_id": "1",
+            "text": "我们也可以使用双向循环神经网络构造编码器，其中隐状态依赖于两个输入子序列，两个子序列是由隐状态所在的时间步的位置之前的序列和之后的序列（包括隐状态所在的"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "bidirectional-rnn-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "由于双向循环神经网络使用了过去的和未来的数据，所以我们不能盲目地将这一语言模型应用于任何预测任务。",
+            "source_id": "2",
+            "text": "由于双向循环神经网络使用了过去的和未来的数据，所以我们不能盲目地将这一语言模型应用于任何预测任务。"
+          },
+          {
+            "quote": "在对下一个词元进行预测的情况中，这样的模型并不是我们所需的。因为在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。",
+            "source_id": "3",
+            "text": "在对下一个词元进行预测的情况中，这样的模型并不是我们所需的。因为在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "deep-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。",
+            "source_id": "1",
+            "text": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "beam-search-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "贪心搜索无法保证得到最优序列。",
+            "source_id": "3",
+            "text": "然而，贪心搜索无法保证得到最优序列。"
+          },
+          {
+            "quote": "穷举搜索可以得到最优序列，但其计算量可能高的惊人。",
+            "source_id": "5",
+            "text": "虽然我们可以使用穷举搜索来获得最优序列，但其计算量$\\mathcal{O}(\\left|\\mathcal-10000\\right|^{T'})$可能高的惊人。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "beam-search-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在正确率和计算代价之间进行权衡。",
+            "source_id": "1",
+            "text": "通过灵活地选择束宽，束搜索可以在正确率和计算代价之间进行权衡。"
+          },
+          {
+            "quote": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$}",
+            "source_id": "2",
+            "text": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "beam-search-05",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "实际上，贪心搜索可以看作一种束宽为$1$的特殊类型的束搜索。",
+            "source_id": "1",
+            "text": "实际上，贪心搜索可以看作一种束宽为$1$的特殊类型的束搜索。"
+          },
+          {
+            "quote": "束搜索（beam search）是贪心搜索的一个改进版本。它有一个超参数，名为束宽（beam size）$k$。",
+            "source_id": "3",
+            "text": "束搜索（beam search）是贪心搜索的一个改进版本。它有一个超参数，名为束宽（beam size）$k$。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "glove-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "因此，在GloVe模型中，任意词的中心词向量和上下文词的向量在数学上是等价的。",
+            "source_id": "1",
+            "text": "因此，在GloVe模型中，任意词的中心词向量和上下文词向量在数学上是等价的。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "subword-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "形态学研究单词形成和词汇关系。但是，word2vec和GloVe都没有对词的内部结构进行探讨。",
+            "source_id": "1",
+            "text": "形态学研究单词形成和词汇关系。但是，word2vec和GloVe都没有对词的内部结构进行探讨。"
+          },
+          {
+            "quote": "在英语中，\"helps\"\"helped\"和\"helping\"等单词都是同一个词\"help\"的变形形式。",
+            "source_id": "2",
+            "text": "在英语中，\"helps\"\"helped\"和\"helping\"等单词都是同一个词\"help\"的变形形式。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "subword-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "其子词向量之和",
+            "source_id": "3",
+            "text": "词$w$的向量$\\mathbf{v}_w$是其子词向量的和："
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "hybrid",
+      "id": "similarity-analogy-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在大型语料库上预先训练的词向量可以应用于下游的自然语言处理任务。",
+            "source_id": "2",
+            "text": "在实践中，在大型语料库上预先练的词向量可以应用于下游的自然语言处理任务。"
+          },
+          {
+            "quote": "预训练的词向量可以应用于词的相似性和类比任务。",
+            "source_id": "2",
+            "text": "预训练的词向的向量可以应用于词的相似性和类比任务。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "similarity-analogy-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "为了根据词向量之间的余弦相似性为输入词查找语义相似的词，我们实现了以下knn（$k$近邻）函数。",
+            "source_id": "2",
+            "text": "为了根据词向量之间的余弦相似性为输入词查找语义相似的词，我们实现了以下knn（$k$近邻）函数。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "hybrid",
+      "id": "attention-scoring-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "任何超出有效长度的位置都被掩蔽并置为0。",
+            "source_id": "1",
+            "text": "下面的masked_softmax函数\n实现了这样的掩蔽softmax操作（masked softmax operation），\n其中任何超出有效长度的位置都被掩蔽并置为0。"
+          },
+          {
+            "quote": "超出有效长度的值都被掩蔽为0。",
+            "source_id": "3",
+            "text": "在某些情况下，并非所有的值都应该被纳入到注意力汇聚中。\n例如，为了在 （参考 sec_machine_translation）中高效处理小批量数据集，\n某些文本序列被填充了没有意义的特殊词元。\n为了仅"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "hybrid",
+      "id": "multihead-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "捕获序列内各种范围的依赖关系（例如，短距离依赖和长距离依赖关系）",
+            "source_id": "1",
+            "text": "在实践中，当给定相同的查询、键和值的集合时，\n我们希望模型可以基于相同的注意力机制学习到不同的行为，\n然后将不同的行为作为知识组合起来，\n捕获序列内各种范围的依赖关系\n（例如，短距离依赖和长距离依赖）"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "hybrid",
+      "id": "multihead-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在实现过程中通常选择缩放点积注意力作为每一个注意力头。",
+            "source_id": "1",
+            "text": "在实现过程中通常选择缩放点积注意力作为每一个注意力头。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "hybrid",
+      "id": "self-attention-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "每个查询都会关注所有的键－值对并生成一个注意力输出。由于查询、键和值来自同一组输入，因此被称为自注意力（self-attention）",
+            "source_id": "1",
+            "text": "自注意力和位置编码\n\n在深度学习中，经常使用卷积神经网络（CNN）或循环神经网络（RNN）对序列进行编码。\n想象一下，有了注意力机制之后，我们将词元序列输入注意力池化中，\n以便同一组词元同时充当查询、"
+          },
+          {
+            "quote": "在自注意力中，查询、键和值都来自同一组输入。",
+            "source_id": "3",
+            "text": "结\n\n* 在自注意力中，查询、键和值都来自同一组输入。\n* 卷积神经的并行计算的优势，而且自注意力的最大路径长度最短。但是因为其计算复杂度是关于序列长度的二次方，所以在很长的序列中计算会非常慢。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "rnn-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "循环神经网络模型的参数数量不会随着时间步的增加而增加。",
+            "source_id": "1",
+            "text": "循环神经网络模型的参数数量不会随着时间步的增加而增加。"
+          },
+          {
+            "quote": "即使在不同的时间步，循环神经网络也总是使用这些模型参数。因此，循环神经网络的参数开销不会随着时间步的增加而增加。",
+            "source_id": "2",
+            "text": "即使在不同的时间步，循环神经网络也总是使用这些模型参数。因此，循环神经网络的参数开销不会随着时间步的增加而增加。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "rnn-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在这种情况下的困惑度等于词表中唯一词元的数量。",
+            "source_id": "2",
+            "text": "在基线上，该模型的预测是词表的所有可用词元上的均匀分布。在这种情况下，困惑度等于词表中唯一词元的数量。"
+          },
+          {
+            "quote": "困惑度等于词表中唯一词元的数量。",
+            "source_id": "1",
+            "text": "在这种情况下，困惑度等于词的词表中唯一词元的数量。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "bptt-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "存储的中间值会被重复使用，以避免重复计算，例如存储$\\partial L/\\partial \\mathbf{h}_t$，以便在计算$\\partial L / \\part$",
+            "source_id": "3",
+            "text": "存储的中间值会被重复使用，以避免重复计算，例如存储$\\partial L/\\partial \\mathbf{h}_t$，以便在计算$\\partial L / \\part"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "bidirectional-rnn-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。",
+            "source_id": "3",
+            "text": "在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，所以将不会得到很好的精度。"
+          },
+          {
+            "quote": "在训练期间，我们能够利用过去和未来的数据来估计现在空缺的词；而在测试期间，我们只有过去的数据，因此精度将会很差。",
+            "source_id": "5",
+            "text": "在训练期间，我们能够利用过去和未来的数据来估计现在空缺的词；而在测试期间，我们只有过去的数据，因此精度将会很差。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "bidirectional-rnn-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "由于梯度链更长，因此双向循环神经网络的训练代价非常高。",
+            "source_id": "1",
+            "text": "由于梯度链更长，因此双向循环神经网络的训练代价非常高。"
+          },
+          {
+            "quote": "网络的反向传播还依赖于前向传播的结果。因此，梯度求解将有一个非常长的链。",
+            "source_id": "3",
+            "text": "网络的反向传播还依赖于前向传播的结果。因此，梯度求解将有一个非常长的链。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "deep-rnn-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。",
+            "source_id": "1",
+            "text": "事实上，我们可以将多层循环神经网络堆叠在一起，通过对几个简单层的组合，产生了一个灵活的机制。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "deep-rnn-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "我们现在(通过num_layers的值来设定隐藏层数)",
+            "source_id": "3",
+            "text": "像往常一样，我们从加载数据集开始。\n\n像选择超参数这类架构决策也跟 （参考 sec_lstm）中的决策非常相似。\n因为我们有不同的词元，所以输入和输出都选择相同数量，即vocab_size。\n隐藏单元"
+          }
+        ]
+      },
+      "status": "answered",
+      "issue": "本次未复现"
+    },
+    {
+      "method": "rerank",
+      "id": "beam-search-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "然而，贪心搜索无法保证得到最优序列。",
+            "source_id": "2",
+            "text": "T'} P(y_{t'} \\mid y_1, \\ldots, y_{t'-1}, \\mathbf{c})$\n值的输出序列，这是基于输入序列生成输出序列的条件概率。\n然而，贪心搜索无法保证得到最优序列。"
+          },
+          {
+            "quote": "在时间步$2$中，我们选择 （参考 fig_s2s-prob2）中的词元“C”，它具有第二高的条件概率。",
+            "source_id": "2",
+            "text": "在时间步$2$中，我们选择 （参考 fig_s2s-prob2）中的词元“C”，\n它具有第二高的条件概率。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "beam-search-04",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在正确率和计算代价之间进行权衡。",
+            "source_id": "1",
+            "text": "通过灵活地选择束宽，束搜索可以在正确率和计算代价之间进行权衡。"
+          },
+          {
+            "quote": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$k\\left|\\mathcal{Y}\\right|$个可能的选择中挑出具有最高条件概率的$k$个候选输出序列。",
+            "source_id": "3",
+            "text": "在随后的每个时间步，基于上一时间步的$k$个候选输出序列，我们将继续从$k\\left|\\mathcal"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "subword-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "word2vec和GloVe都没有对词的内部结构进行探讨。",
+            "source_id": "1",
+            "text": "形态学研究单词形成和词汇关系。但是，word2vec和GloVe都没有对词的内部结构进行探讨。"
+          },
+          {
+            "quote": "在英语中，\"helps\"\"helped\"和\"helping\"等单词都是同一个词\"help\"的变形形式。",
+            "source_id": "2",
+            "text": "在英语中，\"helps\"\"helped\"和\"helping\"等单词都是同一个词\"help\"的变形形式。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "similarity-analogy-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在大型语料库上预先训练的词向量可以应用于下游的自然语言处理任务。",
+            "source_id": "2",
+            "text": "在实践中，在大型语料库上预先练的词向量可以应用于下游的自然语言处理任务。"
+          },
+          {
+            "quote": "预训练的词向量可以应用于词的相似性和类比任务。",
+            "source_id": "2",
+            "text": "预训练的词向量可以应用于词的相似性和类比任务。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "similarity-analogy-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "以下列出维度为50、100和300的预训练GloVe嵌入",
+            "source_id": "1",
+            "text": "以下列出维度为50、100和300的预训练GloVe嵌入"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "rerank",
+      "id": "attention-scoring-02",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "注意力汇聚的输出计算成为值的加权和，其中$a$表示注意力评分函数。",
+            "source_id": "1",
+            "text": "汇聚的输出计算成为值的加权和，\n其中$a$表示注意力评分函数。\n由于注意力权重是概率分布，\n因此加权和其本质上是加权平均值。\n\n用数学语言描述，假设有一个查询\n$\\mathbf{q} \\in \\数学^"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "attention-scoring-03",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "任何超出有效长度的位置都被掩蔽并置为0。",
+            "source_id": "1",
+            "text": "下面的masked_softmax函数\n实现了这样的掩蔽softmax操作（masked softmax operation），\n其中任何超出有效长度的位置都被掩蔽并置为0。"
+          },
+          {
+            "quote": "超出有效长度的值都被掩蔽为0。",
+            "source_id": "3",
+            "text": "在某些情况下，并非所有的值都应该被纳入到注意力汇聚中。\n例如，为了在 （参考 sec_machine_translation）中高效处理小批量数据集，\n某些文本序列被填充了没有意义的特殊词元。\n为了仅"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "原句在其他候选块"
+    },
+    {
+      "method": "rerank",
+      "id": "multihead-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "捕获序列内各种范围的依赖关系（例如，短距离依赖和长距离依赖关系）。",
+            "source_id": "1",
+            "text": "在实践中，当给定相同的查询、键和值的集合时，\n我们希望模型可以基于相同的注意力机制学习到不同的行为，\n然后将不同的行为作为知识组合起来，\n捕获序列内各种范围的依赖关系（例如，短距离依赖和长距离依赖关系"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    },
+    {
+      "method": "rerank",
+      "id": "self-attention-01",
+      "payload": {
+        "abstain": false,
+        "sentences": [
+          {
+            "quote": "在自注意力中，查询、键和值都来自同一组输入。",
+            "source_id": "1",
+            "text": "在自注意力中，查询、键和值都来自同一组输入。"
+          },
+          {
+            "quote": "想象一下，有了注意力机制之后，我们将词元序列输入注意力池化中，以便同一组词元同时充当查询、键和值。",
+            "source_id": "4",
+            "text": "想象一下，有了注意力机制之后，我们将词元序列输入注意力池化中，以便同一组词元同时充当查询、键和值。"
+          }
+        ]
+      },
+      "status": "invalid_output",
+      "issue": "前五块均无逐字匹配"
+    }
+  ],
+  "counts": {
+    "前五块均无逐字匹配": 43,
+    "原句在其他候选块": 10,
+    "本次未复现": 5
+  }
+}

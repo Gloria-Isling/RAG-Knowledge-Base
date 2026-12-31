@@ -43,6 +43,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 | 6 | [import_corpus.py](import_corpus.py) | 固定教材版本并检查指纹 | [公开课程资料](docs/07-course-data.md) |
 | 7 | [experiment.py](experiment.py) | 验证集选配置，再冻结测试 | [题库划分](docs/08-question-set.md) |
 | 8 | [compare_versions.py](compare_versions.py) | 用教材和保存的排名复算两版结果 | [两版题库复测](docs/15-version-comparison.md) |
+| 9 | [review_failures.py](review_failures.py) | 检查引用失败的原因 | [58 次重放与换行实验](docs/16-citation-replay.md) |
 
 注释、README、每步说明和提交信息使用中文，最终技术报告使用英文。报告与演示稿的构建脚本放在 `report/`、`delivery/`，不属于 RAG 主流程。
 
@@ -62,12 +63,13 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```powershell
 uv run --no-sync python import_corpus.py --verify-only
 uv run --no-sync python compare_versions.py
+uv run --no-sync python review_failures.py
 uv run --no-sync python -m unittest discover -s tests -v
 uv run --no-sync python prepare.py --input data/course/documents
 uv run --no-sync python evaluate.py --questions data/course/questions.jsonl --split dev --methods bm25 --output outputs/my-dev.json
 ```
 
-25 项单元测试和两版记录复算均可离线运行。GitHub Actions 自动执行这些检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
+27 项单元测试、两版记录复算和引用重放核验均可离线运行。GitHub Actions 自动执行这些检查。真实 BGE、FAISS、重排序和 Qwen 调用另有实验记录。
 
 ## 文件整理约定
 

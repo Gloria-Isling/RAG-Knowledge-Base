@@ -17,6 +17,7 @@ from evaluate import evidence_matches, load_questions, retrieval_metrics, run_ev
 from import_corpus import markdown_to_text, sha256
 from prepare import ROOT, chunk_document, clean_text, load_chunks, prepare_folder, save_chunks
 from retrieve import BM25, Retriever, reciprocal_rank_fusion
+from review_failures import diagnose, restore_lines
 
 
 def record(chunk_id, text, source="notes.txt"):
@@ -28,6 +29,25 @@ def record(chunk_id, text, source="notes.txt"):
         "start": 0,
         "end": len(text),
     }
+
+
+class ReplayTests(unittest.TestCase):
+    def test_newline_recovery_keeps_original_and_rejects_ambiguous_matches(self):
+        item = {"source_id": "1", "text": "回答。", "quote": "原文"}
+        payload = {"abstain": False, "sentences": [item]}
+        self.assertTrue(restore_lines(payload, [record("a", "原\n文")]))
+        self.assertEqual(item["quote"], "原文")
+        for text in ("原\n文原\n文", "原 文", "原。文", "原句"):
+            self.assertFalse(restore_lines(payload, [record("a", text)]))
+
+    def test_replay_never_moves_a_quote_to_another_source(self):
+        item = {"source_id": "1", "text": "回答。", "quote": "原文"}
+        payload = {"abstain": False, "sentences": [item]}
+        hits = [record("a", "片段"), record("b", "原文")]
+        for number, issue in (("1", "原句在其他候选块"), ("3", "编号越界")):
+            item["source_id"] = number
+            self.assertEqual(diagnose(payload, hits), issue)
+            self.assertFalse(restore_lines(payload, hits))
 
 
 class PreparationTests(unittest.TestCase):

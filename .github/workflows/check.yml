@@ -16,5 +16,6 @@ jobs:
       - run: uv sync --locked --no-extra dense
       - run: uv run --no-sync python import_corpus.py --verify-only
       - run: uv run --no-sync python compare_versions.py
+      - run: uv run --no-sync python review_failures.py
       - run: uv run --no-sync python -m unittest discover -s tests -v
       - run: uvx ruff@0.14.8 check .
